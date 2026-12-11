@@ -1,0 +1,37 @@
+/* Дизайн-токени. Міняєш тут — змінюється весь сайт. */
+:root {
+  /* Палітра: глибокий фіолетово-чорний, пергамент, золото */
+  --color-bg: #14101c;
+  --color-surface: #1d1729;
+  --color-surface-2: #261e36;
+  --color-ink: #f3ead8;
+  --color-muted: #a99fb8;
+  --color-gold: #d4af6a;
+  --color-gold-soft: rgba(212, 175, 106, 0.28);
+  --color-focus: #f0d28f;
+
+  /* Шрифти */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Відступи (крок 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Радіуси, тривалості */
+  --radius-card: 14px;
+  --radius-ui: 10px;
+  --flip-duration: 0.8s;
+
+  /* Розмір карти (співвідношення 2:3) */
+  --card-w: 200px;
+  --card-h: 300px;
+
+  --max-width: 68rem;
+}

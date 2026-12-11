@@ -1,0 +1,389 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 var(--space-4);
+}
+h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); }
+h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+h3 { font-size: 1.35rem; }
+
+p { margin: 0 0 var(--space-4); }
+img { max-width: 100%; display: block; }
+
+a {
+  color: var(--color-gold);
+  text-underline-offset: 3px;
+}
+
+/* Видимий фокус для клавіатури */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.section { padding-block: var(--space-7); }
+
+.eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: var(--space-3);
+}
+
+.muted { color: var(--color-muted); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -4rem;
+  background: var(--color-gold);
+  color: var(--color-bg);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-ui);
+  z-index: 100;
+}
+.skip-link:focus { top: var(--space-3); }
+
+/* Кнопки */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-6);
+  border-radius: 999px;
+  border: 1px solid var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-bg);
+  font: 600 0.95rem var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--color-focus); }
+.btn--ghost { background: transparent; color: var(--color-gold); }
+.btn--ghost:hover { background: var(--color-gold-soft); }
+
+/* Шапка */
+.site-header { padding-block: var(--space-4); border-bottom: 1px solid var(--color-gold-soft); }
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.nav { display: flex; gap: var(--space-5); }
+.nav a {
+  color: var(--color-muted);
+  text-decoration: none;
+  padding-block: var(--space-2);
+  border-bottom: 1px solid transparent;
+}
+.nav a:hover,
+.nav a[aria-current='page'] { color: var(--color-ink); border-color: var(--color-gold); }
+
+/* Футер з контактами */
+.site-footer {
+  margin-top: var(--space-8);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-gold-soft);
+  background: var(--color-surface);
+}
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+.contact-list { display: flex; flex-wrap: wrap; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
+
+/* ---------- Головна ---------- */
+.hero { text-align: center; padding-block: var(--space-7) var(--space-6); overflow-x: clip; }
+.hero__role { color: var(--color-gold); font-size: 1.05rem; margin-bottom: var(--space-3); }
+.hero__about { max-width: 34rem; margin-inline: auto; color: var(--color-muted); }
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  align-items: center;
+  margin-top: var(--space-5);
+}
+
+/* ---------- Карта таро ---------- */
+.tarot {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  width: var(--card-w);
+  height: var(--card-h);
+  perspective: 1000px;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+}
+.tarot:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
+
+.tarot__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tarot[aria-pressed='true'] .tarot__inner { transform: rotateY(180deg); }
+
+.tarot__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-gold);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* Рубашка */
+.tarot__back {
+  background:
+    radial-gradient(circle at 50% 50%, var(--color-surface-2) 0 28%, transparent 29%),
+    repeating-linear-gradient(45deg, var(--color-surface) 0 8px, #1a1426 8px 16px);
+}
+.tarot__back::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: calc(var(--radius-card) - 6px);
+}
+.tarot__back svg { width: 56px; height: 56px; color: var(--color-gold); position: relative; }
+
+/* Лицьова сторона */
+.tarot__front {
+  transform: rotateY(180deg);
+  background: linear-gradient(170deg, var(--color-surface-2), var(--color-surface));
+  text-align: center;
+  padding: var(--space-4);
+  gap: var(--space-3);
+}
+.tarot__front::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: calc(var(--radius-card) - 6px);
+  pointer-events: none;
+}
+.tarot__numeral { font-family: var(--font-display); color: var(--color-gold); letter-spacing: 0.2em; font-size: 0.9rem; }
+.tarot__symbol { width: 72px; height: 72px; color: var(--color-gold); }
+.tarot__name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+.tarot__meta { font-size: 0.78rem; color: var(--color-muted); }
+
+/* ---------- Колода на головній ---------- */
+.deck {
+  position: relative;
+  height: calc(var(--card-h) + 40px);
+  width: 100%;
+  max-width: 420px;
+  margin: var(--space-6) auto;
+}
+.deck__card {
+  position: absolute;
+  left: 50%;
+  top: 20px;
+  margin-left: calc(var(--card-w) / -2);
+  transform-origin: 50% 120%;
+  transition: transform 0.4s ease;
+}
+.deck__card:nth-child(1) { transform: rotate(-14deg) translateX(-34px); }
+.deck__card:nth-child(2) { transform: rotate(0deg); z-index: 1; }
+.deck__card:nth-child(3) { transform: rotate(14deg) translateX(34px); }
+.deck:hover .deck__card:nth-child(1) { transform: rotate(-20deg) translateX(-60px); }
+.deck:hover .deck__card:nth-child(3) { transform: rotate(20deg) translateX(60px); }
+.deck__card .tarot { pointer-events: none; }
+
+/* ---------- Проєкти ---------- */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.toggle {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 999px;
+}
+.toggle button {
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-muted);
+  font: 500 0.9rem var(--font-body);
+  cursor: pointer;
+}
+.toggle button[aria-pressed='true'] { background: var(--color-gold); color: var(--color-bg); }
+
+.spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  gap: var(--space-6);
+}
+.spread__item { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); width: 100%; max-width: 20rem; }
+.spread__preview {
+  text-align: center;
+  min-height: 9rem;
+}
+.spread__hint { color: var(--color-muted); font-size: 0.9rem; }
+
+.project-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-gold-soft); }
+.project-list a {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-gold-soft);
+  color: inherit;
+  text-decoration: none;
+}
+.project-list a:hover h2 { color: var(--color-gold); }
+.project-list h2 { margin: 0; }
+
+/* ---------- Кейс ---------- */
+.case-hero { padding-block: var(--space-7) var(--space-5); }
+.case-meta { display: flex; flex-wrap: wrap; gap: var(--space-5); color: var(--color-muted); font-size: 0.9rem; }
+.case-note {
+  border-left: 3px solid var(--color-gold);
+  background: var(--color-surface);
+  padding: var(--space-4) var(--space-5);
+  border-radius: 0 var(--radius-ui) var(--radius-ui) 0;
+}
+.case-section { padding-block: var(--space-5); max-width: 44rem; }
+.case-section h2 { font-size: 1.7rem; color: var(--color-gold); }
+.case-section ol { padding-left: 1.2rem; }
+.case-cover {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-gold-soft);
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  object-fit: cover;
+}
+.case-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-gold-soft);
+}
+
+/* ---------- Про мене ---------- */
+.about-grid { display: grid; gap: var(--space-6); }
+.photo {
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 20rem;
+  border-radius: var(--radius-card);
+  border: 1px dashed var(--color-gold-soft);
+  background: var(--color-surface);
+  display: grid;
+  place-items: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  object-fit: cover;
+}
+.about-block { margin-bottom: var(--space-6); }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.timeline li { padding-left: var(--space-4); border-left: 2px solid var(--color-gold-soft); }
+.timeline strong { display: block; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chips li {
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Адаптив ---------- */
+@media (min-width: 48rem) {
+  .container { padding-inline: var(--space-6); }
+  :root { --card-w: 220px; --card-h: 330px; }
+  .spread { grid-template-columns: repeat(3, 1fr); align-items: start; }
+  .about-grid { grid-template-columns: 20rem 1fr; gap: var(--space-7); }
+}
+
+/* Менше руху — без анімацій */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
