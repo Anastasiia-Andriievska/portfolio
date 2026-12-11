@@ -1,17 +1,22 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { profile } from '../data/profile.js'
+import { useI18n } from '../i18n/LanguageContext.jsx'
 
 export default function Header() {
+  const { lang, setLang, t } = useI18n()
   return (
     <header className="site-header">
       <div className="container site-header__inner">
-        <Link to="/" className="logo">
-          {profile.name}
+        <Link to="/" className="monogram" aria-label={profile.name}>
+          {profile.initials}
         </Link>
-        <nav className="nav" aria-label="Головна навігація">
-          <NavLink to="/projects">Проєкти</NavLink>
-          <NavLink to="/about">Про мене</NavLink>
-        </nav>
+        <div className="lang" role="group" aria-label={t('lang.label')}>
+          {['uk', 'en'].map((l) => (
+            <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)}>
+              {l.toUpperCase()}
+            </button>
+          ))}
+        </div>
       </div>
     </header>
   )

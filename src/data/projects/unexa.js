@@ -2,21 +2,25 @@
 export default {
   slug: 'unexa',
   title: 'Unexa',
-  summary: 'TODO: платформа пошуку та порівняння університетів для студентів за кордоном.',
+  status: 'published',
+  summary: {
+    uk: 'TODO: платформа пошуку та порівняння університетів для студентів за кордоном.',
+    en: 'TODO: a platform for searching and comparing universities abroad.',
+  },
   year: '2025',
-  role: 'Product / UX',
+  role: { uk: 'Product / UX', en: 'Product / UX' },
   isTeamProject: true,
-  myContribution: 'TODO: що саме робила ти.',
+  myContribution: { uk: 'TODO: що саме робила ти.', en: 'TODO: what exactly you did.' },
   cover: null,
 
-  card: { numeral: 'II', name: 'The Moon', symbol: 'moon' },
+  card: { numeral: 'II', name: { uk: 'Місяць', en: 'The Moon' }, symbol: 'moon' },
 
   sections: {
-    context: 'TODO',
-    role: 'TODO',
-    problem: 'TODO',
-    process: ['TODO', 'TODO', 'TODO'],
-    solution: 'TODO',
-    result: 'TODO',
+    context: { uk: 'TODO', en: 'TODO' },
+    role: { uk: 'TODO', en: 'TODO' },
+    problem: { uk: 'TODO', en: 'TODO' },
+    process: { uk: ['TODO', 'TODO', 'TODO'], en: ['TODO', 'TODO', 'TODO'] },
+    solution: { uk: 'TODO', en: 'TODO' },
+    result: { uk: 'TODO', en: 'TODO' },
   },
 }

@@ -106,47 +106,6 @@ a {
 .btn--ghost { background: transparent; color: var(--color-gold); }
 .btn--ghost:hover { background: var(--color-gold-soft); }
 
-/* Шапка */
-.site-header { padding-block: var(--space-4); border-bottom: 1px solid var(--color-gold-soft); }
-.site-header__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-.logo {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  text-decoration: none;
-}
-.nav { display: flex; gap: var(--space-5); }
-.nav a {
-  color: var(--color-muted);
-  text-decoration: none;
-  padding-block: var(--space-2);
-  border-bottom: 1px solid transparent;
-}
-.nav a:hover,
-.nav a[aria-current='page'] { color: var(--color-ink); border-color: var(--color-gold); }
-
-/* Футер з контактами */
-.site-footer {
-  margin-top: var(--space-8);
-  padding-block: var(--space-6);
-  border-top: 1px solid var(--color-gold-soft);
-  background: var(--color-surface);
-}
-.site-footer__inner {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-.contact-list { display: flex; flex-wrap: wrap; gap: var(--space-5); list-style: none; margin: 0; padding: 0; }
-
 /* ---------- Головна ---------- */
 .hero { text-align: center; padding-block: var(--space-7) var(--space-6); overflow-x: clip; }
 .hero__role { color: var(--color-gold); font-size: 1.05rem; margin-bottom: var(--space-3); }

@@ -1,25 +1,40 @@
 import { Link } from 'react-router-dom'
 import CardDeck from '../components/CardDeck.jsx'
+import Typewriter from '../components/Typewriter.jsx'
+import LocalTime from '../components/LocalTime.jsx'
 import { profile } from '../data/profile.js'
+import { useI18n } from '../i18n/LanguageContext.jsx'
 
 export default function Home() {
+  const { t, tr } = useI18n()
+  const heading = `${t('home.greeting')} ${profile.name}`
+
   return (
     <>
-      <title>{`${profile.name} — ${profile.role}`}</title>
-      <meta name="description" content={profile.tagline} />
+      <title>{`${profile.name} — ${tr(profile.role)}`}</title>
+      <meta name="description" content={tr(profile.tagline)} />
 
       <section className="container hero">
-        <p className="hero__role">{profile.role}</p>
-        <h1>{profile.name}</h1>
-        <p className="hero__about">{profile.tagline}</p>
+        <div className="hero__status">
+          {profile.available && (
+            <span className="badge">
+              <i className="badge__dot" aria-hidden="true" />
+              {t('home.available')}
+            </span>
+          )}
+          <LocalTime />
+        </div>
+
+        <p className="hero__role">{tr(profile.role)}</p>
+        <Typewriter text={heading} />
+        <p className="hero__about">{tr(profile.tagline)}</p>
 
         <CardDeck count={3} />
 
         <div className="hero__actions">
           <Link to="/projects" className="btn">
-            Explore
+            {t('home.explore')}
           </Link>
-          <Link to="/projects?view=list">Усі проєкти</Link>
         </div>
       </section>
     </>

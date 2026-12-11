@@ -1,14 +1,17 @@
 import Symbol from './Symbol.jsx'
+import { useI18n } from '../i18n/LanguageContext.jsx'
 
 /**
  * Карта таро з 3D-перевертанням (CSS rotateY).
  * Це кнопка: працює з Enter/Space, стан передається через aria-pressed.
+ * card = { numeral, name: {uk,en}, symbol }, meta = рядок під назвою (рік · роль)
  */
-export default function TarotCard({ project, flipped, onToggle }) {
-  const { card, title, year, role } = project
+export default function TarotCard({ card, meta, flipped, onToggle, disabled = false }) {
+  const { t, tr } = useI18n()
+  const name = tr(card.name)
   const label = flipped
-    ? `Карта «${card.name}», кейс ${title}. Натисніть, щоб закрити`
-    : `Закрита карта ${card.numeral}. Натисніть, щоб відкрити`
+    ? t('card.openLabel', { name })
+    : t('card.closedLabel', { n: card.numeral })
 
   return (
     <button
@@ -16,7 +19,8 @@ export default function TarotCard({ project, flipped, onToggle }) {
       className="tarot"
       aria-pressed={flipped}
       aria-label={label}
-      onClick={onToggle}
+      aria-disabled={disabled || undefined}
+      onClick={disabled ? undefined : onToggle}
     >
       <span className="tarot__inner">
         <span className="tarot__face tarot__back" aria-hidden="true">
@@ -25,10 +29,8 @@ export default function TarotCard({ project, flipped, onToggle }) {
         <span className="tarot__face tarot__front">
           <span className="tarot__numeral">{card.numeral}</span>
           <Symbol name={card.symbol} className="tarot__symbol" />
-          <span className="tarot__name">{card.name}</span>
-          <span className="tarot__meta">
-            {year} · {role}
-          </span>
+          <span className="tarot__name">{name}</span>
+          {meta && <span className="tarot__meta">{meta}</span>}
         </span>
       </span>
     </button>

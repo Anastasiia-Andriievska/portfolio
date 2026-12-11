@@ -15,23 +15,31 @@ npm run build    # збірка в dist/
 ```
 public/                 статичні файли (favicon, og-image.png, cv/, images/)
 src/
-  data/
-    profile.js          ім'я, контакти, про мене, досвід, освіта, сертифікати, інструменти
+  data/                 УВЕСЬ контент. Поля { uk, en } перекладаються автоматично
+    profile.js          ім'я, роль, контакти, фото, історія, бейдж «available»
+    experience.js       часова лінія (робота + освіта)
+    certificates.js     сертифікати (картки)
+    tools.js            інструменти (пігулки)
+    readings.js         22 карти для Playground
     projects/
       index.js          порядок карт у розкладі
       pulseteamx.js     кейс 1 (один файл = один кейс)
       unexa.js          кейс 2
-      group107.js       кейс 3
-  styles/
-    tokens.css          кольори, шрифти, відступи, розмір карт
-    base.css            базові стилі, компоненти, адаптив
-  components/           TarotCard, CardDeck, Symbol, Header, Footer, Layout, CaseSection
-  pages/                Home, Projects, ProjectDetail, About, NotFound
+      group107.js       кейс 3 (status: 'published' | 'coming-soon')
+  i18n/
+    ui.js               переклади інтерфейсу UA/EN
+    LanguageContext.jsx провайдер мови, хук useI18n()
+  styles/               tokens.css (кольори, шрифти, відступи), base.css, components.css
+  components/           TarotCard, CardDeck, Symbol, Header, BottomNav, Typewriter, LocalTime, ...
+  hooks/                useTypewriter
+  pages/                Home, Projects, ProjectDetail, About, Experience, Contact, Playground, NotFound
 ```
+
+Маршрути: `/`, `/projects`, `/projects/:slug`, `/about`, `/experience`, `/contact`, `/playground`.
 
 ## Що замінити
 
-- Тексти `TODO` у `src/data/*`
+- Тексти `TODO` у `src/data/*` (обидві мови)
 - Контакти в `profile.js`
 - `public/og-image.png` (1200×630) для Open Graph
 - `public/cv/Anastasiia-CV.pdf`
