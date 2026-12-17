@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import SpaceBackground from './SpaceBackground.jsx'
 import Header from './Header.jsx'
 import BottomNav from './BottomNav.jsx'
 import { useI18n } from '../i18n/LanguageContext.jsx'
@@ -15,6 +16,7 @@ export default function Layout() {
 
   return (
     <>
+      <SpaceBackground />
       <a href="#main" className="skip-link">
         {t('skip')}
       </a>

@@ -196,3 +196,10 @@ body { padding-bottom: 6.5rem; }
   .reading { grid-template-columns: repeat(3, 1fr); }
   .bottom-nav a { font-size: 0.72rem; }
 }
+
+/* Контент над космічним фоном */
+.site-header,
+main {
+  position: relative;
+  z-index: 2;
+}
