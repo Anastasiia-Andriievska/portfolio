@@ -1,0 +1,46 @@
+/* Чорна діра. Розмір елемента задає driver.js; тут тільки вигляд.
+   closest-side: 100% = половина розміру елемента; ядро = 60% (config.hole.core). */
+.hole {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle closest-side,
+    #000 0%,
+    #000 45%,
+    rgba(0, 0, 0, 0.88) 60%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.hole__spin,
+.hole__glow,
+.hole__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* Кільце акреції: conic-gradient, обрізаний до тонкого кільця на краю ядра (60%) */
+.hole__ring,
+.hole__glow {
+  background: conic-gradient(from 0deg, #7b4fc4, #2a9bb0, #f2d38e, #aa46aa, #7b4fc4);
+}
+.hole__ring {
+  -webkit-mask: radial-gradient(circle closest-side, transparent 57%, #000 59%, #000 61%, transparent 63%);
+  mask: radial-gradient(circle closest-side, transparent 57%, #000 59%, #000 61%, transparent 63%);
+}
+.hole__glow {
+  opacity: 0.55;
+  filter: blur(14px);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 52%, #000 60%, transparent 70%);
+  mask: radial-gradient(circle closest-side, transparent 52%, #000 60%, transparent 70%);
+}
