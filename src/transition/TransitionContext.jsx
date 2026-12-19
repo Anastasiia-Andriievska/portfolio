@@ -5,8 +5,6 @@ import * as driver from './driver.js'
 
 const TransitionContext = createContext(null)
 
-const targets = useRef({ orb: null, items: [], fades: [], hole: null, ring: null, nebula: null, page: null })
-
 // Чекає, поки React справді змонтує сторінку нового маршруту (main[data-path]),
 // і ще два кадри, щоб браузер її відмалював.
 function whenRouteReady(to, cb) {
@@ -29,7 +27,7 @@ export function TransitionProvider({ children }) {
   // clock читає canvas із SpaceBackground (режим warp, час, центр)
   const clock = useRef({ mode: 'idle', t: 0, ox: 0, oy: 0 })
   // елементи, які реєструють компоненти
-  const targets = useRef({ orb: null, items: [], hole: null, ring: null, nebula: null, page: null })
+  const targets = useRef({ orb: null, items: [], fades: [], hole: null, ring: null, nebula: null, page: null })
   const busy = useRef(false)
 
   const startTransition = useCallback(
