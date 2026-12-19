@@ -1,4 +1,5 @@
-// Золота рамка по периметру: лінія + Г-подібні дужки + восьмипроменеві зірки в кутах.
+// Золота рамка: лінія + Г-подібні дужки + восьмипроменеві зірки в кутах.
+// Це частина сторінки (position: absolute всередині неї), а не фіксований шар.
 function Star() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
@@ -8,9 +9,9 @@ function Star() {
   )
 }
 
-export default function Frame() {
+export default function Frame({ ref }) {
   return (
-    <div className="frame" aria-hidden="true">
+    <div className="frame" ref={ref} aria-hidden="true">
       {['tl', 'tr', 'bl', 'br'].map((c) => (
         <span key={c} className={`frame__corner frame__corner--${c}`}>
           <Star />

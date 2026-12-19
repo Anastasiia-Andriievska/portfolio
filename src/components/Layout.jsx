@@ -2,8 +2,6 @@ import { useCallback, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import SpaceBackground from './SpaceBackground.jsx'
 import TransitionHole from './TransitionHole.jsx'
-import Frame from './Frame.jsx'
-import Moons from './Moons.jsx'
 import Header from './Header.jsx'
 import BottomNav from './BottomNav.jsx'
 import { useI18n } from '../i18n/LanguageContext.jsx'
@@ -27,18 +25,23 @@ export default function Layout() {
     [targets],
   )
 
+  // Рамка й місяці тепер частина сторінки Intro (як цифра «I»), у layout їх немає.
   return (
     <div className="shell">
       <SpaceBackground />
       <TransitionHole />
-      <Frame />
-      <Moons />
       <a href="#main" className="skip-link">
         {t('skip')}
       </a>
       {/* На Intro шапки й нижньої панелі немає (макет), на інших сторінках вони є */}
       {!isIntro && <Header />}
-      <main id="main" tabIndex={-1} ref={setPage} className={isIntro ? 'page page--intro' : 'page'}>
+      <main
+        id="main"
+        tabIndex={-1}
+        ref={setPage}
+        data-path={pathname}
+        className={isIntro ? 'page page--intro' : 'page'}
+      >
         <Outlet />
       </main>
       {!isIntro && <BottomNav />}

@@ -1,21 +1,16 @@
 import { TRANSITION as C } from './config.js'
 import { seg, lerp, ease } from './easing.js'
 
-const setMask = (el, value) => {
-  el.style.maskImage = value
-  el.style.webkitMaskImage = value
-}
+// Усі ефекти тільки на transform і opacity: їх малює відеокарта, без перемальовування шарів.
 
-// Готує все необхідне на момент кліку: центр кулі, зсуви елементів, розміри диска.
+// Готує все необхідне на момент кліку: центр кулі, зсуви елементів, масштаби диска.
 export function prepare(targets) {
   const orb = targets.orb
   const r = orb.getBoundingClientRect()
   const ox = r.left + r.width / 2
   const oy = r.top + r.height / 2
-  const W = window.innerWidth
-  const H = window.innerHeight
-  const vmax = Math.max(W, H)
-  const holeSize = (C.hole.target * vmax) / C.hole.core // розмір елемента диска, px
+  const vmax = Math.max(window.innerWidth, window.innerHeight)
+  const E = C.hole.size
 
   const items = targets.items
     .filter(Boolean)
@@ -33,68 +28,66 @@ export function prepare(targets) {
     items,
     ox,
     oy,
-    holeSize,
-    holeScale0: r.width / (C.hole.core * holeSize),
-    // координати центру кулі в системі координат туманності (вона на inset: -10%)
-    nx: ox + 0.1 * W,
-    ny: oy + 0.1 * H,
+    holeScale0: r.width / (C.hole.core * E),
+    holeScale1: (C.hole.target * vmax) / (C.hole.core * E),
   }
 }
 
 export function start(f) {
-  f.hole.style.width = f.hole.style.height = `${f.holeSize}px`
+  f.hole.style.width = f.hole.style.height = `${C.hole.size}px`
   f.hole.style.left = `${f.ox}px`
   f.hole.style.top = `${f.oy}px`
   f.page.style.transformOrigin = `${f.ox}px ${f.oy}px`
 }
 
-// Один кадр. t — мс від початку переходу.
+// ФАЗА 1. t — мс від кліку.
 export function frame(f, t) {
-  // 1. Композиція втягується в центр кулі
+  // 1. Композиція втягується в кулю: рухається, зменшується, крутиться; зникає під кінець шляху
   f.items.forEach(({ el, dx, dy }, i) => {
     const a = i * C.suck.stagger
-    const p = ease.in(seg(t, a, a + C.suck.duration))
-    el.style.transform = `translate3d(${dx * p}px, ${dy * p}px, 0) scale(${lerp(1, C.suck.scale, p)}) rotate(${C.suck.rotate * p}deg)`
-    el.style.opacity = String(1 - p)
+    const p = seg(t, a, a + C.suck.duration)
+    const m = ease.inOut(p)
+    el.style.transform = `translate3d(${dx * m}px, ${dy * m}px, 0) scale(${lerp(1, C.suck.scale, m)}) rotate(${C.suck.rotate * m}deg)`
+    el.style.opacity = String(1 - ease.in(p))
   })
 
-  // 2. Куля
-  const sp = ease.inOut(seg(t, 0, C.orb.shrink))
-  f.orb.style.transform = `scale(${lerp(1, C.orb.scale, sp)})`
-  f.orb.style.filter = `brightness(${lerp(1, C.orb.brightness, sp)})`
-  f.orb.style.opacity = String(1 - ease.in(seg(t, C.orb.fadeStart, C.orb.fadeEnd)))
+  // 2. Куля: трохи стискається, потім схлопується в діру. Без затемнення.
+  const shrink = lerp(1, C.orb.scale, ease.inOut(seg(t, 0, C.orb.shrink)))
+  const collapse = 1 - ease.in(seg(t, C.orb.collapseStart, C.orb.collapseEnd))
+  f.orb.style.transform = `scale(${shrink * collapse})`
+  f.orb.style.opacity = t >= C.orb.collapseEnd ? '0' : '1'
 
   // 3. Чорна діра з кільцем акреції
   const hp = ease.inOut(seg(t, C.hole.start, C.hole.end))
-  const appear = seg(t, 0, C.hole.fadeIn)
-  const leave = ease.inOut(seg(t, C.reveal.start, C.total))
-  f.hole.style.transform = `translate(-50%, -50%) scale(${lerp(f.holeScale0, 1, hp)})`
-  f.hole.style.opacity = String(appear * (1 - leave))
+  f.hole.style.transform = `translate(-50%, -50%) scale(${lerp(f.holeScale0, f.holeScale1, hp)})`
+  f.hole.style.opacity = String(seg(t, C.hole.start, C.hole.start + C.hole.fadeIn))
   f.ring.style.transform = `rotate(${(t / 1000) * C.hole.ringSpeed}deg)`
 
-  // 4. Туманність: росте, крутиться, розмивається, «провалюється» маскою; потім повертається
-  const n = C.nebula
-  if (t < n.end) {
-    const np = ease.inOut(seg(t, n.start, n.end))
-    const r = lerp(-25, 100, np)
-    f.nebula.style.transform = `scale(${lerp(1, n.scale, np)}) rotate(${n.rotate * np}deg)`
-    f.nebula.style.filter = np > 0 ? `blur(${n.blur * np}px)` : ''
-    f.nebula.style.opacity = '1'
-    setMask(f.nebula, np > 0 ? `radial-gradient(circle at ${f.nx}px ${f.ny}px, transparent ${r}%, #000 ${r + 25}%)` : 'none')
-  } else {
-    f.nebula.style.transform = ''
-    f.nebula.style.filter = ''
-    setMask(f.nebula, 'none')
-    f.nebula.style.opacity = String(ease.out(seg(t, n.end, C.total)))
-  }
+  // 4. Туманність: росте, крутиться, згасає
+  const np = ease.inOut(seg(t, C.nebula.start, C.nebula.end))
+  f.nebula.style.transform = `scale(${lerp(1, C.nebula.scale, np)}) rotate(${C.nebula.rotate * np}deg)`
+  f.nebula.style.opacity = String(1 - np)
+}
 
-  // 5. Нова сторінка проступає з центру
-  if (t >= C.reveal.start) {
-    const p = ease.out(seg(t, C.reveal.start, C.reveal.end))
-    f.page.style.transform = `scale(${lerp(C.reveal.scaleFrom, 1, p)})`
-    f.page.style.opacity = String(p)
-    f.page.style.filter = p < 1 ? `blur(${C.reveal.blurFrom * (1 - p)}px)` : ''
-  }
+// Перед зміною маршруту: ховаємо сторінку, щоб нічого не блимнуло
+export function hidePage(f) {
+  f.page.style.opacity = '0'
+}
+
+// ФАЗА 2. tb — мс від моменту, коли нова сторінка змонтована.
+export function arrive(f, tb) {
+  const p = seg(tb, 0, C.arrive.duration)
+  const e = ease.out(p)
+
+  // нова сторінка проступає з центру
+  f.page.style.transform = `scale(${lerp(C.arrive.scaleFrom, 1, e)})`
+  f.page.style.opacity = String(e)
+
+  // диск тане, туманність повертається в звичайний стан
+  f.hole.style.opacity = String(1 - ease.inOut(p))
+  f.ring.style.transform = `rotate(${((C.depart + tb) / 1000) * C.hole.ringSpeed}deg)`
+  f.nebula.style.transform = ''
+  f.nebula.style.opacity = String(e)
 }
 
 // Повертає всі елементи до звичайного стану
@@ -109,7 +102,6 @@ export function cleanup(f) {
     el.style.opacity = ''
     el.style.filter = ''
   })
-  setMask(f.nebula, '')
   f.page.style.transformOrigin = ''
   f.hole.style.opacity = '0'
 }

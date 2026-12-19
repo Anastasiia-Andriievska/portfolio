@@ -1,6 +1,7 @@
-/* Intro. Усі розміри виведені з макета 1788×1024 через vw + clamp. */
+/* Intro. Розміри виведено з макета 1788×1024 через --u (див. frame.css): масштабується
+   за меншою стороною екрана, тому на низьких ноутбуках куля не торкається рамки. */
 .intro {
-  --orb-size: clamp(190px, 17.5vw, 340px); /* розмір кулі */
+  --orb-size: clamp(190px, calc(var(--u) * 17.5), 340px); /* розмір кулі */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -9,20 +10,20 @@
 
 .intro__numeral {
   margin: 0;
-  font: 700 clamp(1.5rem, 2.24vw, 2.5rem) / 1 var(--font-intro-display);
+  font: 700 clamp(1.5rem, calc(var(--u) * 2.24), 2.5rem) / 1 var(--font-intro-display);
   color: var(--color-gold);
 }
 
 .intro__name {
-  margin: clamp(0.9rem, 2.8vw, 3.2rem) 0 0;
-  font: 400 clamp(3.4rem, 6.7vw, 7.5rem) / 1 var(--font-intro-display);
+  margin: clamp(0.9rem, calc(var(--u) * 2.8), 3.2rem) 0 0;
+  font: 400 clamp(3.4rem, calc(var(--u) * 6.7), 7.5rem) / 1 var(--font-intro-display);
   color: var(--color-ink);
 }
 
 .intro__role {
-  margin: clamp(0.5rem, 1.3vw, 1.5rem) 0 0;
+  margin: clamp(0.5rem, calc(var(--u) * 1.3), 1.5rem) 0 0;
   padding-left: 0.3em; /* компенсує letter-spacing після останньої літери */
-  font: 600 clamp(0.85rem, 1.57vw, 1.75rem) / 1 var(--font-intro-ui);
+  font: 600 clamp(0.85rem, calc(var(--u) * 1.57), 1.75rem) / 1 var(--font-intro-ui);
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--color-gold);
@@ -33,7 +34,7 @@
   position: relative;
   width: var(--orb-size);
   height: var(--orb-size);
-  margin-top: clamp(1.5rem, 4.5vw, 5rem);
+  margin-top: clamp(1.25rem, calc(var(--u) * 3.4), 4.5rem); /* менше = куля вище */
   flex: none;
 }
 
@@ -82,47 +83,38 @@
 
 .orb__img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; }
 
-/* Темна підкладка й підпис, що виринає знизу */
-.orb__veil {
-  position: absolute;
-  inset: 4%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(7, 5, 15, 0.78), rgba(7, 5, 15, 0.5) 70%, rgba(7, 5, 15, 0.2));
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
+/* Підпис просто виринає на кулі, куля не темнішає */
 .orb__label {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   padding-left: 0.35em;
-  font: 500 clamp(0.85rem, 1.57vw, 1.75rem) / 1 var(--font-intro-ui);
+  font: 500 clamp(0.85rem, calc(var(--u) * 1.57), 1.75rem) / 1 var(--font-intro-ui);
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: #f4ecff;
+  color: #f2d38e;
+  text-shadow: 0 0 14px rgba(7, 5, 15, 0.55), 0 1px 2px rgba(7, 5, 15, 0.6);
   opacity: 0;
   transform: translateY(8px);
   transition: opacity 0.45s ease, transform 0.45s ease;
   pointer-events: none;
 }
-.orb:hover .orb__veil,
-.orb:focus-visible .orb__veil { opacity: 1; }
 .orb:hover .orb__label,
 .orb:focus-visible .orb__label { opacity: 1; transform: translateY(0); }
 
 /* Без наведення (телефони): підпис видно завжди */
 @media (hover: none) {
-  .orb__veil { opacity: 1; }
   .orb__label { opacity: 1; transform: none; }
 }
 
-/* Під час переходу підпис ховається */
+/* Під час переходу: підпис ховається, фонові анімації кулі на паузі */
 html[data-transition] .orb__label { opacity: 0 !important; }
+html[data-transition] .orb-float,
+html[data-transition] .orb-glow { animation-play-state: paused; }
 
 /* Мобільний: усе по центру екрана */
 @media (max-width: 640px) {
-  .page--intro { padding-bottom: var(--frame); }
   .intro { min-height: calc(100svh - var(--chrome-top) - var(--frame) * 2); justify-content: center; }
 }
 

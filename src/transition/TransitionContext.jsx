@@ -5,6 +5,22 @@ import * as driver from './driver.js'
 
 const TransitionContext = createContext(null)
 
+// Чекає, поки React справді змонтує сторінку нового маршруту (main[data-path]),
+// і ще два кадри, щоб браузер її відмалював.
+function whenRouteReady(to, cb) {
+  const path = new URL(to, window.location.origin).pathname
+  const t0 = performance.now()
+  const check = () => {
+    const main = document.getElementById('main')
+    if ((main && main.dataset.path === path) || performance.now() - t0 > 1000) {
+      requestAnimationFrame(() => requestAnimationFrame(cb))
+    } else {
+      requestAnimationFrame(check)
+    }
+  }
+  check()
+}
+
 export function TransitionProvider({ children }) {
   const navigate = useNavigate()
 
@@ -27,6 +43,7 @@ export function TransitionProvider({ children }) {
       html.dataset.transition = 'running'
 
       const finish = () => {
+        clock.current = { mode: 'idle', t: 0, ox: 0, oy: 0 }
         delete html.dataset.transition
         busy.current = false
         document.getElementById('main')?.focus({ preventScroll: true })
@@ -53,27 +70,39 @@ export function TransitionProvider({ children }) {
       driver.start(f)
       clock.current = { mode: 'warp', t: 0, ox: f.ox, oy: f.oy }
 
-      const t0 = performance.now()
-      let navigated = false
-
-      const tick = (now) => {
-        const t = now - t0
-        clock.current.t = t
-        driver.frame(f, t)
-
-        if (!navigated && t >= C.routeAt) {
-          navigated = true
-          navigate(to)
-        }
-        if (t >= C.total) {
-          clock.current = { mode: 'idle', t: 0, ox: 0, oy: 0 }
-          driver.cleanup(f)
-          finish()
-          return
+      // ФАЗА 2: прибуття. Час лічиться з моменту, коли нова сторінка вже на екрані (під чорним).
+      const arrive = () => {
+        const tb0 = performance.now()
+        const tick = (now) => {
+          const tb = Math.min(now - tb0, C.arrive.duration)
+          clock.current.t = C.depart + tb
+          driver.arrive(f, tb)
+          if (tb >= C.arrive.duration) {
+            driver.cleanup(f)
+            finish()
+            return
+          }
+          requestAnimationFrame(tick)
         }
         requestAnimationFrame(tick)
       }
-      requestAnimationFrame(tick)
+
+      // ФАЗА 1: відліт
+      const t0 = performance.now()
+      const depart = (now) => {
+        const t = Math.min(now - t0, C.depart)
+        clock.current.t = t
+        driver.frame(f, t)
+        if (t >= C.depart) {
+          // екран чорний: ховаємо сторінку, міняємо маршрут, чекаємо монтування
+          driver.hidePage(f)
+          navigate(to)
+          whenRouteReady(to, arrive)
+          return
+        }
+        requestAnimationFrame(depart)
+      }
+      requestAnimationFrame(depart)
     },
     [navigate],
   )

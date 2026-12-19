@@ -12,13 +12,13 @@ const PARALLAX_X = 14 // сила паралаксу по X (px). 0 = вимкн
 const PARALLAX_Y = 10 // сила паралаксу по Y (px)
 const FOLLOW = 0.04 // плавність, з якою зірки наздоганяють курсор
 
-// Множник швидкості warp за часом переходу: 0 → 1 → 0
+// Множник швидкості warp за часом переходу: 0 → 1 (тримається до depart) → 0 під час прибуття
 function warpEnvelope(t) {
   const w = C.warp
   if (t < w.start) return 0
   if (t < w.end) return ease.in(seg(t, w.start, w.end))
-  if (t < w.releaseStart) return 1
-  return 1 - ease.inOut(seg(t, w.releaseStart, C.total))
+  if (t < C.depart) return 1
+  return 1 - ease.inOut(seg(t, C.depart, C.depart + C.arrive.duration))
 }
 
 export default function SpaceBackground() {
