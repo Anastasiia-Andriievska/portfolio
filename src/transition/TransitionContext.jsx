@@ -5,6 +5,8 @@ import * as driver from './driver.js'
 
 const TransitionContext = createContext(null)
 
+const targets = useRef({ orb: null, items: [], fades: [], hole: null, ring: null, nebula: null, page: null })
+
 // Чекає, поки React справді змонтує сторінку нового маршруту (main[data-path]),
 // і ще два кадри, щоб браузер її відмалював.
 function whenRouteReady(to, cb) {

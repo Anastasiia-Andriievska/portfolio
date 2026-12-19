@@ -15,14 +15,18 @@ export default function Intro() {
   const roleRef = useRef(null)
   const orbRef = useRef(null)
 
-  // Реєструємо елементи, які перехід затягує в кулю (порядок = черга втягування)
+  // Реєструємо елементи для переходу:
+  //   items: втягуються в кулю (порядок = черга втягування)
+  //   fades: просто плавно згасають
   useEffect(() => {
     const T = targets.current
     T.orb = orbRef.current
-    T.items = [nameRef.current, roleRef.current, numeralRef.current, moonsRef.current, frameRef.current]
+    T.items = [nameRef.current, roleRef.current]
+    T.fades = [numeralRef.current, moonsRef.current, frameRef.current]
     return () => {
       T.orb = null
       T.items = []
+      T.fades = []
     }
   }, [targets])
 

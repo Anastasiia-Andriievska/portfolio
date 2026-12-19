@@ -1,7 +1,7 @@
 /* Intro. Розміри виведено з макета 1788×1024 через --u (див. frame.css): масштабується
    за меншою стороною екрана, тому на низьких ноутбуках куля не торкається рамки. */
 .intro {
-  --orb-size: clamp(190px, calc(var(--u) * 17.5), 340px); /* розмір кулі */
+  --orb-size: clamp(190px, calc(var(--u) * 20), 380px); /* розмір кулі */
   display: flex;
   flex-direction: column;
   align-items: center;

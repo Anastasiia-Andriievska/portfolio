@@ -12,6 +12,7 @@ export function prepare(targets) {
   const vmax = Math.max(window.innerWidth, window.innerHeight)
   const E = C.hole.size
 
+  // Елементи, що втягуються в кулю (ім'я, роль)
   const items = targets.items
     .filter(Boolean)
     .map((el) => {
@@ -21,6 +22,7 @@ export function prepare(targets) {
 
   return {
     orb,
+    fades: (targets.fades || []).filter(Boolean), // елементи, що тільки згасають (рамка, місяці, «I»)
     hole: targets.hole,
     ring: targets.ring,
     nebula: targets.nebula,
@@ -42,13 +44,19 @@ export function start(f) {
 
 // ФАЗА 1. t — мс від кліку.
 export function frame(f, t) {
-  // 1. Композиція втягується в кулю: рухається, зменшується, крутиться; зникає під кінець шляху
+  // 1. Ім'я та роль втягуються в кулю: рухаються, зменшуються, крутяться; зникають під кінець шляху
   f.items.forEach(({ el, dx, dy }, i) => {
     const a = i * C.suck.stagger
     const p = seg(t, a, a + C.suck.duration)
     const m = ease.inOut(p)
     el.style.transform = `translate3d(${dx * m}px, ${dy * m}px, 0) scale(${lerp(1, C.suck.scale, m)}) rotate(${C.suck.rotate * m}deg)`
     el.style.opacity = String(1 - ease.in(p))
+  })
+
+  // 1b. Рамка, місяці й цифра «I» не рухаються, а просто плавно згасають
+  const fp = ease.inOut(seg(t, 0, C.fade.duration))
+  f.fades.forEach((el) => {
+    el.style.opacity = String(1 - fp)
   })
 
   // 2. Куля: трохи стискається, потім схлопується в діру. Без затемнення.
@@ -94,6 +102,9 @@ export function arrive(f, tb) {
 export function cleanup(f) {
   f.items.forEach(({ el }) => {
     el.style.transform = ''
+    el.style.opacity = ''
+  })
+  f.fades.forEach((el) => {
     el.style.opacity = ''
   })
   ;[f.orb, f.nebula, f.page].forEach((el) => {
