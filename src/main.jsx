@@ -14,6 +14,8 @@ import '@fontsource/philosopher/latin-400-italic.css'
 import '@fontsource/philosopher/cyrillic-400-italic.css'
 import '@fontsource/philosopher/latin-700-italic.css'
 import '@fontsource/philosopher/cyrillic-700-italic.css'
+// Montagu Slab: лише римські цифри на картах
+import '@fontsource/montagu-slab/latin-600.css'
 import '@fontsource/montserrat/latin-400.css'
 import '@fontsource/montserrat/cyrillic-400.css'
 import '@fontsource/montserrat/latin-500.css'

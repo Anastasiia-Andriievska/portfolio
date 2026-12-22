@@ -21,6 +21,7 @@
 
   /* Шрифти */
   --font-display: 'Philosopher', Georgia, serif;
+  --font-numeral: 'Montagu Slab', Georgia, serif; /* лише римські цифри на картах */
   --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Колір неактивної навігації */

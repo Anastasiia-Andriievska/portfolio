@@ -1,6 +1,6 @@
 /* Сторінка Projects. Розміри з макета 1788×1024 через --u (див. frame.css). */
 .projects {
-  --card-w: clamp(104px, calc(var(--u) * 14.8), 265px); /* ширина карти */
+  --card-w: clamp(104px, calc(var(--u) * 18.34), 328px); /* ширина карти (328 × 492 при 1788) */
   --fan-drop: calc(var(--u) * 2.2); /* наскільки бокові карти нижчі за центральну */
   --fan-angle: 8deg; /* кут бокових карт */
   --fan-gap: calc(var(--u) * 5); /* зазор між картами */
@@ -8,20 +8,20 @@
   --lift-ms: 0.45s; /* тривалість підйому */
 
   min-height: 100svh;
-  padding: calc(var(--u) * 11.1) var(--frame) var(--frame);
+  padding: calc(var(--u) * 9.85) var(--frame) var(--frame);
   text-align: center;
 }
 .projects[data-hidden] { visibility: hidden; }
 
 .projects__title {
-  font-size: clamp(2.6rem, calc(var(--u) * 4.47), 5.4rem);
+  font-size: clamp(2.6rem, calc(var(--u) * 4.47), 5.4rem); /* 80px */
   line-height: 1.05;
   color: var(--cream);
   animation: fade-in 0.5s ease both;
 }
 .projects__subtitle {
-  margin-top: calc(var(--u) * 0.9);
-  font: italic 400 clamp(1.1rem, calc(var(--u) * 2), 2.4rem) / 1.2 var(--font-body);
+  margin-top: calc(var(--u) * 1.2);
+  font: italic 400 clamp(1rem, calc(var(--u) * 1.57), 1.9rem) / 1.2 var(--font-body); /* 28px */
   color: var(--gold);
   animation: fade-in 0.5s ease 0.1s both;
 }
@@ -44,7 +44,7 @@
   align-items: flex-start;
   gap: var(--fan-gap);
   margin-top: calc(var(--u) * 3.4);
-  padding-bottom: calc(var(--u) * 3.6); /* місце під опущені бокові карти */
+  padding-bottom: calc(var(--u) * 3.1); /* місце під опущені бокові карти */
 }
 
 /* Карта = нерухома кнопка (зона наведення) + внутрішні шари */
@@ -143,15 +143,15 @@
   left: 50%;
   transform: translateX(-50%);
   width: 33%;
-  aspect-ratio: 1 / 0.8;
+  aspect-ratio: 1 / 0.58;
   display: grid;
   place-items: start center;
   background: var(--navy);
   border-radius: 0 0 50% 50% / 0 0 100% 100%;
 }
 .card__numeral {
-  margin-top: 8%;
-  font: 700 11.3cqw / 1 var(--font-display);
+  margin-top: 5%;
+  font: 600 9cqw / 1 var(--font-numeral); /* Montagu Slab */
   color: var(--gold);
 }
 /* Плашка-стрічка кольору паперу знизу */
@@ -166,7 +166,7 @@
   align-items: center;
   justify-content: center;
   gap: 1.6cqw;
-  padding: 0 6cqw;
+  padding: 0 4.5cqw;
   background: linear-gradient(180deg, var(--paper), var(--paper-2));
 }
 .card__ribbon::after {
@@ -178,17 +178,17 @@
   pointer-events: none;
 }
 .card__title {
-  font: 700 7.9cqw / 1.1 var(--font-display);
+  font: 700 7.3cqw / 1.1 var(--font-display);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--navy);
 }
 .card__blurb {
-  font: 400 4.4cqw / 1.3 var(--font-body);
+  font: 600 4.27cqw / 1.3 var(--font-body); /* 14px при ширині карти 328 */
   color: #3a2c58;
   text-wrap: balance;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
