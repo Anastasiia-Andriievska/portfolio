@@ -1,0 +1,239 @@
+/* Сторінка Projects. Розміри з макета 1788×1024 через --u (див. frame.css). */
+.projects {
+  --card-w: clamp(104px, calc(var(--u) * 14.8), 265px); /* ширина карти */
+  --fan-drop: calc(var(--u) * 2.2); /* наскільки бокові карти нижчі за центральну */
+  --fan-angle: 8deg; /* кут бокових карт */
+  --fan-gap: calc(var(--u) * 5); /* зазор між картами */
+  --flip-ms: 0.8s; /* тривалість перевертання */
+  --lift-ms: 0.45s; /* тривалість підйому */
+
+  min-height: 100svh;
+  padding: calc(var(--u) * 11.1) var(--frame) var(--frame);
+  text-align: center;
+}
+.projects[data-hidden] { visibility: hidden; }
+
+.projects__title {
+  font-size: clamp(2.6rem, calc(var(--u) * 4.47), 5.4rem);
+  line-height: 1.05;
+  color: var(--cream);
+  animation: fade-in 0.5s ease both;
+}
+.projects__subtitle {
+  margin-top: calc(var(--u) * 0.9);
+  font: italic 400 clamp(1.1rem, calc(var(--u) * 2), 2.4rem) / 1.2 var(--font-body);
+  color: var(--gold);
+  animation: fade-in 0.5s ease 0.1s both;
+}
+.projects__hint {
+  margin-top: calc(var(--u) * 0.4);
+  font: 400 clamp(0.85rem, calc(var(--u) * 1.12), 1.4rem) / 1.4 var(--font-body);
+  color: var(--mist);
+  animation: fade-in 0.5s ease 0.5s both;
+}
+.hint--touch { display: none; }
+@media (hover: none) {
+  .hint--mouse { display: none; }
+  .hint--touch { display: inline; }
+}
+
+/* ---------- Колода ---------- */
+.deck {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--fan-gap);
+  margin-top: calc(var(--u) * 3.4);
+  padding-bottom: calc(var(--u) * 3.6); /* місце під опущені бокові карти */
+}
+
+/* Карта = нерухома кнопка (зона наведення) + внутрішні шари */
+.card {
+  --rot: 0deg;
+  --dy: 0px;
+  position: relative;
+  flex: none;
+  display: block;
+  width: var(--card-w);
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  container-type: inline-size; /* розміри тексту в cqw: усе масштабується разом із картою */
+  transform: translateY(var(--dy)) rotate(var(--rot));
+  /* «Роздача карт» при появі сторінки */
+  animation: deal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 0.16s + 0.1s);
+}
+.card:nth-child(1) { --rot: calc(var(--fan-angle) * -1); --dy: var(--fan-drop); }
+.card:nth-child(3) { --rot: var(--fan-angle); --dy: var(--fan-drop); }
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--dy) - 70px)) scale(0.86) rotate(0deg);
+  }
+}
+
+/* Нерухома область наведення: перевертається лише внутрішній шар, тому немає мерехтіння */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -18px;
+}
+.card:focus-visible { outline: 2px solid var(--gold); outline-offset: 10px; border-radius: 16px; }
+
+.card__lift {
+  position: absolute;
+  inset: 0;
+  display: block;
+  perspective: 1100px;
+  transition: transform var(--lift-ms) cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.card__flip {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-ms) cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+.card__face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border: calc(var(--u) * 0.22) solid var(--navy);
+  border-radius: 14px;
+  background: var(--navy);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.card__face--front { transform: rotateY(180deg); }
+
+/* Рубашка */
+.card__face--back img { width: 100%; height: 100%; object-fit: cover; }
+.card__face--back::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border: 1px solid rgba(217, 182, 111, 0.45);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* Лицьова сторона */
+.card__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+/* «Виріз» угорі з римською цифрою */
+.card__notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 33%;
+  aspect-ratio: 1 / 0.8;
+  display: grid;
+  place-items: start center;
+  background: var(--navy);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+.card__numeral {
+  margin-top: 8%;
+  font: 700 11.3cqw / 1 var(--font-display);
+  color: var(--gold);
+}
+/* Плашка-стрічка кольору паперу знизу */
+.card__ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 23%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6cqw;
+  padding: 0 6cqw;
+  background: linear-gradient(180deg, var(--paper), var(--paper-2));
+}
+.card__ribbon::after {
+  content: '';
+  position: absolute;
+  inset: 1.8cqw;
+  border: 1px solid rgba(20, 20, 60, 0.25);
+  border-radius: 2cqw;
+  pointer-events: none;
+}
+.card__title {
+  font: 700 7.9cqw / 1.1 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.card__blurb {
+  font: 400 4.4cqw / 1.3 var(--font-body);
+  color: #3a2c58;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Перевертання: фокус з клавіатури, відкритий кейс і тач-клас .is-flipped */
+.card:focus-visible .card__flip,
+.card.is-flipped .card__flip { transform: rotateY(180deg); }
+.card:focus-visible .card__lift,
+.card.is-flipped .card__lift { transform: translateY(-12px); }
+
+/* Hover (тільки де він є) */
+@media (hover: hover) {
+  .card:hover .card__flip { transform: rotateY(180deg); }
+  .card:hover .card__lift { transform: translateY(-12px); }
+}
+
+/* ---------- Мобільний: горизонтальна стрічка з прилипанням ---------- */
+@media (max-width: 700px) {
+  .projects { padding-top: calc(var(--frame) + 120px); }
+  .projects__title { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .projects__subtitle { font-size: 1.05rem; margin-top: 8px; }
+  .projects__hint { font-size: 0.85rem; margin-top: 4px; padding-inline: 12px; }
+  .deck {
+    justify-content: flex-start;
+    gap: 18px;
+    margin-top: 22px;
+    margin-inline: calc(var(--frame) * -1); /* стрічка на всю ширину екрана */
+    padding: 28px 19vw 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .deck::-webkit-scrollbar { display: none; }
+  .card {
+    --card-w: 62vw;
+    --rot: 0deg !important;
+    --dy: 0px !important;
+    scroll-snap-align: center;
+  }
+  .card:hover .card__lift,
+  .card.is-flipped .card__lift { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+  .card__lift,
+  .card__flip { transition: none; }
+}

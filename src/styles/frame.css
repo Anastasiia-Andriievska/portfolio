@@ -1,5 +1,5 @@
-/* Каркас сторінок + рамка й місяці Intro.
-   Шари: небо 0, диск 1, зірки 2, контент 3, нижня панель 50. */
+/* Каркас сторінок + рамка й місяці.
+   Шари: небо 0, диск 1, зірки 2, контент 3 (усередині: хедер 5, нижня панель 40, кейс 50, рамка 60). */
 :root {
   --font-intro-display: 'Philosopher', Georgia, serif;
   --font-intro-ui: 'Montserrat', system-ui, sans-serif;
@@ -13,7 +13,7 @@
   --moon-size: clamp(18px, calc(var(--u) * 2.01), 40px);
   --moon-gap: clamp(10px, calc(var(--u) * 1.57), 32px);
   --moon-top: calc(var(--frame) + clamp(12px, calc(var(--u) * 1.7), 34px));
-  /* Де закінчується «хром» угорі (рамка + місяці) і починається вміст сторінки */
+  /* Де закінчується «хром» угорі (рамка + місяці) і починається вміст Intro */
   --chrome-top: calc(var(--moon-top) + var(--moon-size) + clamp(10px, calc(var(--u) * 1.9), 38px));
 }
 
@@ -21,39 +21,41 @@ body { background: #07050f; }
 
 .shell { position: relative; min-height: 100vh; }
 
-/* ---------- Сторінки ---------- */
-.site-header,
 main {
   position: relative;
   z-index: 3;
 }
-.page {
-  padding-top: max(var(--chrome-top), calc(var(--frame) + 5.5rem));
-  padding-inline: var(--frame);
-  padding-bottom: calc(var(--frame) + 6.5rem); /* місце під нижню панель */
-}
+.page { min-height: 100svh; }
 .page--intro {
-  min-height: 100svh;
   padding-top: var(--chrome-top);
+  padding-inline: var(--frame);
   padding-bottom: var(--frame);
 }
 
-/* ---------- Рамка й місяці: частина сторінки Intro, не фіксовані ---------- */
+/* ---------- Рамка: Г-подібні дужки + зірки ---------- */
+/* На Intro рамка лежить усередині сторінки (absolute) і зникає разом із нею. */
 .intro-stage {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
+/* На інших сторінках рамка фіксована над усім, включно з кейсом */
+.frame-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
 .frame {
   position: absolute;
   inset: var(--frame);
-  border: 2px solid var(--color-gold);
+  border: 2px solid var(--gold);
 }
 .frame__corner {
   position: absolute;
   width: var(--corner);
   height: var(--corner);
-  color: var(--color-gold);
+  color: var(--gold);
 }
 .frame__corner svg {
   position: absolute;
@@ -69,38 +71,22 @@ main {
 .frame__corner--bl svg { bottom: calc(var(--corner) * 0.1); left: calc(var(--corner) * 0.1); }
 .frame__corner--br svg { bottom: calc(var(--corner) * 0.1); right: calc(var(--corner) * 0.1); }
 
+/* ---------- Місяці ---------- */
 .moons {
+  display: flex;
+  gap: var(--moon-gap);
+  color: var(--gold);
+}
+.moons__icon { width: var(--moon-size); height: var(--moon-size); display: block; }
+/* На Intro: по центру під верхньою лінією рамки */
+.intro-stage .moons {
   position: absolute;
   top: var(--moon-top);
   left: 0;
   right: 0;
   width: max-content;
   margin-inline: auto; /* центр без transform, щоб не заважати переходу */
-  display: flex;
-  gap: var(--moon-gap);
-  color: var(--color-gold);
 }
-.moons__icon { width: var(--moon-size); height: var(--moon-size); display: block; }
-
-/* Шапка (монограма й мова) на інших сторінках */
-.shell .site-header {
-  position: absolute;
-  top: calc(var(--frame) + 12px);
-  left: 0;
-  right: 0;
-  padding: 0 calc(var(--frame) + 16px);
-  z-index: 3;
-}
-
-/* Нижня панель */
-.bottom-nav {
-  background: none;
-  padding-bottom: calc(var(--frame) + 6px + env(safe-area-inset-bottom));
-}
-.shell .site-header,
-.bottom-nav { animation: shell-in 0.6s ease both; }
-@keyframes shell-in { from { opacity: 0; } to { opacity: 1; } }
-body { padding-bottom: 0; }
 
 /* На час переходу: без прокрутки й без кліків */
 html[data-transition] { overflow: hidden; pointer-events: none; }

@@ -2,8 +2,8 @@ import { useCallback, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import SpaceBackground from './SpaceBackground.jsx'
 import TransitionHole from './TransitionHole.jsx'
+import Frame from './Frame.jsx'
 import Header from './Header.jsx'
-import BottomNav from './BottomNav.jsx'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 import { useTransition } from '../transition/TransitionContext.jsx'
 
@@ -13,10 +13,11 @@ export default function Layout() {
   const { targets } = useTransition()
   const isIntro = pathname === '/'
 
-  // Нова сторінка — завжди з верху
+  // Нова сторінка (не кейс, він усередині Projects) — завжди з верху
+  const section = pathname.split('/')[1] || ''
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [section])
 
   const setPage = useCallback(
     (el) => {
@@ -25,7 +26,9 @@ export default function Layout() {
     [targets],
   )
 
-  // Рамка й місяці тепер частина сторінки Intro (як цифра «I»), у layout їх немає.
+  // SpaceBackground змонтований один раз. На Intro рамка й місяці лежать усередині самої сторінки
+  // (див. Intro.jsx). На інших сторінках рамка, хедер і навігація стоять усередині <main>,
+  // тому з'являються разом зі сторінкою після переходу, а не раніше.
   return (
     <div className="shell">
       <SpaceBackground />
@@ -33,18 +36,17 @@ export default function Layout() {
       <a href="#main" className="skip-link">
         {t('skip')}
       </a>
-      {/* На Intro шапки й нижньої панелі немає (макет), на інших сторінках вони є */}
-      {!isIntro && <Header />}
-      <main
-        id="main"
-        tabIndex={-1}
-        ref={setPage}
-        data-path={pathname}
-        className={isIntro ? 'page page--intro' : 'page'}
-      >
+      <main id="main" tabIndex={-1} ref={setPage} data-path={pathname} className={isIntro ? 'page page--intro' : 'page'}>
+        {!isIntro && (
+          <>
+            <div className="frame-layer">
+              <Frame />
+            </div>
+            <Header />
+          </>
+        )}
         <Outlet />
       </main>
-      {!isIntro && <BottomNav />}
     </div>
   )
 }

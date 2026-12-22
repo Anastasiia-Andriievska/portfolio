@@ -3,10 +3,12 @@ import { ui } from './ui.js'
 
 const I18nContext = createContext(null)
 
-// Значення виду { uk: '...', en: '...' } беремо за поточною мовою; решту (рядки, масиви) повертаємо як є.
+// Значення виду { en, ua } (або { en, uk }) беремо за поточною мовою; решту (рядки, масиви) повертаємо як є.
+// Внутрішній код мови 'uk', але у даних можна писати і ua, і uk.
 export function pick(value, lang) {
-  if (value && typeof value === 'object' && !Array.isArray(value) && ('uk' in value || 'en' in value)) {
-    return value[lang] ?? value.en ?? value.uk
+  if (value && typeof value === 'object' && !Array.isArray(value) && ('uk' in value || 'ua' in value || 'en' in value)) {
+    const own = lang === 'uk' ? (value.uk ?? value.ua) : value.en
+    return own ?? value.en ?? value.uk ?? value.ua
   }
   return value
 }

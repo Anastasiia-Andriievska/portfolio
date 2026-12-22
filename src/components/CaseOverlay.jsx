@@ -1,0 +1,127 @@
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import Carousel from './Carousel.jsx'
+import { useI18n } from '../i18n/LanguageContext.jsx'
+import { caseSections, cases } from '../data/cases.js'
+
+// Тривалості анімації кейсу (мс). Міняй тут.
+const OPEN_MS = 650
+const CLOSE_MS = 480
+const FADE_MS = 200
+const OPEN_EASE = 'cubic-bezier(.2,.8,.2,1)'
+const CLOSE_EASE = 'cubic-bezier(.5,0,.2,1)'
+
+// clip-path: inset() від прямокутника карти (із border-radius 12px) до повного екрана
+function clipFor(r) {
+  const vw = window.innerWidth
+  const vh = window.innerHeight
+  return `inset(${r.top}px ${vw - r.right}px ${vh - r.bottom}px ${r.left}px round 12px)`
+}
+const FULL = 'inset(0px 0px 0px 0px round 0px)'
+
+// open — чи кейс має бути відкритий зараз (URL містить slug).
+// Коли open стає false, оверлей програє закриття й викликає onClosed.
+// getOrigin() повертає поточний прямокутник карти (або null).
+export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, onClosed, onRequestClose }) {
+  const { t, tr } = useI18n()
+  const ref = useRef(null)
+  const backRef = useRef(null)
+  const anim = useRef(null)
+
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    anim.current?.cancel()
+
+    if (open) {
+      const fade = reduced || !origin
+      const keyframes = fade
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [{ clipPath: clipFor(origin), opacity: 0.3 }, { clipPath: FULL, opacity: 1 }]
+      const a = el.animate(keyframes, { duration: fade ? FADE_MS : OPEN_MS, easing: OPEN_EASE, fill: 'both' })
+      anim.current = a
+      a.onfinish = () => {
+        a.cancel()
+        onOpened?.()
+      }
+      backRef.current?.focus({ preventScroll: true })
+    } else {
+      const rect = getOrigin?.()
+      const fade = reduced || !rect
+      const keyframes = fade
+        ? [{ opacity: 1 }, { opacity: 0 }]
+        : [{ clipPath: FULL, opacity: 1 }, { clipPath: clipFor(rect), opacity: 0.2 }]
+      const a = el.animate(keyframes, { duration: fade ? FADE_MS : CLOSE_MS, easing: CLOSE_EASE, fill: 'both' })
+      anim.current = a
+      a.onfinish = () => onClosed?.()
+    }
+    return () => anim.current?.cancel()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  // Esc закриває кейс
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => {
+      if (e.key === 'Escape') onRequestClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onRequestClose])
+
+  const index = cases.findIndex((c) => c.slug === item.slug)
+  const n = String(index + 1).padStart(2, '0')
+  const metaKeys = ['role', 'team', 'focus', 'tools']
+
+  return (
+    <article className="case" ref={ref} role="dialog" aria-modal="true" aria-labelledby="case-title">
+      {open && <title>{`${item.title} — ${t('case.kicker', { n })}`}</title>}
+
+      <div className="case__bar">
+        <button type="button" className="case__back" ref={backRef} onClick={onRequestClose} aria-label={t('case.backLabel')}>
+          <span aria-hidden="true">←</span> {t('case.back')}
+        </button>
+      </div>
+
+      <div className="case__inner">
+        <header className="case__head">
+          <p className="case__kicker">{t('case.kicker', { n })}</p>
+          <h1 id="case-title" className="case__title">
+            {item.title}
+          </h1>
+          <p className="case__lead">{tr(item.lead)}</p>
+        </header>
+
+        <dl className="case__meta">
+          {metaKeys.map((k) => (
+            <div key={k}>
+              <dt>{t(`case.meta.${k}`)}</dt>
+              <dd>{tr(item.meta[k])}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="case__cover">
+          {item.cover ? <img src={item.cover} alt="" /> : <span>{t('case.cover')}</span>}
+        </div>
+
+        {caseSections.map((s, i) => {
+          const body = tr(item.body[s.id])
+          const paragraphs = body ? (Array.isArray(body) ? body : [body]) : null
+          return (
+            <section key={s.id} className="case__section" aria-labelledby={`sec-${s.id}`}>
+              <p className="case__num">{String(i + 1).padStart(2, '0')}</p>
+              <h2 id={`sec-${s.id}`}>{tr(s.title)}</h2>
+              {paragraphs ? (
+                paragraphs.map((p, k) => <p key={k}>{p}</p>)
+              ) : (
+                <p className="case__placeholder">{t('case.placeholder', { title: tr(s.title).toLowerCase() })}</p>
+              )}
+              {s.carousel && <Carousel slides={item.slides} />}
+            </section>
+          )
+        })}
+      </div>
+    </article>
+  )
+}
