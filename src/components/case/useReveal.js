@@ -18,7 +18,8 @@ export function useReveal(ref, slug) {
           io.unobserve(e.target)
         })
       },
-      { root: ref.current, rootMargin: '0px 0px -8% 0px' },
+      // Великий відступ угорі: блоки, які швидко проскочили, теж вважаються побаченими
+      { root: ref.current, rootMargin: '100000px 0px -8% 0px' },
     )
     items.forEach((el) => {
       el.dataset.reveal = 'wait'

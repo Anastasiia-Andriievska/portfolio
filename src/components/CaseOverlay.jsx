@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Carousel from './Carousel.jsx'
 import Moons from './Moons.jsx'
 import Nav from './Nav.jsx'
@@ -29,9 +29,10 @@ const FULL = 'inset(0px 0px 0px 0px round 0px)'
 export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, onClosed, onRequestClose }) {
   const { t, tr } = useI18n()
   const ref = useRef(null)
-  const backRef = useRef(null)
+  const scrollRef = useRef(null)
+  const [opened, setOpened] = useState(false) // кейс розкрився повністю, можна показати зоряне небо
   const anim = useRef(null)
-  useReveal(ref, item.slug)
+  useReveal(scrollRef, item.slug)
 
   useLayoutEffect(() => {
     const el = ref.current
@@ -48,10 +49,13 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
       anim.current = a
       a.onfinish = () => {
         a.cancel()
+        setOpened(true)
         onOpened?.()
       }
-      backRef.current?.focus({ preventScroll: true })
+      // Фокус на тексті, щоб стрілки, пробіл і PageDown одразу гортали кейс
+      scrollRef.current?.focus({ preventScroll: true })
     } else {
+      setOpened(false)
       const rect = getOrigin?.()
       const fade = reduced || !rect
       const keyframes = fade
@@ -80,73 +84,75 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
   const metaKeys = ['role', 'team', 'type', 'focus', 'tools'].filter((k) => item.meta[k])
 
   return (
-    <article className="case" ref={ref} role="dialog" aria-modal="true" aria-labelledby="case-title">
+    <article className="case" ref={ref} data-sky={(open && opened) || undefined} role="dialog" aria-modal="true" aria-labelledby="case-title">
       {open && <title>{`${item.title} — ${t('case.kicker', { n })}`}</title>}
 
       <div className="case__bar">
-        <button type="button" className="case__back" ref={backRef} onClick={onRequestClose} aria-label={t('case.backLabel')}>
+        <button type="button" className="case__back" onClick={onRequestClose} aria-label={t('case.backLabel')}>
           <BackIcon />
         </button>
         <Moons />
         <Nav />
       </div>
 
-      <div className="case__inner">
-        <header className="case__head">
-          <p className="case__kicker">{t('case.kicker', { n })}</p>
-          <h1 id="case-title" className="case__title">
-            {item.title}
-          </h1>
-          <p className="case__lead">{tr(item.lead)}</p>
-        </header>
+      <div className="case__scroll" ref={scrollRef} tabIndex={0} role="region" aria-labelledby="case-title">
+        <div className="case__inner">
+          <header className="case__head">
+            <p className="case__kicker">{t('case.kicker', { n })}</p>
+            <h1 id="case-title" className="case__title">
+              {item.title}
+            </h1>
+            <p className="case__lead">{tr(item.lead)}</p>
+          </header>
 
-        <dl className="case__meta">
-          {metaKeys.map((k) => (
-            <div key={k}>
-              <dt>{t(`case.meta.${k}`)}</dt>
-              <dd>{tr(item.meta[k])}</dd>
+          <dl className="case__meta">
+            {metaKeys.map((k) => (
+              <div key={k}>
+                <dt>{t(`case.meta.${k}`)}</dt>
+                <dd>{tr(item.meta[k])}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {item.cover && item.coverLink ? (
+            <a className="case__cover media" href={item.coverLink} target="_blank" rel="noopener noreferrer">
+              <img src={item.cover} alt={tr(item.coverAlt) ?? ''} />
+              <span className="case__visit">
+                {t('case.visit')} <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> {t('case.newTab')}</span>
+              </span>
+            </a>
+          ) : (
+            <div className="case__cover media">
+              {item.cover ? <img src={item.cover} alt={tr(item.coverAlt) ?? ''} /> : <span>{t('case.cover')}</span>}
             </div>
-          ))}
-        </dl>
+          )}
 
-        {item.cover && item.coverLink ? (
-          <a className="case__cover media" href={item.coverLink} target="_blank" rel="noopener noreferrer">
-            <img src={item.cover} alt={tr(item.coverAlt) ?? ''} />
-            <span className="case__visit">
-              {t('case.visit')} <span aria-hidden="true">↗</span>
-              <span className="visually-hidden"> {t('case.newTab')}</span>
-            </span>
-          </a>
-        ) : (
-          <div className="case__cover media">
-            {item.cover ? <img src={item.cover} alt={tr(item.coverAlt) ?? ''} /> : <span>{t('case.cover')}</span>}
-          </div>
-        )}
-
-        {item.sections
-          ? item.sections.map((s, i) => (
-              <section key={s.id} className="case__section" aria-labelledby={`sec-${s.id}`}>
-                <p className="case__num">{String(i + 1).padStart(2, '0')}</p>
-                <h2 id={`sec-${s.id}`}>{tr(s.title)}</h2>
-                <CaseBlocks blocks={s.blocks} />
-              </section>
-            ))
-          : caseSections.map((s, i) => {
-              const body = tr(item.body[s.id])
-              const paragraphs = body ? (Array.isArray(body) ? body : [body]) : null
-              return (
+          {item.sections
+            ? item.sections.map((s, i) => (
                 <section key={s.id} className="case__section" aria-labelledby={`sec-${s.id}`}>
                   <p className="case__num">{String(i + 1).padStart(2, '0')}</p>
                   <h2 id={`sec-${s.id}`}>{tr(s.title)}</h2>
-                  {paragraphs ? (
-                    paragraphs.map((p, k) => <p key={k}>{p}</p>)
-                  ) : (
-                    <p className="case__placeholder">{t('case.placeholder', { title: tr(s.title).toLowerCase() })}</p>
-                  )}
-                  {s.carousel && <Carousel slides={item.slides} />}
+                  <CaseBlocks blocks={s.blocks} />
                 </section>
-              )
-            })}
+              ))
+            : caseSections.map((s, i) => {
+                const body = tr(item.body[s.id])
+                const paragraphs = body ? (Array.isArray(body) ? body : [body]) : null
+                return (
+                  <section key={s.id} className="case__section" aria-labelledby={`sec-${s.id}`}>
+                    <p className="case__num">{String(i + 1).padStart(2, '0')}</p>
+                    <h2 id={`sec-${s.id}`}>{tr(s.title)}</h2>
+                    {paragraphs ? (
+                      paragraphs.map((p, k) => <p key={k}>{p}</p>)
+                    ) : (
+                      <p className="case__placeholder">{t('case.placeholder', { title: tr(s.title).toLowerCase() })}</p>
+                    )}
+                    {s.carousel && <Carousel slides={item.slides} />}
+                  </section>
+                )
+              })}
+        </div>
       </div>
     </article>
   )
