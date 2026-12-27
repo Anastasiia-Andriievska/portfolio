@@ -1,3 +1,5 @@
+import { unexaSections } from './unexaSections.js'
+
 // Усі тексти карт і кейсів. Поля виду { en, ua } перекладаються автоматично.
 // Заміни TODO на справжній текст. Порядок у масиві = порядок карт зліва направо.
 
@@ -22,27 +24,16 @@ export const cases = [
       ua: 'Платформа, що допомагає студентам досліджувати й порівнювати світові програми з мистецтва та дизайну.',
     },
     lead: {
-      en: 'A platform that helps students explore and compare global art and design programs.',
-      ua: 'Платформа, що допомагає студентам досліджувати й порівнювати світові програми з мистецтва та дизайну.',
+      en: 'Unexa brings together art & design university programs from across the globe, enabling students to search, compare, and keep track of their options without the standard overwhelm or irrelevant rankings.',
+      ua: 'Unexa збирає університетські програми з мистецтва й дизайну з усього світу. Студенти можуть шукати, порівнювати й зберігати варіанти без перевантаження та зайвих рейтингів.',
     },
     meta: {
-      role: { en: 'UI/UX design', ua: 'UI/UX дизайн' },
+      role: { en: 'Product Designer & Co-founder', ua: 'Продуктова дизайнерка та співзасновниця' },
       team: { en: 'Team project', ua: 'Командний проєкт' },
-      focus: { en: 'University comparison', ua: 'Порівняння університетів' },
-      tools: { en: 'Figma', ua: 'Figma' },
+      type: { en: 'Web application', ua: 'Вебзастосунок' },
     },
     cover: null, // '/images/cases/unexa/cover.webp'
-    // Текст секцій: id з caseSections. null = показати плейсхолдер.
-    // Можна рядок або масив абзаців, наприклад: { en: ['p1', 'p2'], ua: ['а1', 'а2'] }
-    body: {
-      overview: null,
-      problem: null,
-      process: null,
-      solution: null,
-      result: null,
-      reflection: null,
-    },
-    slides: [null, null, null, null], // екрани для каруселі: '/images/cases/unexa/1.webp'
+    sections: unexaSections, // власні секції замість caseSections + body
   },
   {
     slug: 'pulse-team-x',

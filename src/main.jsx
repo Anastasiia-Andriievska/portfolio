@@ -33,6 +33,7 @@ import './styles/transition.css'
 import './styles/intro.css'
 import './styles/projects.css'
 import './styles/case.css'
+import './styles/case-blocks.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

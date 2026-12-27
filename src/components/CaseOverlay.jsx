@@ -1,5 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import Carousel from './Carousel.jsx'
+import Moons from './Moons.jsx'
+import Nav from './Nav.jsx'
+import CaseBlocks from './case/CaseBlocks.jsx'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 import { caseSections, cases } from '../data/cases.js'
 
@@ -71,7 +74,7 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
 
   const index = cases.findIndex((c) => c.slug === item.slug)
   const n = String(index + 1).padStart(2, '0')
-  const metaKeys = ['role', 'team', 'focus', 'tools']
+  const metaKeys = ['role', 'team', 'type', 'focus', 'tools'].filter((k) => item.meta[k])
 
   return (
     <article className="case" ref={ref} role="dialog" aria-modal="true" aria-labelledby="case-title">
@@ -79,8 +82,12 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
 
       <div className="case__bar">
         <button type="button" className="case__back" ref={backRef} onClick={onRequestClose} aria-label={t('case.backLabel')}>
-          <span aria-hidden="true">←</span> {t('case.back')}
+          <svg viewBox="0 0 72 24" aria-hidden="true">
+            <path d="M14 5L2 12l12 7zM14 12h46M39 4v16M48 12l6-7h14l-5 7 5 7H54zM55 5v14M61 5v14" />
+          </svg>
         </button>
+        <Moons />
+        <Nav />
       </div>
 
       <div className="case__inner">
@@ -101,26 +108,34 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
           ))}
         </dl>
 
-        <div className="case__cover">
+        <div className="case__cover media">
           {item.cover ? <img src={item.cover} alt="" /> : <span>{t('case.cover')}</span>}
         </div>
 
-        {caseSections.map((s, i) => {
-          const body = tr(item.body[s.id])
-          const paragraphs = body ? (Array.isArray(body) ? body : [body]) : null
-          return (
-            <section key={s.id} className="case__section" aria-labelledby={`sec-${s.id}`}>
-              <p className="case__num">{String(i + 1).padStart(2, '0')}</p>
-              <h2 id={`sec-${s.id}`}>{tr(s.title)}</h2>
-              {paragraphs ? (
-                paragraphs.map((p, k) => <p key={k}>{p}</p>)
-              ) : (
-                <p className="case__placeholder">{t('case.placeholder', { title: tr(s.title).toLowerCase() })}</p>
-              )}
-              {s.carousel && <Carousel slides={item.slides} />}
-            </section>
-          )
-        })}
+        {item.sections
+          ? item.sections.map((s, i) => (
+              <section key={s.id} className="case__section" aria-labelledby={`sec-${s.id}`}>
+                <p className="case__num">{String(i + 1).padStart(2, '0')}</p>
+                <h2 id={`sec-${s.id}`}>{tr(s.title)}</h2>
+                <CaseBlocks blocks={s.blocks} />
+              </section>
+            ))
+          : caseSections.map((s, i) => {
+              const body = tr(item.body[s.id])
+              const paragraphs = body ? (Array.isArray(body) ? body : [body]) : null
+              return (
+                <section key={s.id} className="case__section" aria-labelledby={`sec-${s.id}`}>
+                  <p className="case__num">{String(i + 1).padStart(2, '0')}</p>
+                  <h2 id={`sec-${s.id}`}>{tr(s.title)}</h2>
+                  {paragraphs ? (
+                    paragraphs.map((p, k) => <p key={k}>{p}</p>)
+                  ) : (
+                    <p className="case__placeholder">{t('case.placeholder', { title: tr(s.title).toLowerCase() })}</p>
+                  )}
+                  {s.carousel && <Carousel slides={item.slides} />}
+                </section>
+              )
+            })}
       </div>
     </article>
   )
