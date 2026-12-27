@@ -32,7 +32,9 @@ export const cases = [
       team: { en: 'Team project', ua: 'Командний проєкт' },
       type: { en: 'Web application', ua: 'Вебзастосунок' },
     },
-    cover: null, // '/images/cases/unexa/cover.webp'
+    cover: '/images/cases/unexa/cover.webp',
+    coverLink: 'https://landingpage-tan-theta.vercel.app/', // клік по обкладинці
+    coverAlt: { en: 'Unexa landing page: Built for students still figuring out where to study next', ua: 'Лендинг Unexa із заголовком Built for students still figuring out where to study next' },
     sections: unexaSections, // власні секції замість caseSections + body
   },
   {

@@ -107,9 +107,19 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
           ))}
         </dl>
 
-        <div className="case__cover media">
-          {item.cover ? <img src={item.cover} alt={tr(item.coverAlt) ?? ''} /> : <span>{t('case.cover')}</span>}
-        </div>
+        {item.cover && item.coverLink ? (
+          <a className="case__cover media" href={item.coverLink} target="_blank" rel="noopener noreferrer">
+            <img src={item.cover} alt={tr(item.coverAlt) ?? ''} />
+            <span className="case__visit">
+              {t('case.visit')} <span aria-hidden="true">↗</span>
+              <span className="visually-hidden"> {t('case.newTab')}</span>
+            </span>
+          </a>
+        ) : (
+          <div className="case__cover media">
+            {item.cover ? <img src={item.cover} alt={tr(item.coverAlt) ?? ''} /> : <span>{t('case.cover')}</span>}
+          </div>
+        )}
 
         {item.sections
           ? item.sections.map((s, i) => (
