@@ -24,7 +24,7 @@ export default function Card({ item, index, flipped, onPress, cardRef }) {
               src={item.image}
               alt=""
               width="1000"
-              height="1368"
+              height="1176"
               decoding="async"
               loading={index === 0 ? 'eager' : 'lazy'}
             />

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import Carousel from './Carousel.jsx'
 import Moons from './Moons.jsx'
 import Nav from './Nav.jsx'
+import { BackIcon } from './NavIcons.jsx'
 import CaseBlocks from './case/CaseBlocks.jsx'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 import { caseSections, cases } from '../data/cases.js'
@@ -82,9 +83,7 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
 
       <div className="case__bar">
         <button type="button" className="case__back" ref={backRef} onClick={onRequestClose} aria-label={t('case.backLabel')}>
-          <svg viewBox="0 0 72 24" aria-hidden="true">
-            <path d="M14 5L2 12l12 7zM14 12h46M39 4v16M48 12l6-7h14l-5 7 5 7H54zM55 5v14M61 5v14" />
-          </svg>
+          <BackIcon />
         </button>
         <Moons />
         <Nav />
@@ -109,7 +108,7 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
         </dl>
 
         <div className="case__cover media">
-          {item.cover ? <img src={item.cover} alt="" /> : <span>{t('case.cover')}</span>}
+          {item.cover ? <img src={item.cover} alt={tr(item.coverAlt) ?? ''} /> : <span>{t('case.cover')}</span>}
         </div>
 
         {item.sections

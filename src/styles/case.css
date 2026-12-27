@@ -36,11 +36,6 @@
 }
 .case__back svg {
   width: 70%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
   transition: transform 0.3s;
 }
 @media (hover: hover) {
