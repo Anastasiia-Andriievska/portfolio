@@ -1,5 +1,5 @@
 // Секції кейсу Unexa. Кожна секція складається з блоків, які малює components/case/CaseBlocks.jsx.
-// Типи блоків: text, stats, bars, compare, database, agent, video, flow.
+// Типи блоків: text, stats, bars, compare, database, agent, video, orbit.
 const img = '/images/cases/unexa'
 
 export const unexaSections = [
@@ -30,10 +30,10 @@ export const unexaSections = [
       {
         type: 'stats',
         items: [
-          { value: '25', label: { en: 'responses in total', ua: 'відповідей загалом' } },
-          { value: '17', label: { en: 'from potential users', ua: 'від потенційних користувачів' } },
-          { value: '60%', label: { en: 'interest in studying abroad', ua: 'хочуть навчатися за кордоном' } },
-          { value: '94%', label: { en: 'interest in an all-in-one platform', ua: 'хочуть мати все на одній платформі' } },
+          { value: 25, label: { en: 'responses in total', ua: 'відповідей загалом' } },
+          { value: 17, label: { en: 'from potential users', ua: 'від потенційних користувачів' } },
+          { value: 60, suffix: '%', label: { en: 'interest in studying abroad', ua: 'хочуть навчатися за кордоном' } },
+          { value: 94, suffix: '%', label: { en: 'interest in an all-in-one platform', ua: 'хочуть мати все на одній платформі' } },
         ],
       },
       {
@@ -141,78 +141,65 @@ export const unexaSections = [
   },
   {
     id: 'team',
-    title: { en: 'How we build Unexa', ua: 'Як ми створюємо Unexa' },
+    title: { en: 'Two moons, one orbit', ua: 'Два місяці, одна орбіта' },
     blocks: [
       {
         type: 'text',
         text: {
-          en: 'There are two of us, and no handoff in between. We go from an idea to a live page ourselves, then look at the result and start the next round.',
-          ua: 'Нас двоє, і ми нікому не передаємо макети. Самі проходимо шлях від ідеї до живої сторінки, дивимося на результат і починаємо наступне коло.',
+          en: 'Unexa is made by Kateryna and me. Our tools circle around us: an idea leaves the centre, becomes code, goes live, and comes back to us as the next question.',
+          ua: 'Unexa створюємо ми з Катериною. Наші інструменти кружляють навколо нас: ідея вилітає з центру, стає кодом, виходить у світ і повертається до нас наступним запитанням.',
         },
       },
       {
-        type: 'flow',
-        loop: { en: 'check the live site → next prompt', ua: 'перевіряємо сайт → наступний промпт' },
-        links: [
-          { en: 'prompt', ua: 'промпт' },
-          { en: 'code', ua: 'код' },
-          { en: 'push', ua: 'push' },
-          { en: 'data', ua: 'дані' },
-        ],
-        // Перші двоє стоять в одній колонці, решта по одному
-        nodes: [
+        type: 'orbit',
+        people: [
           {
-            icon: 'moon',
             name: { en: 'Me', ua: 'Я' },
-            role: { en: 'Design', ua: 'Дизайн' },
             text: {
-              en: 'I design the screens in Figma and describe what each of them should do and how it should feel.',
-              ua: 'Проєктую екрани у Figma й описую, що кожен із них має робити та яке враження справляти.',
+              en: 'I design the screens in Figma and decide how each of them should work and feel.',
+              ua: 'Проєктую екрани у Figma й вирішую, як кожен із них має працювати та відчуватися.',
             },
           },
           {
-            icon: 'moonBack',
-            name: { en: 'My teammate', ua: 'Колега' },
-            role: { en: 'Co-founder', ua: 'Співзасновництво' },
+            name: { en: 'Kateryna', ua: 'Катерина' },
             text: {
-              en: 'We write prompts together, question each other’s decisions and test every new version.',
-              ua: 'Ми разом пишемо промпти, ставимо під сумнів рішення одна одної й тестуємо кожну нову версію.',
+              en: 'Together we shape ideas, question each other’s decisions and test every new version.',
+              ua: 'Разом ми формуємо ідеї, ставимо під сумнів рішення одна одної й тестуємо кожну нову версію.',
             },
           },
+        ],
+        // Планети за порядком на орбіті
+        tools: [
           {
             icon: 'sun',
             name: 'Claude',
-            role: { en: 'Vibe coding', ua: 'Вайбкодинг' },
             text: {
-              en: 'Claude turns our descriptions and designs into working code.',
-              ua: 'Claude перетворює наші описи й макети на робочий код.',
+              en: 'Brings our sketches and descriptions to life as working code.',
+              ua: 'Оживляє наші ескізи й описи, перетворюючи їх на робочий код.',
             },
           },
           {
             icon: 'branch',
             name: 'GitHub',
-            role: { en: 'Code history', ua: 'Історія коду' },
             text: {
-              en: 'GitHub keeps every version, so we can experiment and always go back.',
-              ua: 'GitHub зберігає кожну версію, тож можна експериментувати й завжди повернутися назад.',
+              en: 'Remembers every version, so we are free to experiment.',
+              ua: 'Пам’ятає кожну версію, тож ми можемо сміливо експериментувати.',
             },
           },
           {
             icon: 'planet',
             name: 'Vercel',
-            role: { en: 'Deploy', ua: 'Деплой' },
             text: {
-              en: 'Vercel puts each update online, where we can open it like any other user.',
-              ua: 'Vercel публікує кожне оновлення, і ми відкриваємо його так само, як звичайні користувачі.',
+              en: 'Launches each update, and we explore it the way our users do.',
+              ua: 'Запускає кожне оновлення, і ми досліджуємо його очима користувачів.',
             },
           },
           {
             icon: 'database',
             name: 'Supabase',
-            role: { en: 'Database', ua: 'База даних' },
             text: {
-              en: 'Supabase stores the universities and gives the interface real data instead of made-up cards.',
-              ua: 'Supabase зберігає університети й дає інтерфейсу справжні дані замість вигаданих карток.',
+              en: 'Holds our universe of universities and feeds it to every screen.',
+              ua: 'Зберігає наш всесвіт університетів і наповнює ним кожен екран.',
             },
           },
         ],

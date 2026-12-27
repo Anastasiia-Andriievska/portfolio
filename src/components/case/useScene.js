@@ -13,6 +13,14 @@ export function useInView(ref, threshold = 0.35) {
   return inView
 }
 
+// true назавжди, щойно елемент уперше з'явився на екрані
+export function useSeen(ref, threshold = 0.4) {
+  const inView = useInView(ref, threshold)
+  const [seen, setSeen] = useState(false)
+  if (inView && !seen) setSeen(true)
+  return seen
+}
+
 // Сцена з кроками. steps — тривалість кожного кроку в мс, після останнього все починається спочатку.
 // Поза екраном сцена стоїть. З prefers-reduced-motion одразу показано останній крок.
 export function useScene(steps) {

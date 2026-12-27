@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  overflow-y: auto;
+  overflow: hidden auto; /* по горизонталі не гортається: планети й комета можуть виходити за край */
   overscroll-behavior: contain;
   background: linear-gradient(180deg, rgba(7, 5, 15, 0.8), rgba(14, 8, 30, 0.88));
   color: var(--cream);
@@ -42,7 +42,6 @@
   .case__back:hover { background: rgba(217, 182, 111, 0.14); }
   .case__back:hover svg { transform: translateX(-6%); }
 }
-.case__bar .nav a { color: var(--gold); }
 
 .case__inner {
   --case-text: clamp(1rem, calc(var(--u) * 1.5), 1.9rem);

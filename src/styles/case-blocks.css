@@ -1,4 +1,4 @@
-/* Блоки кейсу (components/case/*): цифри, стовпці, до/після, сцени, відео, схема команди.
+/* Блоки кейсу (components/case/*): цифри, стовпці, до/після, сцени, відео, орбіта команди.
    --line і --panel — спільні лінія та фон панелей. */
 .case {
   --line: rgba(217, 182, 111, 0.45);
@@ -7,8 +7,8 @@
   scrollbar-color: rgba(217, 182, 111, 0.5) transparent;
 }
 .case__section > .case__text + .case__text { margin-top: 0.8em; }
-.case__section > * + :is(.stats, .bars, .media, .flow),
-.case__section > :is(.stats, .bars, .media, .flow) + * { margin-top: var(--case-gap); }
+.case__section > * + :is(.stats, .bars, .media, .orbit),
+.case__section > :is(.stats, .bars, .media, .orbit) + * { margin-top: var(--case-gap); }
 .case__section ul { list-style: none; margin-bottom: 0; padding: 0; }
 
 /* ---------- Цифри ---------- */
@@ -31,7 +31,20 @@
   color: var(--ink2);
 }
 .stats b { font: 700 clamp(1.6rem, calc(var(--u) * 2.2), 2.8rem) / 1 var(--font-display); }
-.stats span { font: 500 var(--case-small) / 1.25 var(--font-body); }
+.stats__label { font: 500 var(--case-small) / 1.25 var(--font-body); }
+
+.count { display: inline-grid; }
+.count > span { grid-area: 1 / 1; }
+.count__real { opacity: 0; }
+.stats__label,
+.bars__label {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 0.14s + 0.8s);
+}
+[data-seen] > li .stats__label,
+[data-seen] > li .bars__label { opacity: 1; transform: none; }
 
 /* ---------- Стовпці: висота пропорційна відсотку ---------- */
 .bars {
@@ -40,21 +53,30 @@
   align-items: flex-end;
   gap: clamp(8px, calc(var(--u) * 3.2), 60px);
 }
+/* li — віконце з обрізкою, .bars__bar виїжджає в нього знизу */
 .bars li {
+  flex: 0 1 calc(var(--u) * 18.6);
+  height: calc(max(var(--u), 3.6px) * 0.345 * var(--v));
+  overflow: hidden;
+  border-radius: clamp(10px, calc(var(--u) * 0.9), 18px);
+}
+.bars__bar {
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  flex: 0 1 calc(var(--u) * 18.6);
-  height: calc(max(var(--u), 3.6px) * 0.345 * var(--v));
   padding: clamp(10px, calc(var(--u) * 1.7), 32px) clamp(6px, calc(var(--u) * 1.4), 26px);
   border: 1px solid var(--line);
-  border-radius: clamp(10px, calc(var(--u) * 0.9), 18px);
+  border-radius: inherit;
   background: var(--panel);
   color: var(--gold);
   text-align: center;
+  transform: translateY(101%);
+  transition: transform 1.5s cubic-bezier(0.2, 0.75, 0.2, 1) calc(var(--i) * 0.18s + 0.3s);
 }
-.bars span { font: 500 clamp(0.75rem, calc(var(--u) * 1.4), 1.75rem) / 1.25 var(--font-body); }
+.bars[data-seen] .bars__bar { transform: none; }
+.bars__label { font: 500 clamp(0.75rem, calc(var(--u) * 1.4), 1.75rem) / 1.25 var(--font-body); }
 .bars b { font: 700 clamp(1.7rem, calc(var(--u) * 4.4), 5.2rem) / 1 var(--font-display); }
 
 /* ---------- До / після ---------- */
@@ -67,18 +89,26 @@
 }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .compare__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+/* Скло: розмитий фон, світлий край і відблиск. Спільне для ярликів і кнопки. */
+.compare__tag,
+.compare__handle svg {
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(190, 180, 215, 0.24) 45%, rgba(255, 255, 255, 0.42));
+  -webkit-backdrop-filter: blur(9px) saturate(1.5);
+  backdrop-filter: blur(9px) saturate(1.5);
+  box-shadow: 0 4px 16px rgba(21, 11, 41, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  color: var(--ink2);
+}
 .compare__tag {
   position: absolute;
-  top: 4%;
-  padding: 0.45em 0.95em;
+  top: calc(var(--u) * 0.8);
+  padding: 0.5em 1em;
   border-radius: 0.7em;
-  background: rgba(21, 11, 41, 0.82);
-  color: var(--gold);
-  font: 500 clamp(0.7rem, calc(var(--u) * 0.95), 1.15rem) / 1 var(--font-body);
+  font: 600 clamp(0.7rem, calc(var(--u) * 0.95), 1.15rem) / 1 var(--font-body);
   transition: opacity 0.25s;
 }
-.compare__tag--before { left: 28%; } /* порожнє місце поруч із заголовком Dashboard */
-.compare__tag--after { right: 2%; }
+.compare__tag--before { left: calc(var(--u) * 0.8); }
+.compare__tag--after { right: calc(var(--u) * 0.8); }
 .compare__tag[data-off] { opacity: 0; }
 .compare__handle {
   position: absolute;
@@ -96,18 +126,17 @@
   inset: 0 auto;
   left: calc(50% - 1px);
   width: 2px;
-  background: var(--ink2);
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 6px rgba(21, 11, 41, 0.5);
 }
 .compare__handle svg {
   position: relative;
   width: 44px;
   height: 44px;
   padding: 10px;
-  border: 1.5px solid var(--gold);
   border-radius: 50%;
-  background: var(--ink2);
   fill: none;
-  stroke: var(--gold);
+  stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -294,101 +323,128 @@
 }
 .clip__btn svg { display: block; fill: currentColor; }
 
-/* ---------- Схема команди ---------- */
-.flow { --node: clamp(96px, calc(var(--u) * 11.6), 230px); }
-.flow__row { display: flex; align-items: center; }
-.flow__people { display: grid; gap: calc(var(--u) * 0.9); }
-.flow__node {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.4em;
-  width: var(--node);
-  height: calc(var(--u) * 13);
-  padding: calc(var(--u) * 1);
-  border: 1px solid var(--line);
-  border-radius: clamp(10px, calc(var(--u) * 0.9), 18px);
-  background: var(--panel);
-  color: var(--gold);
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.4s, color 0.4s, transform 0.4s;
+/* ---------- Орбіта команди ---------- */
+.orbit {
+  --front: 0deg; /* де зупиняється активна планета: 0 = праворуч, 90 = знизу */
+  --ease: 1.4s cubic-bezier(0.5, 0, 0.15, 1);
+  --sky: calc(var(--u) * 40);
+  display: grid;
+  grid-template-columns: var(--sky) minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--u) * 7);
 }
-.flow__people .flow__node { height: calc(var(--u) * 7.2); }
-.flow__name { font: 700 clamp(1rem, calc(var(--u) * 1.45), 1.8rem) / 1.1 var(--font-display); }
-.flow__role { font: 400 clamp(0.72rem, calc(var(--u) * 0.88), 1.1rem) / 1.2 var(--font-body); color: var(--mist); transition: color 0.4s; }
-.flow__node svg {
+.orbit__sky {
+  position: relative;
+  width: var(--sky);
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(123, 79, 196, 0.34), transparent 78%);
+}
+.orbit__chart,
+.orbit__comet,
+.orbit__ring,
+.orbit__slot { position: absolute; inset: 0; }
+.orbit__chart,
+.orbit__comet { width: 100%; height: 100%; fill: none; stroke: var(--gold); }
+.orbit__chart { opacity: 0.5; stroke-width: 1; }
+.orbit__dash { stroke-dasharray: 2 7; }
+.orbit__comet path { stroke-width: 1.6; stroke-linecap: round; opacity: 0.55; }
+.orbit__comet .orbit__star { fill: var(--gold); stroke: none; opacity: 1; }
+.orbit__chart { animation: spin 140s linear infinite reverse paused; }
+.orbit__comet { animation: spin 16s linear infinite paused; }
+.orbit[data-playing] :is(.orbit__chart, .orbit__comet, .orbit__moon) { animation-play-state: running; }
+
+.orbit__ring { transform: rotate(calc(var(--turn) + var(--front))); transition: transform var(--ease); pointer-events: none; }
+.orbit__slot { transform: rotate(var(--a)); }
+.orbit__planet {
   position: absolute;
-  right: calc(var(--u) * 0.9);
-  bottom: calc(var(--u) * 0.9);
-  width: clamp(24px, calc(var(--u) * 3), 54px);
+  left: 87.5%; /* радіус орбіти: 150 із 400 */
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.35em;
+  width: 24%;
+  aspect-ratio: 1;
+  margin: -12% 0 0 -12%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #0f0c2b;
+  color: var(--gold);
+  font: 700 clamp(0.8rem, calc(var(--u) * 1.3), 1.6rem) / 1 var(--font-display);
+  cursor: pointer;
+  pointer-events: auto;
+  /* Обертання орбіти віднімаємо, щоб підпис завжди стояв рівно */
+  transform: rotate(calc(0deg - var(--turn) - var(--front) - var(--a)));
+  transition: transform var(--ease), background 0.5s, color 0.5s, box-shadow 0.5s;
+}
+.orbit__planet svg {
+  width: 34%;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.flow__people svg { width: clamp(20px, calc(var(--u) * 2.1), 38px); }
-@media (hover: hover) { .flow__node:hover { transform: translateY(-3px); } }
-.flow__node[aria-pressed='true'] { background: var(--gold); color: var(--ink2); }
-.flow__node[aria-pressed='true'] .flow__role { color: var(--ink2); }
-
-.flow__link { position: relative; flex: 1; align-self: center; }
-.flow__link::before {
-  content: '';
-  display: block;
-  height: 2px;
-  margin-inline: 10%;
-  background: repeating-linear-gradient(90deg, var(--gold) 0 5px, transparent 5px 11px);
-  opacity: 0.45;
-  transition: opacity 0.4s;
-}
-.flow__link[data-on]::before { opacity: 1; }
-.flow__link span {
-  position: absolute;
-  inset: auto 0 calc(100% + 8px);
-  text-align: center;
-  font: italic 400 clamp(0.72rem, calc(var(--u) * 0.88), 1.1rem) / 1 var(--font-body);
-  color: var(--mist);
-}
-.flow__loop {
-  height: calc(var(--u) * 3);
-  margin: calc(var(--u) * 0.9) calc(var(--node) / 2) 0;
-  border: 2px dashed var(--line);
-  border-top: 0;
-  border-radius: 0 0 calc(var(--u) * 1.4) calc(var(--u) * 1.4);
-  display: grid;
-  place-items: end center;
-}
-.flow__loop span {
-  transform: translateY(50%);
-  padding: 0.6em 1.1em;
+.orbit__people { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.orbit__moon {
+  width: 24.5%;
+  aspect-ratio: 1;
+  padding: 0;
   border: 1px solid var(--gold);
-  border-radius: 0.8em;
-  background: var(--ink2);
+  border-radius: 50%;
+  background: rgba(20, 20, 60, 0.85);
   color: var(--gold);
-  font: 500 clamp(0.75rem, calc(var(--u) * 0.95), 1.15rem) / 1.2 var(--font-body);
+  font: 700 clamp(0.95rem, calc(var(--u) * 1.6), 2rem) / 1 var(--font-display);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 0.5s, color 0.5s, box-shadow 0.5s;
+  animation: moon-float 5s ease-in-out infinite alternate paused;
 }
-.flow__texts { display: grid; margin-top: calc(var(--case-gap) * 0.9); }
-.flow__texts p {
+.orbit__moon + .orbit__moon { animation-delay: -5s; }
+@keyframes moon-float { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+.orbit :is(.orbit__planet, .orbit__moon)[aria-pressed='true'] {
+  z-index: 1;
+  background: var(--gold);
+  color: var(--ink2);
+  box-shadow: 0 0 calc(var(--u) * 2.4) rgba(217, 182, 111, 0.45);
+}
+@media (hover: hover) {
+  .orbit :is(.orbit__planet, .orbit__moon):hover { box-shadow: 0 0 calc(var(--u) * 1.8) rgba(217, 182, 111, 0.4); }
+}
+
+.orbit__texts { display: grid; align-items: center; }
+.orbit__texts > div {
   grid-area: 1 / 1;
-  font: 400 var(--case-text) / 1.4 var(--font-body);
-  color: var(--mist);
-  text-align: center;
-  text-wrap: balance;
-  margin: 0;
   opacity: 0;
-  transition: opacity 0.4s;
+  transform: translateX(28px);
+  transition: opacity 0.35s, transform 0.35s;
 }
-.flow__texts p[data-on] { opacity: 1; }
-.flow__texts b { font-weight: 600; color: var(--gold); }
+.orbit__texts > div[data-on] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s 0.45s, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s;
+}
+.orbit__texts h3 { font-size: clamp(1.7rem, calc(var(--u) * 3), 3.6rem); color: var(--gold); }
+.orbit__texts p { margin: 0.6em 0 0; font: 400 var(--case-text) / 1.4 var(--font-body); color: var(--mist); }
+
+/* ---------- Поява при прокрутці (useReveal.js) ---------- */
+[data-reveal] {
+  transition:
+    opacity 0.9s ease var(--reveal-delay, 0ms),
+    transform 1.1s cubic-bezier(0.16, 0.84, 0.24, 1) var(--reveal-delay, 0ms);
+}
+[data-reveal='wait'] { opacity: 0; transform: translateY(70px); }
+[data-reveal='wait']:is(h1, h2, .case__num, .case__kicker) { transform: translateX(-60px); }
+[data-reveal='wait']:is(.media, .orbit) { transform: translateY(90px) scale(0.94); }
 
 /* ---------- Телефон: сцени й схема стають вертикальними ---------- */
 @media (max-width: 700px) {
   .case .media { max-width: none; }
   .stats { grid-template-columns: 1fr 1fr; }
-  .bars li { height: calc(2.2px * var(--v)); }
+  .bars li { flex: 1; height: calc(2.2px * var(--v)); }
+  .bars__bar { padding-inline: 4px; }
+  .bars__label { font-size: 0.74rem; }
 
   .scene { grid-template-columns: minmax(0, 260px); justify-content: center; padding: 24px 18px; }
   .wire { width: 2px; height: 44px; margin: 12px auto; }
@@ -399,20 +455,17 @@
   .seeds li[data-sent] .seeds__card { transform: translateY(45%) scale(0.7); }
   .eye[data-on] .eye__iris { transform: translateY(-9px); }
 
-  .flow { --node: 100%; }
-  .flow__row { flex-direction: column; align-items: stretch; }
-  .flow__people { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .flow__node, .flow__people .flow__node { height: auto; min-height: 76px; padding: 12px 14px; }
-  .flow__people .flow__node { min-height: 100px; }
-  .flow__node svg, .flow__people svg { right: 12px; bottom: 12px; width: 26px; }
-  .flow__link { flex: none; align-self: center; height: 38px; }
-  .flow__link::before { width: 2px; height: 100%; margin: 0; background: repeating-linear-gradient(180deg, var(--gold) 0 5px, transparent 5px 11px); }
-  .flow__link span { inset: 0 auto 0 14px; display: grid; align-items: center; }
-  .flow__loop { height: auto; margin: 0; border: 0; padding-top: 16px; }
-  .flow__loop span { transform: none; }
+  .orbit { --front: 90deg; --sky: 100%; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .orbit__sky { max-width: 340px; margin-inline: auto; }
+  .orbit__planet { width: 26%; margin: -13% 0 0 -13%; font-size: 0.78rem; }
+  .orbit__moon { width: 24.5%; font-size: 0.82rem; }
+  .orbit__texts { text-align: center; align-items: start; }
+  [data-reveal='wait']:is(h1, h2, .case__num, .case__kicker) { transform: translateX(-28px); }
 }
 @keyframes wire-y { to { transform: translateY(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
   .wire i { display: none; }
+  .orbit__chart, .orbit__comet, .orbit__moon { animation: none; }
+  .stats__label, .bars__label, .bars__bar, .orbit__ring, .orbit__planet, .orbit__texts > div { transition: none !important; }
 }

@@ -46,8 +46,8 @@ export default function Compare({ before, after, width, height }) {
     >
       <img src={after.src} alt={tr(after.alt)} width={width} height={height} draggable="false" />
       <img className="compare__before" src={before.src} alt={tr(before.alt)} width={width} height={height} draggable="false" />
-      <span className="compare__tag compare__tag--before" data-off={pos < 38 || undefined}>{t('compare.before')}</span>
-      <span className="compare__tag compare__tag--after" data-off={pos > 90 || undefined}>{t('compare.after')}</span>
+      <span className="compare__tag compare__tag--before" data-off={pos < 12 || undefined}>{t('compare.before')}</span>
+      <span className="compare__tag compare__tag--after" data-off={pos > 88 || undefined}>{t('compare.after')}</span>
       <div
         className="compare__handle"
         ref={handle}

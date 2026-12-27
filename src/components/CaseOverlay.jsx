@@ -4,6 +4,7 @@ import Moons from './Moons.jsx'
 import Nav from './Nav.jsx'
 import { BackIcon } from './NavIcons.jsx'
 import CaseBlocks from './case/CaseBlocks.jsx'
+import { useReveal } from './case/useReveal.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 import { caseSections, cases } from '../data/cases.js'
 
@@ -30,6 +31,7 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
   const ref = useRef(null)
   const backRef = useRef(null)
   const anim = useRef(null)
+  useReveal(ref, item.slug)
 
   useLayoutEffect(() => {
     const el = ref.current
