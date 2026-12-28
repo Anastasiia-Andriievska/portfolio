@@ -80,10 +80,7 @@
 .route .about__when { display: grid; gap: 0.9em; }
 .route h3 { margin-top: 0.3em; }
 
-/* ---------- Навички, мови, сертифікати ---------- */
-.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 2.4); }
-.skills ul { display: flex; flex-wrap: wrap; gap: 0.6em; margin-top: 1em; }
-.skills li { padding: 0.5em 0.95em; border: 1px solid var(--line); border-radius: 2em; background: var(--panel); font: 500 var(--case-small) / 1.2 var(--font-body); color: var(--cream); }
+/* ---------- Мови, сертифікати ---------- */
 .langs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--u) * 1.4); text-align: center; }
 .langs li { display: grid; justify-items: center; }
 .langs svg { width: clamp(48px, calc(var(--u) * 5.6), 104px); fill: none; stroke: var(--gold); stroke-width: 1; }
@@ -110,8 +107,7 @@
   .jobs { gap: 32px; }
   .jobs > li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-left: calc(var(--node) + 12px); }
   .trail .node { position: absolute; left: calc(var(--node) * -1 - 12px); top: 0; }
-  .lead, .skills, .certs { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .skills { gap: 26px; }
+  .lead, .certs { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .lead li { padding: 18px; }
   .certs li { padding-top: 12px; }
   .route { grid-template-columns: minmax(0, 1fr); gap: 28px; }

@@ -104,24 +104,6 @@ export const about = {
     },
   ],
 
-  skills: [
-    {
-      title: { en: 'What I do', ua: 'Що я роблю' },
-      items: [
-        { en: 'UI/UX design', ua: 'UI/UX дизайн' },
-        { en: 'Design systems', ua: 'Дизайн-системи' },
-        { en: 'Prototyping', ua: 'Прототипування' },
-        { en: 'User research', ua: 'Дослідження користувачів' },
-        { en: 'Usability testing', ua: 'Юзабіліті-тестування' },
-      ],
-    },
-    { title: { en: 'Design tools', ua: 'Інструменти дизайну' }, items: ['Figma', 'Photoshop', 'Illustrator', 'Affinity', 'CapCut'] },
-    {
-      title: { en: 'Code and AI', ua: 'Код і ШІ' },
-      items: ['HTML', 'CSS', 'Claude', 'Gemini', 'Vibe coding', { en: 'AI images and video', ua: 'ШІ-зображення та відео' }],
-    },
-  ],
-
   // lit — яка частина місяця освітлена (0–1)
   languages: [
     { name: { en: 'Ukrainian', ua: 'Українська' }, level: { en: 'Native', ua: 'Рідна' }, lit: 1 },
@@ -143,7 +125,6 @@ export const about = {
     experience: { en: 'Experience', ua: 'Досвід' },
     leadership: { en: 'Volunteering and leadership', ua: 'Волонтерство й лідерство' },
     education: { en: 'Education', ua: 'Освіта' },
-    skills: { en: 'Skills', ua: 'Навички' },
     languages: { en: 'Languages', ua: 'Мови' },
     certificates: { en: 'Certificates', ua: 'Сертифікати' },
     project: { en: 'See the project', ua: 'Дивитися проєкт' },

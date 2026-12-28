@@ -167,21 +167,6 @@ export default function About() {
             </StarTrail>
           </Section>
 
-          <Section id="skills" title={h.skills}>
-            <div className="skills stagger">
-              {about.skills.map((g) => (
-                <div key={g.title.en}>
-                  <h3>{tr(g.title)}</h3>
-                  <ul>
-                    {g.items.map((s) => (
-                      <li key={s.en ?? s}>{tr(s)}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </Section>
-
           <Section id="languages" title={h.languages}>
             <ul className="langs stagger">
               {about.languages.map((l) => (
