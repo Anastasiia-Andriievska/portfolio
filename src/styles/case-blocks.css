@@ -566,10 +566,8 @@
     transform 1.1s cubic-bezier(0.16, 0.84, 0.24, 1) var(--reveal-delay, 0ms);
 }
 [data-reveal='wait'] { opacity: 0; transform: translateY(70px); }
-[data-reveal='wait']:is(h1, h2, .case__num, .case__kicker) { transform: translateX(-60px); }
-[data-reveal='wait']:is(.insights li) { transform: translateX(-90px); }
-[data-reveal='wait']:is(.insights li:nth-child(even)) { transform: translateX(90px); }
-[data-reveal='wait']:is(.media, .orbit) { transform: translateY(90px) scale(0.94); }
+[data-reveal='wait']:is(h1, h2, h3, .case__num, .case__kicker) { transform: translateX(-60px); }
+[data-reveal='wait']:is(.media, .orbit, .ins__art, .suits) { transform: translateY(90px) scale(0.94); }
 
 /* ---------- Телефон: сцени й схема стають вертикальними ---------- */
 @media (max-width: 700px) {
@@ -601,7 +599,7 @@
   .suits__flip { aspect-ratio: 0.55; }
   .suits__text { padding: 9px 0 5px; }
 
-  [data-reveal='wait']:is(h1, h2, .case__num, .case__kicker) { transform: translateX(-28px); }
+  [data-reveal='wait']:is(h1, h2, h3, .case__num, .case__kicker) { transform: translateX(-28px); }
 }
 @keyframes wire-y { to { transform: translateY(100%); } }
 
