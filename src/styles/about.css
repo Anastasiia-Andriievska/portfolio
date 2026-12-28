@@ -10,11 +10,8 @@
 .jobs__when { font: italic 500 var(--case-small) / 1.3 var(--font-body); color: var(--gold); }
 
 /* ---------- Вступ: текст і карта «Імператриця» ---------- */
-.about__hero { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 18.5); align-items: center; gap: calc(var(--u) * 6); }
+.about__hero { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 17.8); align-items: center; gap: calc(var(--u) * 6); }
 .arcana {
-  display: flex;
-  flex-direction: column;
-  aspect-ratio: 2 / 3;
   padding: clamp(6px, calc(var(--u) * 0.6), 12px);
   border-radius: clamp(8px, calc(var(--u) * 0.8), 16px);
   background: linear-gradient(170deg, var(--paper), var(--paper-2));
@@ -22,19 +19,9 @@
   text-align: center;
   rotate: 3deg;
 }
-.arcana__art { position: relative; flex: 1; min-height: 0; }
-.arcana p { padding: calc(var(--u) * 0.9) 0 calc(var(--u) * 0.5); font: 500 clamp(0.75rem, calc(var(--u) * 1), 1.25rem) / 1.3 var(--font-body); }
+.arcana video { display: block; width: 100%; height: auto; aspect-ratio: 864 / 1182; object-fit: cover; border-radius: clamp(5px, calc(var(--u) * 0.5), 10px); }
+.arcana p { padding: calc(var(--u) * 0.6) 0 calc(var(--u) * 0.2); font: 500 clamp(0.75rem, calc(var(--u) * 1), 1.25rem) / 1.3 var(--font-body); }
 .arcana b { display: block; font: 400 clamp(1.2rem, calc(var(--u) * 1.8), 2.2rem) / 1.2 var(--font-display); }
-.arcana[data-playing] .art { animation-play-state: running !important; }
-.art--halo { transform-origin: 50% 32.9%; animation: spin 90s linear infinite; }
-.art--figure { transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite alternate; }
-@keyframes breathe { from { transform: none; } to { transform: scale(1.004, 1.012); } }
-.art--wheat-1 { transform-origin: 50% 100%; animation: wheat 3.4s ease-in-out infinite alternate; }
-.art--wheat-2 { transform-origin: 50% 100%; animation: wheat 2.7s ease-in-out infinite alternate-reverse; }
-@keyframes wheat { from { transform: translateX(-0.6%) skewX(-3deg); } to { transform: translateX(0.6%) skewX(3deg); } }
-.art--small-1 { animation: twinkle 2.6s ease-in-out infinite alternate; }
-.art--small-2 { animation: twinkle 2.1s ease-in-out -1s infinite alternate-reverse; }
-@keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
 
 /* ---------- Досвід: лінія часу ---------- */
 .jobs { position: relative; display: grid; gap: calc(var(--u) * 3.4); }
@@ -124,7 +111,7 @@
     mask-image: var(--fade);
   }
   .about__hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .arcana { width: 190px; margin-inline: auto; }
+  .arcana { width: 230px; margin-inline: auto; }
   .arcana p { padding: 8px 0 4px; }
   .about .case__meta { margin-top: 36px; }
   .jobs { gap: 32px; }

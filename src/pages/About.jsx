@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { useInView } from '../components/case/useScene.js'
+import { prefersReduced, useInView } from '../components/case/useScene.js'
 import { useReveal } from '../components/case/useReveal.js'
 import { about } from '../data/about.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
@@ -26,20 +26,34 @@ function Moon({ lit }) {
   )
 }
 
-// Карта «Імператриця» замість фото. Шари рухаються так само, як на картах команди PulseTeamX.
+// Карта «Імператриця» замість фото: ілюстрація, що оживає (коротке відео без звуку по колу).
+// Грає, лише поки її видно; з prefers-reduced-motion лишається нерухома картинка.
 function ArcanaCard() {
   const { tr } = useI18n()
   const ref = useRef(null)
   const inView = useInView(ref, 0.1)
+
+  useEffect(() => {
+    if (inView && !prefersReduced()) ref.current.play().catch(() => {}) // якщо браузер не дозволив, видно постер
+    else ref.current.pause()
+  }, [inView])
+
   return (
-    <div className="arcana" ref={ref} data-playing={inView || undefined}>
-      <div className="arcana__art">
-        <div className="suits__scene">
-          {['base', 'halo', 'small-1', 'small-2', 'figure', 'wheat-1', 'wheat-2', 'glint'].map((n) => (
-            <img key={n} className={`art art--${n}`} src={`/images/about/empress-${n}.svg`} alt="" />
-          ))}
-        </div>
-      </div>
+    <div className="arcana">
+      <video
+        ref={ref}
+        src="/images/about/empress.mp4"
+        poster="/images/about/empress.webp"
+        width="864"
+        height="1182"
+        muted
+        loop
+        playsInline
+        disablePictureInPicture
+        preload="none"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
       <p>
         <b>{tr(about.card.name)}</b>
         {tr(about.card.text)}
