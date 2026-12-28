@@ -169,7 +169,7 @@ export const pulseSections = [
           {
             suit: 'pentacles',
             role: { en: 'UI/UX Designer', ua: 'UI/UX дизайнерка' },
-            text: { en: 'Pentacles: craft and detail', ua: 'Пентаклі: майстерність і деталі' },
+            text: { en: 'Pentacles: craft and detail', ua: 'Пентаклі: ремесло й деталі' },
           },
         ],
       },

@@ -94,7 +94,7 @@ function Insight({ art, title, text }) {
   const Art = arts[art]
   return (
     <li ref={ref} data-playing={inView || undefined}>
-      <div className="ins__panel">
+      <div className="ins__art">
         <svg viewBox="0 0 300 160" aria-hidden="true">
           <Art />
         </svg>
@@ -107,7 +107,7 @@ function Insight({ art, title, text }) {
   )
 }
 
-// Висновки дослідження: золоті панелі по черзі виходять за лівий і правий край екрана
+// Висновки дослідження: анімований малюнок по черзі ліворуч і праворуч від тексту
 export default function Insights({ items }) {
   return (
     <ul className="insights">
