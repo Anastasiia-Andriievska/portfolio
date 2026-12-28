@@ -10,7 +10,7 @@ export const about = {
     { label: { en: 'Now', ua: 'Зараз' }, value: { en: 'Unexa, Group107', ua: 'Unexa, Group107' } },
     { label: { en: 'Languages', ua: 'Мови' }, value: { en: 'English B2, Korean B1', ua: 'Англійська B2, корейська B1' } },
   ],
-  card: { name: { en: 'The Star', ua: 'Зірка' }, text: { en: 'inspiration and direction', ua: 'натхнення й напрямок' } },
+  card: { name: { en: 'The Empress', ua: 'Імператриця' }, text: { en: 'creativity and growth', ua: 'творчість і розвиток' } },
 
   // now: true — досі триває (зірка пульсує)
   experience: [

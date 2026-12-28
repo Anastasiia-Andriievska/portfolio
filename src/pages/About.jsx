@@ -26,17 +26,17 @@ function Moon({ lit }) {
   )
 }
 
-// Карта «Зірка» замість фото. Шари рухаються так само, як на картах команди PulseTeamX.
-function StarCard() {
+// Карта «Імператриця» замість фото. Шари рухаються так само, як на картах команди PulseTeamX.
+function ArcanaCard() {
   const { tr } = useI18n()
   const ref = useRef(null)
   const inView = useInView(ref, 0.1)
   return (
-    <div className="starcard" ref={ref} data-playing={inView || undefined}>
-      <div className="starcard__art">
+    <div className="arcana" ref={ref} data-playing={inView || undefined}>
+      <div className="arcana__art">
         <div className="suits__scene">
-          {['base', 'halo', 'star', 'small-1', 'small-2', 'wave-1', 'lotus-1', 'wave-2', 'lotus-2'].map((n) => (
-            <img key={n} className={`art art--${n}`} src={`/images/about/star-${n}.svg`} alt="" />
+          {['base', 'halo', 'small-1', 'small-2', 'figure', 'wheat-1', 'wheat-2', 'glint'].map((n) => (
+            <img key={n} className={`art art--${n}`} src={`/images/about/empress-${n}.svg`} alt="" />
           ))}
         </div>
       </div>
@@ -81,7 +81,7 @@ export default function About() {
               </h1>
               <p className="case__lead">{tr(about.lead)}</p>
             </header>
-            <StarCard />
+            <ArcanaCard />
           </div>
           <dl className="case__meta">
             {about.facts.map((f) => (
