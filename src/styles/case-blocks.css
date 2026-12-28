@@ -517,15 +517,66 @@
 }
 /* Ілюстрація займає все місце, яке лишив підпис */
 .suits__art { position: relative; flex: 1; min-height: 0; }
-.suits__art img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.suits__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   border: 1px solid var(--ink2);
   border-radius: clamp(5px, calc(var(--u) * 0.5), 10px);
 }
+/* Шари малюнка однакового розміру, тому завжди збігаються. Рухаються лише поки карти видно. */
+.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation-play-state: paused !important; }
+.suits[data-playing] .art { animation-play-state: running !important; }
+/* Жезли: язики полум'я живуть кожен у своєму ритмі */
+.art--flame-1, .art--flame-2, .art--flame-3 { transform-origin: 50% 36.5%; }
+.art--flame-1 { animation: flame 1.7s ease-in-out infinite alternate; }
+.art--flame-2 { animation: flame 1.15s ease-in-out -0.4s infinite alternate-reverse; }
+.art--flame-3 { animation: flame 0.8s ease-in-out -0.2s infinite alternate; }
+@keyframes flame {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(0.95, 1.07) skewX(2.5deg); }
+  60% { transform: scale(1.04, 0.95) skewX(-2deg); }
+  100% { transform: scale(0.96, 1.1) skewX(-4deg); }
+}
+.art--glow { transform-origin: 50% 26%; animation: glow 1.4s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: 0.25; transform: scale(0.92); } to { opacity: 0.75; transform: scale(1.1); } }
+.art--embers { animation: embers 2.6s ease-out infinite; }
+@keyframes embers { 0% { opacity: 0; transform: translateY(9%); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-11%); } }
+/* Мечі: корона сповзає, а потім підстрибує й сідає рівно, і меч зблискує */
+.art--crown { transform-origin: 50% 28%; animation: crown 6s infinite; }
+@keyframes crown {
+  0%, 10% { transform: none; animation-timing-function: ease-in-out; }
+  36% { transform: translate(2.5%, 0.8%) rotate(11deg); }
+  40% { transform: translate(2%, 0.6%) rotate(9.5deg); }
+  46%, 50% { transform: translate(2.8%, 1%) rotate(13deg); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  56% { transform: translateY(-4.5%) rotate(-5deg); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6); }
+  61% { transform: rotate(0deg); }
+  64% { transform: translateY(-0.9%) rotate(1.5deg); }
+  67%, 100% { transform: none; }
+}
+.art--glint { opacity: 0; animation: glint 6s infinite; }
+@keyframes glint { 0%, 63%, 78%, 100% { opacity: 0; } 69% { opacity: 1; } }
+/* Кубки: вода біжить униз усередині маски зі струменів, хвилі й лотоси гойдаються */
+.art--masked { overflow: hidden; -webkit-mask: var(--mask) center / cover no-repeat; mask: var(--mask) center / cover no-repeat; }
+.art--flow { height: 200%; transform: translateY(-50%); animation: flow 0.7s linear infinite; }
+@keyframes flow { from { transform: translateY(-50%); } to { transform: translateY(-47.0588%); } } /* рівно один крок візерунка */
+.art--wave-1, .art--wave-2 { inset: 0 auto auto -10%; width: 120%; max-width: none; }
+.art--wave-1 { animation: sway 3.4s ease-in-out infinite alternate; }
+.art--wave-2 { animation: sway 2.8s ease-in-out infinite alternate-reverse; }
+@keyframes sway { from { transform: translateX(-5%); } to { transform: translateX(5%); } }
+.art--lotus-1 { animation: bob 2.3s ease-in-out infinite alternate; }
+.art--lotus-2 { animation: bob 1.9s ease-in-out -0.9s infinite alternate-reverse; }
+@keyframes bob { from { transform: translate(-0.8%, -0.7%); } to { transform: translate(0.8%, 0.9%); } }
+/* Пентаклі: відблиск пробігає по монеті, спалахують іскри */
+.art--sweep { transform: translateX(-100%); animation: sweep 3.8s ease-in-out infinite; }
+@keyframes sweep { 0%, 15% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+.art--spark-1 { transform-origin: 32% 24.1%; animation: spark-star 3.8s -2.7s infinite; }
+.art--spark-3 { transform-origin: 50% 21.8%; animation: spark-star 3.8s -2.3s infinite; }
+.art--spark-2 { transform-origin: 69.7% 51.8%; animation: spark-star 3.8s -1.8s infinite; }
+@keyframes spark-star { 0%, 30%, 100% { opacity: 0; transform: scale(0.2) rotate(-30deg); } 13% { opacity: 1; transform: none; } }
 .suits__text { padding: calc(var(--u) * 0.9) 0 calc(var(--u) * 0.7); }
 .suits h3 { font-size: clamp(1.05rem, calc(var(--u) * 1.65), 2.1rem); line-height: 1.1; }
+.suits p b { display: block; font-weight: 700; }
 .suits p { margin: 0.4em 0 0; font: 500 clamp(0.72rem, calc(var(--u) * 1), 1.25rem) / 1.25 var(--font-body); text-wrap: balance; }
 .suits__me {
   position: absolute;
@@ -607,7 +658,8 @@
   .wire i { display: none; }
   .orbit__chart, .orbit__comet, .orbit__moon { animation: none; }
   :is(.ins__bubble, .ins__lens, .ins__bar, .ins__bell, .suits__beat) { animation: none; }
-  .suits__spark { display: none; }
+  .art { animation: none !important; }
+  .suits__spark, .art--sweep, .art--glint { display: none; }
   .suits__flip { transform: none; transition: none; }
   .stats__label, .bars__label, .bars__bar, .orbit__ring, .orbit__planet, .orbit__texts > div { transition: none !important; }
 }

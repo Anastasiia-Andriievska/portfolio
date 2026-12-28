@@ -2,6 +2,35 @@ import { useRef } from 'react'
 import { useI18n } from '../../i18n/LanguageContext.jsx'
 import { useInView, useSeen } from './useScene.js'
 
+// Рухомі шари поверх нерухомої основи {масть}.svg. Рухи описано в case-blocks.css (art--…).
+const layers = {
+  wands: ['glow', 'embers', 'flame-1', 'flame-2', 'flame-3'],
+  swords: ['crown', 'glint'],
+  cups: ['streams', 'wave-1', 'lotus-1', 'wave-2', 'lotus-2'],
+  pentacles: ['mask', 'spark-1', 'spark-2', 'spark-3'],
+}
+// Маска з рухомою картинкою всередині: вода у струменях, відблиск на монеті
+const masked = { streams: 'flow', mask: 'sweep' }
+
+function SuitArt({ suit }) {
+  const src = (name) => `/images/cases/pulse/suits/${suit}${name ? `-${name}` : ''}.svg`
+  const img = (name) => <img key={name} className={`art art--${name}`} src={src(name)} alt="" />
+  return (
+    <div className="suits__scene">
+      <img className="art" src={src()} alt="" />
+      {layers[suit].map((name) =>
+        masked[name] ? (
+          <div key={name} className="art art--masked" style={{ '--mask': `url(${src(name)})` }}>
+            {img(masked[name])}
+          </div>
+        ) : (
+          img(name)
+        ),
+      )}
+    </div>
+  )
+}
+
 // Кардіограма: чотири удари, по одному під кожною картою
 const beat = 'h32l5-6 5 6h3l4-24 6 38 5-22 3 8h37'.repeat(4)
 const Line = () => (
@@ -27,12 +56,14 @@ export default function TeamSuits({ items }) {
                 <img className="suits__back" src="/images/card-back.webp" alt="" width="832" height="1248" />
                 <div className="suits__front">
                   <div className="suits__art">
-                    <img src={`/images/cases/pulse/suits/${s.suit}.svg`} alt="" width="300" height="340" />
+                    <SuitArt suit={s.suit} />
                     {s.me && <span className="suits__me">{tr(s.me)}</span>}
                   </div>
                   <div className="suits__text">
                     <h3>{tr(s.role)}</h3>
-                    <p>{tr(s.text)}</p>
+                    <p>
+                      <b>{tr(s.name)}</b> {tr(s.text)}
+                    </p>
                   </div>
                 </div>
               </div>
