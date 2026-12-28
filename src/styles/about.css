@@ -1,0 +1,155 @@
+/* Сторінка About. Каркас (прокрутка, маска під шапкою, розміри тексту) береться з case.css. */
+.about { z-index: 1; } /* під хедером сайту, а не над ним, як кейс */
+.about::before { content: none; }
+/* колесо миші над шапкою гортає сторінку під нею */
+.page:has(.about) .site-header { pointer-events: none; }
+.page:has(.about) .site-header :is(a, li) { pointer-events: auto; }
+.about h3 { font: 500 clamp(1.1rem, calc(var(--u) * 1.5), 1.9rem) / 1.25 var(--font-body); color: var(--cream); }
+.about :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.about__when,
+.jobs__when { font: italic 500 var(--case-small) / 1.3 var(--font-body); color: var(--gold); }
+
+/* ---------- Вступ: текст і карта «Зірка» ---------- */
+.about__hero { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 18.5); align-items: center; gap: calc(var(--u) * 6); }
+.starcard {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 2 / 3;
+  padding: clamp(6px, calc(var(--u) * 0.6), 12px);
+  border-radius: clamp(8px, calc(var(--u) * 0.8), 16px);
+  background: linear-gradient(170deg, var(--paper), var(--paper-2));
+  color: var(--ink2);
+  text-align: center;
+  rotate: 3deg;
+}
+.starcard__art { position: relative; flex: 1; min-height: 0; }
+.starcard p { padding: calc(var(--u) * 0.9) 0 calc(var(--u) * 0.5); font: 500 clamp(0.75rem, calc(var(--u) * 1), 1.25rem) / 1.3 var(--font-body); }
+.starcard b { display: block; font: 400 clamp(1.2rem, calc(var(--u) * 1.8), 2.2rem) / 1.2 var(--font-display); }
+.starcard[data-playing] .art { animation-play-state: running !important; }
+.art--halo { transform-origin: 50% 38.2%; animation: spin 90s linear infinite; }
+.art--star { transform-origin: 50% 38.2%; animation: star-breathe 4s ease-in-out infinite alternate; }
+@keyframes star-breathe { from { transform: scale(0.95) rotate(-2deg); } to { transform: scale(1.05) rotate(2deg); } }
+.art--small-1 { animation: twinkle 2.6s ease-in-out infinite alternate; }
+.art--small-2 { animation: twinkle 2.1s ease-in-out -1s infinite alternate-reverse; }
+@keyframes twinkle { from { opacity: 0.25; } to { opacity: 1; } }
+
+/* ---------- Досвід: лінія часу ---------- */
+.jobs { position: relative; display: grid; gap: calc(var(--u) * 3.4); }
+.jobs > li { position: relative; display: grid; grid-template-columns: calc(var(--u) * 20) minmax(0, 1fr); gap: calc(var(--u) * 2); }
+.jobs > li:not(:last-child)::before { /* відрізок лінії до наступної зірки */
+  content: '';
+  position: absolute;
+  left: calc(var(--node) / 2 - 0.5px);
+  top: calc(var(--node) * 1.15);
+  bottom: calc(var(--u) * -3.4);
+  width: 1px;
+  background: var(--line);
+}
+.jobs, .route { --node: clamp(20px, calc(var(--u) * 1.8), 34px); }
+.jobs__when { display: flex; gap: 0.8em; line-height: var(--node); }
+.node { flex: none; width: var(--node); height: var(--node); fill: var(--gold); }
+[data-now] .node { animation: node-pulse 1.8s ease-in-out infinite alternate; }
+@keyframes node-pulse { from { transform: scale(0.8); } to { transform: scale(1.2) rotate(12deg); } }
+.jobs__place { display: flex; flex-wrap: wrap; gap: 0.2em 1.2em; margin-top: 0.3em; font: 600 var(--case-small) / 1.4 var(--font-body); color: var(--gold); }
+.jobs__place a { font-weight: 500; text-underline-offset: 0.25em; }
+.jobs ul { display: grid; gap: 0.4em; margin-top: 0.8em; }
+.jobs ul li { position: relative; padding-left: 1.3em; font: 400 clamp(1rem, calc(var(--u) * 1.3), 1.65rem) / 1.4 var(--font-body); color: var(--mist); }
+.jobs ul li::before { content: ''; position: absolute; left: 0.2em; top: 0.55em; width: 0.35em; height: 0.35em; background: var(--gold); rotate: 45deg; }
+
+/* ---------- Волонтерство ---------- */
+.lead { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 1.6); }
+.lead li { padding: calc(var(--u) * 1.9); border: 1px solid var(--line); border-radius: clamp(10px, calc(var(--u) * 0.9), 18px); background: var(--panel); }
+.lead h3 { margin-top: 0.5em; }
+.about .lead p + p, .about .route p + p { margin-top: 0; }
+.lead__role { margin-top: 0.2em; font: 600 var(--case-small) / 1.4 var(--font-body); color: var(--gold); }
+.lead li > p:last-child, .route li > p:last-child { margin-top: 0.7em !important; font: 400 var(--case-small) / 1.45 var(--font-body); color: var(--mist); }
+
+/* ---------- Освіта: сузір'я з трьох зірок ---------- */
+.route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 2.4); }
+.route li { position: relative; }
+.route li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--node) * 1.3);
+  right: calc(var(--u) * -2.4 + var(--node) * 0.3);
+  top: calc(var(--node) / 2);
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 4px, transparent 4px 10px);
+  opacity: 0.7;
+}
+.route .about__when { margin-top: 0.9em; }
+.route h3 { margin-top: 0.3em; }
+
+/* ---------- Навички, мови, сертифікати ---------- */
+.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 2.4); }
+.skills ul { display: flex; flex-wrap: wrap; gap: 0.6em; margin-top: 1em; }
+.skills li { padding: 0.5em 0.95em; border: 1px solid var(--line); border-radius: 2em; background: var(--panel); font: 500 var(--case-small) / 1.2 var(--font-body); color: var(--cream); }
+.langs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--u) * 1.4); text-align: center; }
+.langs li { display: grid; justify-items: center; }
+.langs svg { width: clamp(48px, calc(var(--u) * 5.6), 104px); fill: none; stroke: var(--gold); stroke-width: 1; }
+.langs path { fill: var(--gold); stroke: none; }
+.langs b { margin-top: 0.8em; font: 500 clamp(0.95rem, calc(var(--u) * 1.3), 1.65rem) / 1.25 var(--font-body); color: var(--cream); }
+.langs span, .certs span { font: 400 var(--case-small) / 1.4 var(--font-body); color: var(--gold); }
+.certs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.6); }
+.certs li { display: grid; gap: 0.3em; padding-top: 1em; border-top: 1px solid var(--line); }
+.certs b { font: 500 clamp(1rem, calc(var(--u) * 1.3), 1.65rem) / 1.3 var(--font-body); color: var(--cream); }
+.certs span { color: var(--mist); }
+
+/* ---------- Наступна карта ---------- */
+.next { display: grid; grid-template-columns: calc(var(--u) * 13) minmax(0, 1fr); align-items: center; gap: calc(var(--u) * 5); padding-bottom: calc(var(--u) * 2); }
+.next img { width: 100%; height: auto; border-radius: clamp(8px, calc(var(--u) * 0.8), 16px); rotate: -5deg; box-shadow: 0 0 calc(var(--u) * 3) rgba(123, 79, 196, 0.45); }
+.next__links { display: flex; flex-wrap: wrap; gap: 0.9em; margin-top: 1.6em; }
+.next__links a {
+  padding: 0.85em 1.5em;
+  border: 1.5px solid var(--gold);
+  border-radius: 0.9em;
+  color: var(--gold);
+  font: 600 clamp(0.95rem, calc(var(--u) * 1.15), 1.45rem) / 1.1 var(--font-body);
+  text-decoration: none;
+  transition: transform 0.3s, background 0.3s;
+}
+.next__links a:first-child { background: var(--gold); color: var(--ink2); }
+@media (hover: hover) { .next__links a:hover { transform: translateY(-3px); } .next__links a:last-child:hover { background: rgba(217, 182, 111, 0.14); } }
+
+@media (max-width: 700px) {
+  .about { --bar: calc(var(--frame) + 86px); }
+  .about .case__inner { padding-bottom: calc(var(--frame) + 130px); } /* місце над нижньою навігацією */
+  .about .case__scroll { /* текст розчиняється і під шапкою, і над нижньою навігацією */
+    --nav: calc(var(--frame) + 98px + env(safe-area-inset-bottom));
+    --fade: linear-gradient(180deg, transparent var(--bar), #000 calc(var(--bar) + 20px), #000 calc(100% - var(--nav) - 24px), transparent calc(100% - var(--nav)));
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .about__hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .starcard { width: 190px; margin-inline: auto; }
+  .starcard p { padding: 8px 0 4px; }
+  .about .case__meta { margin-top: 36px; }
+  .jobs { gap: 32px; }
+  .jobs > li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-left: calc(var(--node) + 12px); }
+  .jobs > li:not(:last-child)::before { bottom: -32px; }
+  .jobs__when .node { position: absolute; left: 0; }
+  .lead, .skills, .certs { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .skills { gap: 26px; }
+  .lead li { padding: 18px; }
+  .certs li { padding-top: 12px; }
+  .route { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .route li { padding-left: calc(var(--node) + 12px); }
+  .route .node { position: absolute; left: 0; top: -2px; }
+  .route .about__when { margin-top: 0; }
+  .route li:not(:last-child)::before {
+    left: calc(var(--node) / 2);
+    right: auto;
+    top: calc(var(--node) * 1.1);
+    bottom: -24px;
+    width: 1px;
+    height: auto;
+    background: repeating-linear-gradient(180deg, var(--gold) 0 4px, transparent 4px 10px);
+  }
+  .langs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 8px; }
+  .next { grid-template-columns: minmax(0, 1fr); gap: 32px; text-align: center; }
+  .next img { width: 130px; margin-inline: auto; }
+  .next__links { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .node { animation: none !important; }
+}

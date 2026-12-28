@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Intro from './pages/Intro.jsx'
 import Projects from './pages/Projects.jsx'
+import About from './pages/About.jsx'
 import Stub from './pages/Stub.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -12,7 +13,7 @@ export default function App() {
         <Route index element={<Intro />} />
         {/* /projects і /projects/:slug: одна сторінка, кейс відкривається поверх колоди */}
         <Route path="projects/:slug?" element={<Projects />} />
-        <Route path="about" element={<Stub titleKey="nav.about" />} />
+        <Route path="about" element={<About />} />
         <Route path="prediction" element={<Stub titleKey="nav.prediction" />} />
         <Route path="contacts" element={<Stub titleKey="nav.contacts" />} />
         <Route path="*" element={<NotFound />} />

@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n/LanguageContext.jsx'
 
-// Заглушка для About / Prediction / Contacts: той самий layout, заголовок і «Coming soon».
+// Заглушка для Prediction / Contacts: той самий layout, заголовок і «Coming soon».
 export default function Stub({ titleKey }) {
   const { t } = useI18n()
   return (
