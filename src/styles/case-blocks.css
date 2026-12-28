@@ -566,6 +566,20 @@
 .art--masked { overflow: hidden; -webkit-mask: var(--mask) center / cover no-repeat; mask: var(--mask) center / cover no-repeat; }
 .art--flow { height: 200%; transform: translateY(-50%); animation: flow 0.7s linear infinite; }
 @keyframes flow { from { transform: translateY(-50%); } to { transform: translateY(-47.0588%); } } /* рівно один крок візерунка */
+/* У кубку: краплі підстрибують і падають, від центральної розходяться кола, поверхня переливається */
+.art--drop-1 { animation: drop 1.8s infinite; }
+.art--drop-2 { animation: drop 1.8s -0.8s infinite; }
+@keyframes drop {
+  0% { opacity: 0; transform: translateY(6%); animation-timing-function: cubic-bezier(0.2, 0.7, 0.5, 1); }
+  12% { opacity: 1; }
+  45% { transform: translateY(-1.5%); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5); }
+  78% { opacity: 1; }
+  84%, 100% { opacity: 0; transform: translateY(6.5%); }
+}
+.art--ripple { transform-origin: 50% 33%; opacity: 0; animation: ripple 1.8s -0.32s ease-out infinite; }
+@keyframes ripple { 0% { opacity: 1; transform: scale(0.1); } 85%, 100% { opacity: 0; transform: scale(1.2); } }
+.art--shimmer-1 { animation: sway 1.9s ease-in-out infinite alternate; }
+.art--shimmer-2 { animation: sway 2.4s ease-in-out infinite alternate-reverse; }
 .art--wave-1, .art--wave-2 { inset: 0 auto auto -10%; width: 120%; max-width: none; }
 .art--wave-1 { animation: sway 3.4s ease-in-out infinite alternate; }
 .art--wave-2 { animation: sway 2.8s ease-in-out infinite alternate-reverse; }
@@ -664,7 +678,7 @@
   .orbit__chart, .orbit__comet, .orbit__moon { animation: none; }
   :is(.ins__bubble, .ins__lens, .ins__bar, .ins__bell, .suits__beat) { animation: none; }
   .art { animation: none !important; }
-  .suits__spark, .art--rim, .art--glint { display: none; }
+  .suits__spark, .art--rim, .art--ripple, .art--glint { display: none; }
   .suits__flip { transform: none; transition: none; }
   .stats__label, .bars__label, .bars__bar, .orbit__ring, .orbit__planet, .orbit__texts > div { transition: none !important; }
 }

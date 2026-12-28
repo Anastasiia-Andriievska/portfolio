@@ -6,11 +6,11 @@ import { useInView, useSeen } from './useScene.js'
 const layers = {
   wands: ['glow', 'embers', 'flame-1', 'flame-2', 'flame-3'],
   swords: ['blade', 'crown', 'glint'],
-  cups: ['streams', 'wave-1', 'lotus-1', 'wave-2', 'lotus-2'],
+  cups: ['streams', 'surface', 'drop-1', 'drop-2', 'wave-1', 'lotus-1', 'wave-2', 'lotus-2'],
   pentacles: ['mask', 'spark-1', 'spark-2', 'spark-3'],
 }
-// Маска з рухомою картинкою всередині: вода у струменях, блиск на ободі монети
-const masked = { streams: 'flow', mask: 'rim' }
+// Маска з рухомими картинками всередині: вода у струменях і в кубку, блиск на ободі монети
+const masked = { streams: ['flow'], surface: ['shimmer-1', 'shimmer-2', 'ripple'], mask: ['rim'] }
 
 function SuitArt({ suit }) {
   const src = (name) => `/images/cases/pulse/suits/${suit}${name ? `-${name}` : ''}.svg`
@@ -21,7 +21,7 @@ function SuitArt({ suit }) {
       {layers[suit].map((name) =>
         masked[name] ? (
           <div key={name} className="art art--masked" style={{ '--mask': `url(${src(name)})` }}>
-            {img(masked[name])}
+            {masked[name].map(img)}
           </div>
         ) : (
           img(name)
