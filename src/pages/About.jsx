@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import StarTrail from '../components/StarTrail.jsx'
 import { prefersReduced, useInView } from '../components/case/useScene.js'
 import { useReveal } from '../components/case/useReveal.js'
 import { about } from '../data/about.js'
@@ -13,6 +14,15 @@ function Star() {
       <path d="M16 1l2.600 12.400L31 16l-12.400 2.600L16 31l-2.600-12.400L1 16l12.400-2.600z" />
     </svg>
   )
+}
+
+function CaseLink({ link }) {
+  const { tr } = useI18n()
+  return link ? (
+    <Link className="about__link" to={link}>
+      {tr(h.project)} →
+    </Link>
+  ) : null
 }
 
 // Фаза місяця: світла частина праворуч, lit = 0…1
@@ -97,38 +107,33 @@ export default function About() {
             </header>
             <ArcanaCard />
           </div>
-          <dl className="case__meta">
-            {about.facts.map((f) => (
-              <div key={f.label.en}>
-                <dt>{tr(f.label)}</dt>
-                <dd>{tr(f.value)}</dd>
-              </div>
-            ))}
-          </dl>
-
           <Section id="experience" title={h.experience}>
-            <ol className="jobs stagger">
-              {about.experience.map((j) => (
-                <li key={j.period.en} data-now={j.now}>
-                  <p className="jobs__when">
-                    <Star />
-                    {tr(j.period)}
-                  </p>
-                  <div>
-                    <h3>{tr(j.role)}</h3>
-                    <p className="jobs__place">
-                      {tr(j.place)}
-                      {j.link && <Link to={j.link.to}>{tr(j.link.text)} →</Link>}
+            <StarTrail scroller={scrollRef}>
+              <ol className="jobs">
+                {about.experience.map((j) => (
+                  <li key={j.period.en}>
+                    <p className="jobs__when" data-step="">
+                      <Star />
+                      {tr(j.period)}
                     </p>
-                    <ul>
-                      {j.points.map((p) => (
-                        <li key={p.en}>{tr(p)}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
+                    <div>
+                      <h3 data-step="">{tr(j.role)}</h3>
+                      <p className="jobs__place" data-step="">
+                        {tr(j.place)}
+                        <CaseLink link={j.link} />
+                      </p>
+                      <ul>
+                        {j.points.map((p) => (
+                          <li key={p.en} data-step="">
+                            {tr(p)}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </StarTrail>
           </Section>
 
           <Section id="leadership" title={h.leadership}>
@@ -139,24 +144,27 @@ export default function About() {
                   <h3>{tr(l.place)}</h3>
                   <p className="lead__role">{tr(l.role)}</p>
                   <p>{tr(l.text)}</p>
+                  <CaseLink link={l.link} />
                 </li>
               ))}
             </ul>
           </Section>
 
           <Section id="education" title={h.education}>
-            <ol className="route stagger">
-              {about.education.map((e) => (
-                <li key={e.period}>
-                  <Star />
-                  <p className="about__when">
-                    {tr(e.country)}, {e.period}
-                  </p>
-                  <h3>{tr(e.place)}</h3>
-                  <p>{tr(e.text)}</p>
-                </li>
-              ))}
-            </ol>
+            <StarTrail scroller={scrollRef}>
+              <ol className="route">
+                {about.education.map((e) => (
+                  <li key={e.period}>
+                    <p className="about__when" data-step="">
+                      <Star />
+                      {tr(e.country)}, {e.period}
+                    </p>
+                    <h3 data-step="">{tr(e.place)}</h3>
+                    <p data-step="">{tr(e.text)}</p>
+                  </li>
+                ))}
+              </ol>
+            </StarTrail>
           </Section>
 
           <Section id="skills" title={h.skills}>
@@ -198,21 +206,6 @@ export default function About() {
               ))}
             </ul>
           </Section>
-
-          <section className="case__section next" aria-labelledby="next">
-            <img src="/images/card-back.webp" alt="" width="832" height="1248" />
-            <div>
-              <h2 id="next">{tr(about.next.title)}</h2>
-              <p className="case__text">{tr(about.next.text)}</p>
-              <p className="next__links">
-                <a href={about.next.linkedin} target="_blank" rel="noopener noreferrer">
-                  {tr(h.linkedin)}
-                  <span className="visually-hidden"> {t('case.newTab')}</span>
-                </a>
-                <Link to="/projects">{tr(h.projects)}</Link>
-              </p>
-            </div>
-          </section>
         </div>
       </div>
     </div>

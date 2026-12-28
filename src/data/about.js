@@ -5,17 +5,10 @@ export const about = {
     en: 'I’m a UI/UX and product designer with a degree in Computer Science. I turn research into clear interfaces and speak the same language as developers. I’ve built design systems at Volkswagen, designed a recovery dashboard as a United Nations volunteer, and co-founded my own product, Unexa.',
     ua: 'Я UI/UX та продуктова дизайнерка з дипломом із комп’ютерних наук. Перетворюю дослідження на зрозумілі інтерфейси й говорю з розробниками однією мовою. Створювала дизайн-системи у Volkswagen, проєктувала дашборд відбудови як волонтерка ООН і стала співзасновницею власного продукту, Unexa.',
   },
-  facts: [
-    { label: { en: 'Role', ua: 'Роль' }, value: { en: 'UI/UX and Product Designer', ua: 'UI/UX та продуктова дизайнерка' } },
-    { label: { en: 'Now', ua: 'Зараз' }, value: { en: 'Unexa, Group107', ua: 'Unexa, Group107' } },
-    { label: { en: 'Languages', ua: 'Мови' }, value: { en: 'English B2, Korean B1', ua: 'Англійська B2, корейська B1' } },
-  ],
   card: { name: { en: 'The Empress', ua: 'Імператриця' }, text: { en: 'creativity and growth', ua: 'творчість і розвиток' } },
 
-  // now: true — досі триває (зірка пульсує)
   experience: [
     {
-      now: true,
       period: { en: 'July 2026 – Present', ua: 'Липень 2026 – зараз' },
       role: { en: 'Graphic Designer', ua: 'Графічна дизайнерка' },
       place: 'Group107',
@@ -26,11 +19,10 @@ export const about = {
       ],
     },
     {
-      now: true,
       period: { en: 'April 2026 – Present', ua: 'Квітень 2026 – зараз' },
       role: { en: 'Co-Founder and Product Designer', ua: 'Співзасновниця та продуктова дизайнерка' },
       place: 'Unexa',
-      link: { to: '/projects/unexa', text: { en: 'See the case', ua: 'Дивитися кейс' } },
+      link: '/projects/unexa',
       points: [
         { en: 'Run user and market research that shapes the product', ua: 'Проводжу дослідження користувачів і ринку, на яких будується продукт' },
         { en: 'Designed the dashboard that compares university programs side by side', ua: 'Спроєктувала дашборд, який порівнює університетські програми поруч' },
@@ -53,6 +45,7 @@ export const about = {
     {
       period: { en: 'Apr – June 2026', ua: 'Квіт. – черв. 2026' },
       place: 'Kharkiv IT Cluster',
+      link: '/projects/pulse-team-x',
       role: { en: 'Team Lead, UI/UX Designer', ua: 'Тімлідка, UI/UX дизайнерка' },
       text: {
         en: 'Led a team of designers from concept to tested prototype and managed the timeline.',
@@ -62,6 +55,7 @@ export const about = {
     {
       period: { en: 'Nov 2025 – Jan 2026', ua: 'Лист. 2025 – січ. 2026' },
       place: { en: 'United Nations', ua: 'ООН' },
+      link: '/projects/un-habitat',
       role: { en: 'Visualization and Design Volunteer', ua: 'Волонтерка з візуалізації та дизайну' },
       text: {
         en: 'Designed the interface, icons and map legends for a GIS-based recovery dashboard, in two languages and with accessibility in mind.',
@@ -145,15 +139,6 @@ export const about = {
     { name: 'AI Essentials', by: 'Google', year: '2025' },
   ],
 
-  next: {
-    title: { en: 'The next card could be yours', ua: 'Наступна карта може бути вашою' },
-    text: {
-      en: 'Have a project or a role in mind? Let’s see what the cards say.',
-      ua: 'Маєте проєкт або вакансію? Подивімося, що скажуть карти.',
-    },
-    linkedin: 'https://www.linkedin.com/in/anastasiia-andriievska-136244223/',
-  },
-
   headings: {
     experience: { en: 'Experience', ua: 'Досвід' },
     leadership: { en: 'Volunteering and leadership', ua: 'Волонтерство й лідерство' },
@@ -161,8 +146,6 @@ export const about = {
     skills: { en: 'Skills', ua: 'Навички' },
     languages: { en: 'Languages', ua: 'Мови' },
     certificates: { en: 'Certificates', ua: 'Сертифікати' },
-    now: { en: 'Now', ua: 'Зараз' },
-    projects: { en: 'See my projects', ua: 'Мої проєкти' },
-    linkedin: { en: 'Message me on LinkedIn', ua: 'Написати в LinkedIn' },
+    project: { en: 'See the project', ua: 'Дивитися проєкт' },
   },
 }
