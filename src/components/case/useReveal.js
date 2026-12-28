@@ -1,7 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { prefersReduced } from './useScene.js'
 
-const ITEMS = '.case__head > *, .case__meta, .case__cover, .case__section > *'
+const ITEMS = '.case__head > *, .case__meta, .case__cover, .case__inner > .clip, .case__section > :not(.insights), .insights > li'
 
 // Поява при прокрутці: елементи кейсу чекають унизу (data-reveal="wait") і вилітають, коли до них доскролили.
 // Вигляд описано в case-blocks.css. З prefers-reduced-motion нічого не ховаємо.

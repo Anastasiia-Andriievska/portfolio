@@ -1,5 +1,5 @@
 // Секції кейсу Unexa. Кожна секція складається з блоків, які малює components/case/CaseBlocks.jsx.
-// Типи блоків: text, stats, bars, compare, database, agent, video, orbit.
+// Типи блоків: text, stats, bars, compare, database, agent, video, orbit, insights, suits.
 const img = '/images/cases/unexa'
 
 export const unexaSections = [

@@ -4,6 +4,7 @@ import Moons from './Moons.jsx'
 import Nav from './Nav.jsx'
 import { BackIcon } from './NavIcons.jsx'
 import CaseBlocks from './case/CaseBlocks.jsx'
+import CaseVideo from './case/CaseVideo.jsx'
 import { useReveal } from './case/useReveal.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 import { caseSections, cases } from '../data/cases.js'
@@ -114,7 +115,9 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
             ))}
           </dl>
 
-          {item.cover && item.coverLink ? (
+          {item.coverVideo ? (
+            <CaseVideo {...item.coverVideo} />
+          ) : item.cover && item.coverLink ? (
             <a className="case__cover media" href={item.coverLink} target="_blank" rel="noopener noreferrer">
               <img src={item.cover} alt={tr(item.coverAlt) ?? ''} />
               <span className="case__visit">

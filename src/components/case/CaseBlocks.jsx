@@ -5,7 +5,9 @@ import CaseVideo from './CaseVideo.jsx'
 import Compare from './Compare.jsx'
 import Count from './Count.jsx'
 import DatabaseScene from './DatabaseScene.jsx'
+import Insights from './Insights.jsx'
 import TeamOrbit from './TeamOrbit.jsx'
+import TeamSuits from './TeamSuits.jsx'
 import { useSeen } from './useScene.js'
 
 function Text({ text }) {
@@ -58,6 +60,8 @@ const types = {
   agent: AgentScene,
   video: CaseVideo,
   orbit: TeamOrbit,
+  insights: Insights,
+  suits: TeamSuits,
 }
 
 export default function CaseBlocks({ blocks }) {
