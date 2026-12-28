@@ -5,12 +5,12 @@ import { useInView, useSeen } from './useScene.js'
 // Рухомі шари поверх нерухомої основи {масть}.svg. Рухи описано в case-blocks.css (art--…).
 const layers = {
   wands: ['glow', 'embers', 'flame-1', 'flame-2', 'flame-3'],
-  swords: ['crown', 'glint'],
+  swords: ['blade', 'crown', 'glint'],
   cups: ['streams', 'wave-1', 'lotus-1', 'wave-2', 'lotus-2'],
   pentacles: ['mask', 'spark-1', 'spark-2', 'spark-3'],
 }
-// Маска з рухомою картинкою всередині: вода у струменях, відблиск на монеті
-const masked = { streams: 'flow', mask: 'sweep' }
+// Маска з рухомою картинкою всередині: вода у струменях, блиск на ободі монети
+const masked = { streams: 'flow', mask: 'rim' }
 
 function SuitArt({ suit }) {
   const src = (name) => `/images/cases/pulse/suits/${suit}${name ? `-${name}` : ''}.svg`
