@@ -151,7 +151,7 @@ export default function About() {
           </Section>
 
           <Section id="education" title={h.education}>
-            <StarTrail scroller={scrollRef}>
+            <StarTrail scroller={scrollRef} auto>
               <ol className="route">
                 {about.education.map((e) => (
                   <li key={e.period}>

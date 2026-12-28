@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react'
 import { prefersReduced } from './case/useScene.js'
 
 const VIEW = 0.72 // на якій висоті екрана летить зірка
+const FLIGHT = 3200 // скільки мс триває політ з auto
 const clamp = (v, max) => Math.min(Math.max(v, 0), max)
 
 // Зірка летить від однієї .node до наступної разом із прокруткою, а [data-step] з'являються, коли вона до них долітає.
 // Якщо зірки стоять в один ряд, шлях горизонтальний, якщо одна під одною — вертикальний.
+// auto — зірка летить сама, один раз, щойно блок з'явився на екрані; прокрутка на неї не впливає.
 // scroller — ref контейнера з прокруткою. З prefers-reduced-motion усе видно одразу.
-export default function StarTrail({ scroller, children }) {
+export default function StarTrail({ scroller, auto = false, children }) {
   const ref = useRef(null)
 
   // Саме useEffect: ref прокрутки належить батькові й у layout-ефекті ще порожній
@@ -18,6 +20,7 @@ export default function StarTrail({ scroller, children }) {
     const steps = [...el.querySelectorAll('[data-step]')]
     let row, len, stops
     let at = null
+    let start = 0
     let raf = 0
 
     // Положення без урахування transform, щоб анімація появи не збивала розрахунок
@@ -47,14 +50,17 @@ export default function StarTrail({ scroller, children }) {
     const target = () => {
       if (box.scrollTop + box.clientHeight >= box.scrollHeight - 4) return Infinity
       const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top
-      const h = box.clientHeight
-      return row ? ((h * 0.8 - top) / (h * 0.42)) * len : h * VIEW - top
+      return box.clientHeight * VIEW - top
     }
     const max = () => Math.max(len, ...stops) + 1
-    const draw = () => {
+    const draw = (now) => {
       raf = 0
-      const goal = clamp(target(), max())
-      at = at === null || Math.abs(goal - at) < 0.5 ? goal : at + (goal - at) * 0.12
+      let goal = clamp(target(), max())
+      if (auto) {
+        if (!start && goal > 0) start = now
+        goal = start ? max() : 0
+        at = goal * clamp((now - start) / FLIGHT, 1)
+      } else at = at === null || Math.abs(goal - at) < 0.5 ? goal : at + (goal - at) * 0.12
       const star = clamp(at, len)
       el.style.setProperty('--at', `${star}px`)
       el.style.setProperty('--part', star / len)
@@ -84,7 +90,7 @@ export default function StarTrail({ scroller, children }) {
       box.removeEventListener('scroll', wake)
       steps.forEach((s) => (s.dataset.step = ''))
     }
-  }, [scroller])
+  }, [scroller, auto])
 
   return (
     <div className="trail" ref={ref}>
