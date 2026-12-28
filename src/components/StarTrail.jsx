@@ -58,7 +58,7 @@ export default function StarTrail({ scroller, auto = false, children }) {
       let goal = clamp(target(), max())
       if (auto) {
         if (!start && goal > 0) start = now
-        if (start && target() < -box.clientHeight * (1 - VIEW)) start = 0 // блок пішов за нижній край: наступного разу політ почнеться знову
+        if (start && target() < -box.clientHeight * 0.1) start = 0 // блок пішов униз екрана: ховаємо, а політ потім почнеться знову
         goal = start ? max() : 0
         at = goal * clamp((now - start) / FLIGHT, 1)
       } else at = at === null || Math.abs(goal - at) < 0.5 ? goal : at + (goal - at) * 0.12

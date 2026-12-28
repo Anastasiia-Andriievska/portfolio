@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import StarTrail from '../components/StarTrail.jsx'
 import { prefersReduced, useInView } from '../components/case/useScene.js'
-import { useReveal } from '../components/case/useReveal.js'
+import { useRevealBothWays } from '../components/case/useReveal.js'
 import { about } from '../data/about.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 
@@ -87,7 +87,7 @@ function Section({ id, title, children }) {
 export default function About() {
   const { t, tr } = useI18n()
   const scrollRef = useRef(null)
-  useReveal(scrollRef, 'about')
+  useRevealBothWays(scrollRef)
 
   // Фокус на тексті, щоб стрілки, пробіл і PageDown одразу гортали сторінку
   useEffect(() => scrollRef.current.focus({ preventScroll: true }), [])
