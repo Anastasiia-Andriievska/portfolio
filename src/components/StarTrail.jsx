@@ -5,9 +5,9 @@ const VIEW = 0.72 // на якій висоті екрана летить зір
 const FLIGHT = 3200 // скільки мс триває політ з auto
 const clamp = (v, max) => Math.min(Math.max(v, 0), max)
 
-// Зірка летить від однієї .node до наступної разом із прокруткою, а [data-step] з'являються, коли вона до них долітає.
+// Зірка летить від однієї .node до наступної разом із прокруткою, а [data-step] з'являються, коли вона до них долітає, і зникають, коли летить назад.
 // Якщо зірки стоять в один ряд, шлях горизонтальний, якщо одна під одною — вертикальний.
-// auto — зірка летить сама, один раз, щойно блок з'явився на екрані; прокрутка на неї не впливає.
+// auto — зірка летить сама, щойно блок з'явився на екрані; прокрутка на неї не впливає.
 // scroller — ref контейнера з прокруткою. З prefers-reduced-motion усе видно одразу.
 export default function StarTrail({ scroller, auto = false, children }) {
   const ref = useRef(null)
@@ -58,6 +58,7 @@ export default function StarTrail({ scroller, auto = false, children }) {
       let goal = clamp(target(), max())
       if (auto) {
         if (!start && goal > 0) start = now
+        if (start && target() < -box.clientHeight * (1 - VIEW)) start = 0 // блок пішов за нижній край: наступного разу політ почнеться знову
         goal = start ? max() : 0
         at = goal * clamp((now - start) / FLIGHT, 1)
       } else at = at === null || Math.abs(goal - at) < 0.5 ? goal : at + (goal - at) * 0.12
@@ -65,8 +66,11 @@ export default function StarTrail({ scroller, auto = false, children }) {
       el.style.setProperty('--at', `${star}px`)
       el.style.setProperty('--part', star / len)
       el.toggleAttribute('data-flying', at > 0 && star < len)
-      // Що вже з'явилося, лишається видимим і при прокрутці назад
-      steps.forEach((s, i) => at > 0 && at >= stops[i] && (s.dataset.step = 'in'))
+      // Униз текст з'являється, вгору зникає у зворотному порядку
+      steps.forEach((s, i) => {
+        const step = at > 0 && at >= stops[i] ? 'in' : 'wait'
+        if (s.dataset.step !== step) s.dataset.step = step
+      })
       if (at !== goal) raf = requestAnimationFrame(draw)
     }
     const wake = () => (raf ||= requestAnimationFrame(draw))
