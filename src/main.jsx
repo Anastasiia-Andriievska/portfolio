@@ -35,6 +35,7 @@ import './styles/projects.css'
 import './styles/case.css'
 import './styles/case-blocks.css'
 import './styles/about.css'
+import './styles/prediction.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

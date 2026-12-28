@@ -1,0 +1,215 @@
+/* Сторінка Prediction: колода, тасування, карта, що випала. Рухаються лише transform та opacity. */
+.tarot {
+  --card-w: clamp(150px, calc(var(--u) * 19), 340px);
+  --deck-x: 0px; /* де стоїть колода відносно центру */
+  --title: clamp(2.2rem, calc(var(--u) * 4), 5rem);
+  --top: calc(var(--u) * 13.85 + var(--title) * 1.05); /* де починається стіл */
+  --card-x: 0px; /* де лягає відкрита карта */
+  --ease: cubic-bezier(0.3, 0.7, 0.2, 1);
+  position: relative;
+  min-height: 100svh;
+  padding: calc(var(--u) * 9.85) var(--frame) var(--frame);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  text-align: center;
+}
+.tarot[data-phase='open'] { --deck-x: calc(var(--u) * -29); --card-x: calc(var(--u) * -6); }
+.tarot__title { font-size: var(--title); line-height: 1.05; color: var(--cream); animation: fade-in 0.5s ease both; }
+
+/* ---------- Стіл і колода ---------- */
+.tarot__table { position: relative; width: var(--card-w); aspect-ratio: 2 / 3; margin-top: calc(var(--u) * 4); animation: fade-in 0.6s ease 0.1s both; }
+.tarot__table::before { /* м'яке світло під колодою */
+  content: '';
+  position: absolute;
+  inset: -35% -70%;
+  background: radial-gradient(closest-side, rgba(123, 79, 196, 0.5), transparent);
+  transform: translateX(var(--card-x));
+  transition: transform 1.1s var(--ease);
+}
+.tarot__deck {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: calc(var(--card-w) * 0.06);
+  transform: translateX(var(--deck-x));
+  transition: transform 1.1s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.tarot[data-phase='open'] .tarot__deck { transform: translateX(var(--deck-x)) scale(0.8) rotate(-4deg); }
+.tarot__deck[aria-disabled='true'] { cursor: default; }
+.tarot__deck img {
+  --x: calc((var(--i) - 5.5) * var(--card-w) * -0.006);
+  --y: calc((var(--i) - 5.5) * var(--card-w) * -0.009);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--card-w) * 0.06);
+  box-shadow: 0 0 0 1px rgba(7, 5, 15, 0.7), 0 1px 0 1px rgba(217, 182, 111, 0.35);
+  transform: translate(var(--x), var(--y));
+  transform-origin: 50% 110%;
+  transition: transform 0.45s var(--ease);
+}
+@media (hover: hover) { /* верхні карти трохи з'їжджають: колоду можна натиснути */
+  .tarot:not([data-phase='shuffle']) .tarot__deck:hover img:nth-last-child(1) { transform: translate(var(--x), var(--y)) translateY(-4%) rotate(4deg); }
+  .tarot:not([data-phase='shuffle']) .tarot__deck:hover img:nth-last-child(2) { transform: translate(var(--x), var(--y)) translateY(-2%) rotate(1.500deg); }
+  .tarot:not([data-phase='shuffle']) .tarot__deck:hover img:nth-last-child(3) { transform: translate(var(--x), var(--y)) rotate(-1.500deg); }
+}
+.tarot[data-phase='idle'] .tarot__deck { animation: deck-float 3.6s ease-in-out infinite alternate; }
+@keyframes deck-float { to { transform: translateY(-2.5%); } }
+
+/* Тасування: двічі ділимо колоду навпіл і вплітаємо карти одну в одну, потім віяло. Разом 2.9 с (SHUFFLE у Prediction.jsx) */
+.tarot[data-phase='shuffle'] { --wait: 0s; }
+.tarot[data-phase='shuffle'][data-again] { --wait: 0.65s; }
+.tarot[data-phase='shuffle'] .tarot__deck img {
+  animation:
+    riffle 0.72s ease-in-out calc(var(--wait) + var(--i) * 18ms) 2,
+    fan 1.15s ease-in-out calc(var(--wait) + 1.7s) 1;
+}
+@keyframes riffle {
+  0%, 100% { transform: translate(var(--x), var(--y)); }
+  38%, 52% { transform: translate(calc(var(--x) + var(--side) * 57%), var(--y)) rotate(calc(var(--side) * 5deg)); }
+}
+@keyframes fan {
+  0%, 100% { transform: translate(var(--x), var(--y)); }
+  42%, 58% { transform: translate(var(--x), var(--y)) rotate(calc((var(--i) - 5.5) * 7.500deg)) scale(0.9); }
+}
+
+/* ---------- Карта, що випала: злітає з колоди, перевертається і лягає поруч ---------- */
+.tarot__drawn { position: absolute; inset: 0; pointer-events: none; transform: translateX(var(--card-x)); animation: deal 1.6s var(--ease) both; }
+@keyframes deal {
+  0% { transform: translate(0, -5%); }
+  35% { transform: translate(0, -20%) scale(1.06); }
+  100% { transform: translateX(var(--card-x)); }
+}
+.tarot__flip { position: absolute; inset: 0; transform-style: preserve-3d; animation: turn 1.1s ease-in-out 0.45s both; }
+@keyframes turn { from { transform: perspective(1400px) rotateY(-180deg); } to { transform: perspective(1400px) rotateY(0); } }
+.tarot__back, .tarot__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--card-w) * 0.06);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.tarot__back { transform: rotateY(180deg); }
+.tarot__face {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--card-w) * 0.035);
+  background: linear-gradient(170deg, var(--paper), var(--paper-2));
+  color: var(--ink2);
+  box-shadow: 0 0 calc(var(--u) * 3.5) rgba(217, 182, 111, 0.35);
+}
+.tarot__face :is(img, video) { flex: 1; width: 100%; min-height: 0; object-fit: cover; border-radius: calc(var(--card-w) * 0.035); }
+.tarot__caption { display: block; padding: 0.4em 0 0.15em; font: 400 calc(var(--card-w) * 0.088) / 1.15 var(--font-display); }
+.tarot__caption i { display: block; font: 600 0.62em / 1.2 var(--font-numeral); }
+/* Іскри в мить, коли карта відкрилася */
+.tarot__sparks i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--card-w) * 0.09);
+  aspect-ratio: 1;
+  margin: calc(var(--card-w) * -0.045);
+  background: var(--color-focus);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  opacity: 0;
+  animation: spark 1.1s ease-out 1.05s both;
+}
+@keyframes spark {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--card-w) * -0.55)) scale(0.3); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--card-w) * -1.05 * var(--far))) scale(1); }
+}
+/* «Ще одну»: карта закривається й вертається в колоду */
+.tarot[data-phase='shuffle'] .tarot__drawn { animation: put-back 0.6s ease-in-out both; }
+@keyframes put-back { from { transform: translateX(calc(var(--u) * -6)); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
+.tarot[data-phase='shuffle'] .tarot__flip { animation: turn-back 0.55s ease-in-out both; }
+@keyframes turn-back { from { transform: perspective(1400px) rotateY(0); } to { transform: perspective(1400px) rotateY(180deg); } }
+.tarot[data-phase='shuffle'] .tarot__sparks { display: none; }
+
+/* ---------- Підказка й передбачення ---------- */
+.tarot__hint { margin-top: calc(var(--u) * 3); font: italic 400 clamp(1rem, calc(var(--u) * 1.57), 1.9rem) / 1.3 var(--font-body); color: var(--gold); animation: fade-in 0.5s ease 0.3s both; }
+.tarot[data-phase='shuffle'] .tarot__hint { opacity: 0; animation: none; } /* лише для екранних читачів: на цьому місці віяло */
+.tarot__reading { display: grid; gap: calc(var(--u) * 1.1); }
+.tarot__reading > *, .tarot__again { animation: say 0.9s var(--ease) both; }
+.tarot__reading > :nth-child(1) { animation-delay: 1.35s; }
+.tarot__reading > :nth-child(2) { animation-delay: 1.5s; }
+.tarot__reading > :nth-child(3) { animation-delay: 1.7s; }
+.tarot__again { animation-delay: 2s; }
+@keyframes say { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.tarot__kicker { font: italic 500 clamp(0.95rem, calc(var(--u) * 1.25), 1.6rem) / 1.3 var(--font-body); color: var(--gold); }
+.tarot h2 { font-size: clamp(2rem, calc(var(--u) * 3.6), 4.6rem); line-height: 1.05; color: var(--cream); }
+.tarot__text { font: 400 clamp(1.05rem, calc(var(--u) * 1.55), 1.95rem) / 1.45 var(--font-body); color: var(--mist); }
+.tarot__again {
+  padding: 0.85em 1.5em;
+  border: 1.5px solid var(--gold);
+  border-radius: 0.9em;
+  background: rgba(7, 5, 15, 0.55);
+  color: var(--gold);
+  font: 600 clamp(0.95rem, calc(var(--u) * 1.15), 1.45rem) / 1.1 var(--font-body);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+@media (hover: hover) { .tarot__again:hover { background: rgba(217, 182, 111, 0.14); } }
+
+/* Комп'ютер: колода, карта і текст в один ряд */
+@media (min-width: 701px) and (orientation: landscape) {
+  .tarot[data-phase='open'] .tarot__say {
+    position: absolute;
+    left: calc(50% + var(--u) * 8);
+    top: calc(var(--top) + var(--card-w) * 0.75); /* середина карти */
+    width: calc(var(--u) * 32);
+    text-align: left;
+    transform: translateY(-50%);
+  }
+  .tarot__again { position: absolute; top: calc(var(--top) + var(--card-w) * 1.5 + var(--u) * 2.4); }
+}
+
+/* Телефон і вертикальний планшет: усе одне під одним */
+@media (max-width: 700px), (orientation: portrait) {
+  .tarot { --card-w: min(52vw, 29svh); --title: clamp(1.8rem, 8.2vw, 4rem); padding-top: calc(var(--frame) + 130px); padding-bottom: calc(var(--frame) + 40px); }
+  .tarot[data-phase='open'] { --deck-x: 0px; --card-x: 0px; }
+  .tarot[data-phase='open'] .tarot__deck { transform: translate(-16%, 2%) rotate(-11deg) scale(0.94); }
+  .tarot__table { margin-top: 30px; }
+  .tarot__hint { margin-top: 26px; }
+  .tarot__reading { gap: 8px; margin-top: 24px; padding-inline: 22px; max-width: 600px; }
+  .tarot__again { margin-top: 18px; }
+  @keyframes put-back { from { transform: none; opacity: 1; } 85% { opacity: 1; } to { transform: none; opacity: 0; } }
+}
+
+@media (max-width: 700px) { .tarot { padding-top: calc(var(--frame) + 104px); padding-bottom: calc(var(--frame) + 116px); } }
+@media (max-width: 700px) and (max-height: 700px) {
+  .tarot { --card-w: 22svh; --title: 1.8rem; padding-top: calc(var(--frame) + 92px); }
+  .tarot__table { margin-top: 18px; }
+  .tarot__reading { gap: 4px; margin-top: 14px; }
+  .tarot__kicker { display: none; }
+  .tarot h2 { font-size: 1.6rem; }
+  .tarot__text { font-size: 0.95rem; }
+  .tarot__again { margin-top: 10px; padding-block: 0.65em; }
+}
+
+/* Телефон, повернутий набік */
+@media (min-width: 701px) and (max-height: 500px) and (orientation: landscape) {
+  .tarot { --card-w: 38svh; --top: 96px; padding-top: 96px; }
+  .tarot__title { position: absolute; top: 30px; left: 0; right: 0; opacity: 0; animation: none; }
+  .tarot__table { margin-top: 0; }
+  .tarot__hint { margin-top: 12px; }
+  .tarot__kicker { display: none; }
+  .tarot h2 { font-size: 1.7rem; }
+  .tarot__text { font-size: 1rem; }
+  .tarot[data-phase='open'] .tarot__say { top: calc(var(--top) + var(--card-w) * 0.5); }
+  .tarot__again { left: calc(50% + var(--u) * 8); top: calc(var(--top) + var(--card-w) * 1.5 - 44px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarot__deck, .tarot__drawn, .tarot__flip { animation: none !important; }
+  .tarot__sparks { display: none; }
+}

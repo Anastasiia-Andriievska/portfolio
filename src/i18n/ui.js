@@ -49,6 +49,13 @@ export const ui = {
     'carousel.next': 'Наступний екран',
     'carousel.slide': 'Екран {n}',
 
+    'tarot.title': 'Що скажуть карти?',
+    'tarot.hint': 'Загадайте питання й натисніть на колоду',
+    'tarot.draw': 'Перетасувати колоду й витягнути карту',
+    'tarot.shuffling': 'Колода тасується…',
+    'tarot.yours': 'Ваша карта',
+    'tarot.again': 'Витягнути ще одну',
+
     'soon': 'Скоро тут щось буде',
     'nf.title': 'Такої сторінки немає',
     'nf.back': 'До проєктів',
@@ -101,6 +108,13 @@ export const ui = {
     'carousel.prev': 'Previous screen',
     'carousel.next': 'Next screen',
     'carousel.slide': 'Screen {n}',
+
+    'tarot.title': 'What do the cards say?',
+    'tarot.hint': 'Think of a question and tap the deck',
+    'tarot.draw': 'Shuffle the deck and draw a card',
+    'tarot.shuffling': 'Shuffling the deck…',
+    'tarot.yours': 'Your card',
+    'tarot.again': 'Draw another card',
 
     'soon': 'Coming soon',
     'nf.title': 'This page does not exist',
