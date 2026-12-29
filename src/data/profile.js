@@ -12,8 +12,8 @@ export const profile = {
   timezone: 'Europe/Kyiv',
 
   contacts: {
-    email: 'hello@example.com', // TODO
-    linkedin: 'https://www.linkedin.com/in/your-profile', // TODO
+    email: 'nast.and2001@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/anastasiia-andriievska-136244223/',
     behance: 'https://www.behance.net/your-profile', // TODO
   },
 
