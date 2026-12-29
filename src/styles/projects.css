@@ -1,6 +1,12 @@
 /* Сторінка Projects. Розміри з макета 1788×1024 через --u (див. frame.css). */
 .projects {
-  --card-w: clamp(104px, calc(var(--u) * 18.34), 328px); /* ширина карти (328 × 492 при 1788) */
+  --title: clamp(2.6rem, calc(var(--u) * 4.47), 5.4rem); /* 80px */
+  --subtitle: clamp(1rem, calc(var(--u) * 1.57), 1.9rem); /* 28px */
+  --hint: clamp(0.85rem, calc(var(--u) * 1.12), 1.4rem);
+  --top: max(calc(var(--u) * 9.85), calc(var(--frame) + var(--u) * 0.95 + 76px)); /* не вище за кнопки меню */
+  /* Скільки висоти лишається на карту, щоб підказка під нею не заходила на рамку */
+  --free: calc(100svh - var(--top) - var(--title) * 1.05 - var(--subtitle) * 1.2 - var(--hint) * 1.4 - var(--u) * 8.1 - var(--frame) - 12px);
+  --card-w: clamp(84px, min(calc(var(--u) * 18.34), calc(var(--free) / 1.5)), 328px); /* ширина карти (328 × 492 при 1788) */
   --fan-drop: calc(var(--u) * 2.2); /* наскільки бокові карти нижчі за центральну */
   --fan-angle: 8deg; /* кут бокових карт */
   --fan-gap: calc(var(--u) * 5); /* зазор між картами */
@@ -8,26 +14,26 @@
   --lift-ms: 0.45s; /* тривалість підйому */
 
   min-height: 100svh;
-  padding: max(calc(var(--u) * 9.85), calc(var(--frame) + var(--u) * 0.95 + 76px)) var(--frame) var(--frame); /* не вище за кнопки меню */
+  padding: var(--top) var(--frame) var(--frame);
   text-align: center;
 }
 .projects[data-hidden] { visibility: hidden; }
 
 .projects__title {
-  font-size: clamp(2.6rem, calc(var(--u) * 4.47), 5.4rem); /* 80px */
+  font-size: var(--title);
   line-height: 1.05;
   color: var(--cream);
   animation: fade-in 0.5s ease both;
 }
 .projects__subtitle {
   margin-top: calc(var(--u) * 1.2);
-  font: italic 400 clamp(1rem, calc(var(--u) * 1.57), 1.9rem) / 1.2 var(--font-body); /* 28px */
+  font: italic 400 var(--subtitle) / 1.2 var(--font-body);
   color: var(--gold);
   animation: fade-in 0.5s ease 0.1s both;
 }
 .projects__hint {
   margin-top: calc(var(--u) * 0.4);
-  font: 400 clamp(0.85rem, calc(var(--u) * 1.12), 1.4rem) / 1.4 var(--font-body);
+  font: 400 var(--hint) / 1.4 var(--font-body);
   color: var(--mist);
   animation: fade-in 0.5s ease 0.5s both;
 }

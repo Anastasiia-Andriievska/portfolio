@@ -1,10 +1,10 @@
 // Сторінка About. Усі тексти з CV. Поля { en, ua, ko } перекладаються автоматично.
 export const about = {
-  title: { en: 'Hi, I’m Anastasiia', ua: 'Привіт, я Анастасія', ko: '안녕하세요, 아나스타시아입니다' },
+  title: { en: 'Hi, I’m Anastasiia', ua: 'Привіт, я Анастасія', ko: '안녕, 나는 아나스타시아다' },
   lead: {
     en: 'I’m a UI/UX and product designer with a degree in Computer Science. I turn research into clear interfaces and speak the same language as developers.',
     ua: 'Я UI/UX та продуктова дизайнерка з дипломом із комп’ютерних наук. Перетворюю дослідження на зрозумілі інтерфейси й говорю з розробниками однією мовою.',
-    ko: '컴퓨터공학을 전공한 UI/UX 및 프로덕트 디자이너입니다. 리서치를 명확한 인터페이스로 바꾸고, 개발자와 같은 언어로 소통합니다.',
+    ko: '컴퓨터공학을 전공한 UI/UX 및 프로덕트 디자이너다. 리서치를 명확한 인터페이스로 바꾸고, 개발자와 같은 언어로 소통한다.',
   },
   card: { name: { en: 'The Empress', ua: 'Імператриця', ko: '여황제' }, text: { en: 'creativity and growth', ua: 'творчість і розвиток', ko: '창의성과 성장' } },
 
@@ -51,7 +51,7 @@ export const about = {
       text: {
         en: 'Led a team of designers from concept to tested prototype and managed the timeline.',
         ua: 'Провела команду UI/UX дизайнерів від ідеї до протестованого прототипу й керувала термінами.',
-        ko: '디자이너 팀을 이끌어 콘셉트부터 테스트를 마친 프로토타입까지 완성하고 일정을 관리했습니다.',
+        ko: '디자이너 팀을 이끌어 콘셉트부터 테스트를 마친 프로토타입까지 완성하고 일정을 관리했다.',
       },
     },
     {
@@ -62,7 +62,7 @@ export const about = {
       text: {
         en: 'Designed the interface, icons and map legends for a GIS-based recovery dashboard, in two languages and with accessibility in mind.',
         ua: 'Спроєктувала інтерфейс, іконки й легенди мап для GIS-дашборда відбудови: двома мовами та з увагою до доступності.',
-        ko: 'GIS 기반 복구 대시보드의 인터페이스, 아이콘, 지도 범례를 접근성을 고려해 두 가지 언어로 디자인했습니다.',
+        ko: 'GIS 기반 복구 대시보드의 인터페이스, 아이콘, 지도 범례를 접근성을 고려해 두 가지 언어로 디자인했다.',
       },
     },
     {
@@ -72,7 +72,7 @@ export const about = {
       text: {
         en: 'Headed the outgoing exchange department, built international partnerships and represented Korea at regional conferences.',
         ua: 'Очолювала напрям міжнародних обмінів, будувала партнерства й представляла Корею на регіональних конференціях.',
-        ko: '해외 파견 교류 부서를 총괄하고, 국제 파트너십을 구축했으며, 지역 콘퍼런스에서 한국을 대표했습니다.',
+        ko: '해외 파견 교류 부서를 총괄하고, 국제 파트너십을 구축했으며, 지역 콘퍼런스에서 한국을 대표했다.',
       },
     },
     {
@@ -82,7 +82,7 @@ export const about = {
       text: {
         en: 'Led the design of 4 major events: brochures, banners, merch and social media.',
         ua: 'Керувала дизайном 4 великих подій: брошури, банери, мерч і соцмережі.',
-        ko: '대형 행사 4건의 브로슈어, 배너, 굿즈, 소셜 미디어 디자인을 이끌었습니다.',
+        ko: '대형 행사 4건의 브로슈어, 배너, 굿즈, 소셜 미디어 디자인을 이끌었다.',
       },
     },
   ],

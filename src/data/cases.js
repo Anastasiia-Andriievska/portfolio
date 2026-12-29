@@ -29,7 +29,7 @@ export const cases = [
     lead: {
       en: 'Unexa brings together art & design university programs from across the globe, enabling students to search, compare, and keep track of their options without the standard overwhelm or irrelevant rankings.',
       ua: 'Unexa збирає університетські програми з мистецтва й дизайну з усього світу. Студенти можуть шукати, порівнювати й зберігати варіанти без перевантаження та зайвих рейтингів.',
-      ko: 'Unexa는 전 세계 대학의 아트·디자인 프로그램을 한곳에 모았습니다. 학생들은 정보의 홍수나 의미 없는 순위에 휘둘리지 않고 원하는 프로그램을 검색하고, 비교하고, 저장할 수 있습니다.',
+      ko: 'Unexa는 전 세계 대학의 아트·디자인 프로그램을 한곳에 모았다. 학생들은 정보의 홍수나 의미 없는 순위에 휘둘리지 않고 원하는 프로그램을 검색하고, 비교하고, 저장할 수 있다.',
     },
     meta: {
       role: { en: 'Product Designer & Co-founder', ua: 'Продуктова дизайнерка та співзасновниця', ko: '프로덕트 디자이너, 공동 창업자' },
@@ -54,7 +54,7 @@ export const cases = [
     lead: {
       en: 'PulseTeamX is an HR-tech SaaS platform designed to help teams surface how people are really feeling — before small issues turn into burnout, conflict, or resignations. We designed an intuitive, anonymous platform that makes it easy for companies to check in with their teams regularly, turning subjective gut feelings into clear, actionable insight.',
       ua: 'PulseTeamX — це HR-tech SaaS-платформа, яка допомагає побачити, як люди в команді почуваються насправді, перш ніж дрібні труднощі переростуть у вигорання, конфлікти чи звільнення. Ми спроєктували зрозумілу анонімну платформу, з якою компаніям легко регулярно дізнаватися про стан команд і перетворювати суб’єктивні відчуття на чіткі дані для дій.',
-      ko: 'PulseTeamX는 작은 문제가 번아웃, 갈등, 퇴사로 이어지기 전에 구성원의 진짜 마음을 알 수 있도록 돕는 HR 테크 SaaS 플랫폼입니다. 저희는 회사가 팀의 상태를 정기적으로 쉽게 확인할 수 있는 직관적인 익명 플랫폼을 디자인해, 주관적인 느낌을 명확하고 실행 가능한 인사이트로 바꾸었습니다.',
+      ko: 'PulseTeamX는 작은 문제가 번아웃, 갈등, 퇴사로 이어지기 전에 구성원의 진짜 마음을 알 수 있도록 돕는 HR 테크 SaaS 플랫폼이다. 우리는 회사가 팀의 상태를 정기적으로 쉽게 확인할 수 있는 직관적인 익명 플랫폼을 디자인해, 주관적인 느낌을 명확하고 실행 가능한 인사이트로 바꾸었다.',
     },
     meta: {
       role: { en: 'Team Lead, UI/UX Designer', ua: 'Тімлідка, UI/UX дизайнерка', ko: '팀 리드, UI/UX 디자이너' },
@@ -77,7 +77,7 @@ export const cases = [
     lead: {
       en: 'This project was about developing a GIS-Based Recovery Dashboard for Borodianka hromada (Kyiv Oblast). The dashboard will visualize reconstruction and environmental risk data through clear, user-friendly maps and interfaces to support transparent recovery planning.',
       ua: 'Проєкт присвячено GIS-дашборду відновлення для Бородянської громади (Київська область). Дашборд візуалізуватиме дані про відбудову й екологічні ризики за допомогою зрозумілих, зручних мап та інтерфейсів, щоб підтримати прозоре планування відновлення.',
-      ko: '우크라이나 키이우주 보로댠카 지역 공동체를 위한 GIS 기반 복구 대시보드를 만드는 프로젝트였습니다. 이 대시보드는 명확하고 사용하기 쉬운 지도와 인터페이스로 재건 및 환경 위험 데이터를 시각화해 투명한 복구 계획을 지원합니다.',
+      ko: '우크라이나 키이우주 보로댠카 지역 공동체를 위한 GIS 기반 복구 대시보드를 만드는 프로젝트였다. 이 대시보드는 명확하고 사용하기 쉬운 지도와 인터페이스로 재건 및 환경 위험 데이터를 시각화해 투명한 복구 계획을 지원한다.',
     },
     meta: {
       role: { en: 'UI/UX Designer', ua: 'UI/UX дизайнерка', ko: 'UI/UX 디자이너' },
