@@ -291,6 +291,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tarot__deck, .tarot__drawn, .tarot__flip { animation: none !important; }
+  .tarot__deck, .tarot__drawn, .tarot__flip, .tarot__reading > *, .tarot__actions { animation: none !important; }
   .tarot__sparks { display: none; }
 }

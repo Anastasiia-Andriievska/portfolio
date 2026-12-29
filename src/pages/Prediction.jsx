@@ -9,7 +9,7 @@ const SHUFFLE = 2900 // мс, скільки триває тасування (ke
 const WAIT = 650 // мс, поки попередня карта (або колода з форми) вертається на середину
 const BACK = '/images/card-back.webp'
 
-const artOf = (card) => card.art?.poster ?? card.art?.image ?? `/images/arcana/${card.slug}.svg`
+const artOf = (card) => card.art?.poster ?? card.art?.image ?? `/images/arcana/${card.slug}.webp`
 
 function Face({ card, numeral }) {
   const { tr } = useI18n()
