@@ -9,7 +9,6 @@ export default function Card({ item, index, flipped, onPress, cardRef }) {
       type="button"
       ref={cardRef}
       className={flipped ? 'card is-flipped' : 'card'}
-      style={{ '--i': index }}
       aria-label={t('card.label', { name: item.title })}
       onClick={(e) => onPress(item, e.currentTarget)}
     >

@@ -65,19 +65,9 @@
   cursor: pointer;
   container-type: inline-size; /* розміри тексту в cqw: усе масштабується разом із картою */
   transform: translateY(var(--dy)) rotate(var(--rot));
-  /* «Роздача карт» при появі сторінки */
-  animation: deal 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  animation-delay: calc(var(--i) * 0.16s + 0.1s);
 }
 .card:nth-child(1) { --rot: calc(var(--fan-angle) * -1); --dy: var(--fan-drop); }
 .card:nth-child(3) { --rot: var(--fan-angle); --dy: var(--fan-drop); }
-
-@keyframes deal {
-  from {
-    opacity: 0;
-    transform: translateY(calc(var(--dy) - 70px)) scale(0.86) rotate(0deg);
-  }
-}
 
 /* Нерухома область наведення: перевертається лише внутрішній шар, тому немає мерехтіння */
 .card::before {
@@ -233,7 +223,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { animation: none; }
   .card__lift,
   .card__flip { transition: none; }
 }
