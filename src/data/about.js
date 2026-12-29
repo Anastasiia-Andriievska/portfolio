@@ -2,8 +2,8 @@
 export const about = {
   title: { en: 'Hi, I’m Anastasiia', ua: 'Привіт, я Анастасія' },
   lead: {
-    en: 'I’m a UI/UX and product designer with a degree in Computer Science. I turn research into clear interfaces and speak the same language as developers. I’ve built design systems at Volkswagen, designed a recovery dashboard as a United Nations volunteer, and co-founded my own product, Unexa.',
-    ua: 'Я UI/UX та продуктова дизайнерка з дипломом із комп’ютерних наук. Перетворюю дослідження на зрозумілі інтерфейси й говорю з розробниками однією мовою. Створювала дизайн-системи у Volkswagen, проєктувала дашборд відбудови як волонтерка ООН і стала співзасновницею власного продукту, Unexa.',
+    en: 'I’m a UI/UX and product designer with a degree in Computer Science. I turn research into clear interfaces and speak the same language as developers.',
+    ua: 'Я UI/UX та продуктова дизайнерка з дипломом із комп’ютерних наук. Перетворюю дослідження на зрозумілі інтерфейси й говорю з розробниками однією мовою.',
   },
   card: { name: { en: 'The Empress', ua: 'Імператриця' }, text: { en: 'creativity and growth', ua: 'творчість і розвиток' } },
 
