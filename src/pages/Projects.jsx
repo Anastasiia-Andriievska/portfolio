@@ -86,11 +86,10 @@ export default function Projects() {
         <h1 className="projects__title">{t('choose')}</h1>
         <p className="projects__subtitle">{t('subtitle')}</p>
         <div className="deck">
-          {cases.map((c, i) => (
+          {cases.map((c) => (
             <Card
               key={c.slug}
               item={c}
-              index={i}
               flipped={flipped === c.slug}
               onPress={onPress}
               cardRef={(el) => {

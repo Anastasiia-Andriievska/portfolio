@@ -21,6 +21,7 @@ export const cases = [
     numeral: 'I',
     title: 'Unexa',
     image: '/images/cards/unexa.webp',
+    video: '/images/cards/unexa.mp4',
     blurb: {
       en: 'A platform that helps students explore and compare global art and design programs.',
       ua: 'Платформа, що допомагає студентам досліджувати й порівнювати світові програми з мистецтва та дизайну.',
@@ -46,6 +47,7 @@ export const cases = [
     numeral: 'II',
     title: 'PulseTeamX',
     image: '/images/cards/pulse-team-x.webp',
+    video: '/images/cards/pulse-team-x.mp4',
     blurb: {
       en: 'An HR platform that helps teams track sentiment and prevent burnout early.',
       ua: 'HR-платформа, яка допомагає командам відстежувати настрої й вчасно запобігати вигоранню.',
@@ -69,6 +71,7 @@ export const cases = [
     numeral: 'III',
     title: 'UN-Habitat',
     image: '/images/cards/un-habitat.webp',
+    video: '/images/cards/un-habitat.mp4',
     blurb: {
       en: 'A dashboard visualizing reconstruction and environmental risk data for transparent recovery planning.',
       ua: 'Дашборд, що візуалізує дані про відбудову й екологічні ризики для прозорого планування відновлення.',
