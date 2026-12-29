@@ -18,6 +18,9 @@ body {
   min-height: 100vh;
 }
 
+/* Корейська: слова не розриваємо між рядками, штучного курсиву й жирного немає */
+:lang(ko) { word-break: keep-all; font-synthesis: none; }
+
 h1,
 h2,
 h3 {

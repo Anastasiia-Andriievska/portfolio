@@ -228,8 +228,8 @@ a.case__cover:focus-visible .case__visit { background: var(--gold); color: var(-
   .case { --bar: calc(var(--frame) + 24px + 44px); }
   .case__bar { grid-template-columns: 1fr auto; padding: calc(var(--frame) + 24px) calc(var(--frame) + 28px) 0; }
   .case__bar .nav { display: none; } /* на телефоні лишаємо місце для читання */
-  .case__bar .moons { gap: 10px; }
-  .case__bar .moons__icon { width: 16px; height: 16px; }
+  .case__bar .moons { gap: 5px; }
+  .case__bar .moons__icon { width: 12px; height: 12px; }
   .case__inner { padding-inline: calc(var(--frame) + 14px); padding-top: calc(var(--bar) + 30px); }
   .case__meta { margin-block: 24px; padding: 20px 0; }
   .case__meta div { flex: 1 1 40%; }

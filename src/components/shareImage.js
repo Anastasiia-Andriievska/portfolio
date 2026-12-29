@@ -3,8 +3,8 @@ import { artOf } from '../data/arcana.js'
 
 const W = 1080
 const H = 1920
-const DISPLAY = 'Philosopher'
-const BODY = 'Montserrat'
+const DISPLAY = 'Philosopher, "Gowun Batang"'
+const BODY = 'Montserrat, "Noto Sans KR"'
 const NUMERAL = '"Montagu Slab"'
 
 const load = (src) =>
@@ -38,7 +38,7 @@ function star(ctx, x, y, r) {
 export async function shareImage({ card, numeral, kicker, name, text, invite, link }) {
   const [art] = await Promise.all([
     load(artOf(card)),
-    ...[`400 90px ${DISPLAY}`, `400 40px ${BODY}`, `600 40px ${BODY}`, `italic 400 40px ${BODY}`, `600 40px ${NUMERAL}`].map((f) => document.fonts.load(f, `${name}${text}`)),
+    ...[`400 90px ${DISPLAY}`, `400 40px ${BODY}`, `600 40px ${BODY}`, `italic 400 40px ${BODY}`, `600 40px ${NUMERAL}`].map((f) => document.fonts.load(f, `${name}${text}${kicker}${invite}`)),
   ])
   const canvas = document.createElement('canvas')
   canvas.width = W

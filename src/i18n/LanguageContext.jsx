@@ -3,11 +3,11 @@ import { ui } from './ui.js'
 
 const I18nContext = createContext(null)
 
-// Значення виду { en, ua } (або { en, uk }) беремо за поточною мовою; решту (рядки, масиви) повертаємо як є.
+// Значення виду { en, ua, ko } (або { en, uk }) беремо за поточною мовою; решту (рядки, масиви) повертаємо як є.
 // Внутрішній код мови 'uk', але у даних можна писати і ua, і uk.
 export function pick(value, lang) {
   if (value && typeof value === 'object' && !Array.isArray(value) && ('uk' in value || 'ua' in value || 'en' in value)) {
-    const own = lang === 'uk' ? (value.uk ?? value.ua) : value.en
+    const own = lang === 'uk' ? (value.uk ?? value.ua) : value[lang]
     return own ?? value.en ?? value.uk ?? value.ua
   }
   return value
@@ -17,7 +17,8 @@ export function pick(value, lang) {
 const KEY = 'lang'
 const saved = () => {
   try {
-    return localStorage.getItem(KEY) === 'uk' ? 'uk' : 'en'
+    const lang = localStorage.getItem(KEY)
+    return lang in ui ? lang : 'en'
   } catch {
     return 'en' // браузер заборонив сховище
   }
@@ -28,6 +29,7 @@ export function I18nProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    if (lang === 'ko') import('./korean.js') // шрифти з корейськими літерами потрібні лише тут
     try {
       localStorage.setItem(KEY, lang)
     } catch {

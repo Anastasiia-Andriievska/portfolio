@@ -115,3 +115,5 @@
   .route .about__when { display: block; line-height: var(--node); }
   .langs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 8px; }
 }
+/* Корейською ім'я з «입니다» довше: на телефоні зменшуємо, щоб стало в рядок */
+@media (max-width: 700px) { .about:lang(ko) h1 { font-size: min(9vw, 2.6rem); } }

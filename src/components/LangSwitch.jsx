@@ -3,6 +3,7 @@ import { useI18n } from '../i18n/LanguageContext.jsx'
 const langs = [
   { code: 'en', short: 'EN', name: 'English' },
   { code: 'uk', short: 'УКР', name: 'УКР, українська' },
+  { code: 'ko', short: 'KOR', name: 'KOR, 한국어' },
 ]
 
 // Перемикач мови: стоїть у шапці біля імені, а в кейсі біля стрілки «назад».

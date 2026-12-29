@@ -20,9 +20,9 @@
   --color-focus: #f0d28f;
 
   /* Шрифти */
-  --font-display: 'Philosopher', Georgia, serif;
+  --font-display: 'Philosopher', 'Gowun Batang', Georgia, serif;
   --font-numeral: 'Montagu Slab', Georgia, serif; /* усі римські цифри: на картах і над кулею */
-  --font-body: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Montserrat', 'Noto Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Колір неактивної навігації */
   --nav-idle: #626262;
