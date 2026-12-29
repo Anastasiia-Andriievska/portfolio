@@ -8,7 +8,7 @@ export const ui = {
     'nav.about': 'Про мене',
     'nav.prediction': 'Таро',
     'nav.contacts': 'Контакти',
-    'home.explore': 'Explore',
+    'home.explore': 'Дослідити',
 
     'choose': 'Оберіть карту',
     'subtitle': 'Три карти – три проєкти',
@@ -202,7 +202,7 @@ export const ui = {
     'nav.about': '소개',
     'nav.prediction': '타로',
     'nav.contacts': '연락처',
-    'home.explore': 'Explore',
+    'home.explore': '둘러보기',
 
     'choose': '카드를 선택하세요',
     'subtitle': '세 장의 카드 – 세 개의 프로젝트',

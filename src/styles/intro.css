@@ -116,6 +116,8 @@
   transition: opacity 0.45s ease, transform 0.45s ease;
   pointer-events: none;
 }
+/* «Дослідити» довше за «Explore»: щільніше, щоб не торкалось країв кулі */
+.orb__label:lang(uk) { padding-left: 0.16em; letter-spacing: 0.16em; font-size: clamp(0.8rem, calc(var(--u) * 1.4), 1.55rem); }
 .orb:hover .orb__label,
 .orb:focus-visible .orb__label { opacity: 1; transform: translateY(0); }
 
