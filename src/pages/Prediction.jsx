@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { prefersReduced } from '../components/case/useScene.js'
-import { arcana } from '../data/arcana.js'
+import { arcana, artOf, videoOf } from '../data/arcana.js'
+import ShareCard from '../components/ShareCard.jsx'
 import { isBirthDate, matrixOf, portraits } from '../data/matrix.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
 
@@ -9,19 +10,11 @@ const SHUFFLE = 2900 // мс, скільки триває тасування (ke
 const WAIT = 650 // мс, поки попередня карта (або колода з форми) вертається на середину
 const BACK = '/images/card-back.webp'
 
-const artOf = (card) => card.art?.poster ?? card.art?.image ?? `/images/arcana/${card.slug}.webp`
-const videoOf = (card) => (card.art ? card.art.video : `/images/arcana/${card.slug}.mp4`)
-
 function Face({ card, numeral }) {
   const { tr } = useI18n()
-  const video = videoOf(card)
   return (
     <span className="tarot__face">
-      {video ? (
-        <video src={video} poster={artOf(card)} autoPlay={!prefersReduced()} muted loop playsInline disablePictureInPicture tabIndex={-1} />
-      ) : (
-        <img src={artOf(card)} alt="" />
-      )}
+      <video src={videoOf(card)} poster={artOf(card)} autoPlay={!prefersReduced()} muted loop playsInline disablePictureInPicture tabIndex={-1} />
       <span className="tarot__caption">
         <i>{numeral}</i>
         {tr(card.name)}
@@ -164,6 +157,7 @@ export default function Prediction() {
   const again = () => (center ? go('form') : drawDay())
   const againLabel = t(center ? 'tarot.otherDate' : 'tarot.again')
   const portrait = portraits[center]
+  const numeral = center === 22 ? 'XXII' : card?.numeral
 
   return (
     <div className="tarot" data-phase={phase} data-wait={wait || undefined} data-birth={birth || undefined}>
@@ -189,7 +183,7 @@ export default function Prediction() {
           <div className="tarot__drawn" key={turn} aria-hidden="true">
             <div className="tarot__flip">
               <img className="tarot__back" src={BACK} alt="" />
-              <Face card={card} numeral={center === 22 ? 'XXII' : card.numeral} />
+              <Face card={card} numeral={numeral} />
             </div>
             <div className="tarot__sparks">
               {Array.from({ length: 10 }, (_, i) => (
@@ -249,6 +243,7 @@ export default function Prediction() {
       {phase === 'open' && (
         <div className="tarot__actions" key={turn}>
           <button type="button" className="tarot__again" onClick={again}>{againLabel}</button>
+          <ShareCard card={card} numeral={numeral} text={tr(portrait ? portrait.about : card.text)} birth={center > 0} />
           <button type="button" className="tarot__back-link" onClick={() => go('choice')}>{t('tarot.back')}</button>
         </div>
       )}

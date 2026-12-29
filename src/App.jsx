@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Navigate, Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import Intro from './pages/Intro.jsx'
 import Projects from './pages/Projects.jsx'
@@ -16,6 +16,8 @@ export default function App() {
         <Route path="projects/:slug?" element={<Projects />} />
         <Route path="about" element={<About />} />
         <Route path="prediction" element={<Prediction />} />
+        {/* Посилання, яким діляться: друг одразу потрапляє до колоди */}
+        <Route path="card/:slug" element={<Navigate to="/prediction" replace />} />
         <Route path="contacts" element={<Stub titleKey="nav.contacts" />} />
         <Route path="*" element={<NotFound />} />
       </Route>

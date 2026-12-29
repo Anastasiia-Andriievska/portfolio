@@ -1,0 +1,52 @@
+/* Поділитися картою: кнопка та вікно (комп'ютер) */
+.tarot__share { display: inline-flex; align-items: center; gap: 0.5em; }
+.tarot__share svg { width: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.share { max-width: none; max-height: none; margin: auto; padding: 0; border: 0; background: none; color: var(--mist); }
+.share::backdrop { background: rgba(7, 5, 15, 0.8); }
+.share[open] { animation: share-in 0.35s cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+@keyframes share-in { from { opacity: 0; transform: translateY(18px); } }
+.share__box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+  max-height: 92svh;
+  padding: calc(var(--u) * 2.4) calc(var(--u) * 3);
+  overflow: auto;
+  border: 1.5px solid rgba(217, 182, 111, 0.6);
+  border-radius: calc(var(--u) * 1.4);
+  background: #120a24;
+}
+.share__image { width: auto; height: min(64svh, calc(var(--u) * 40)); aspect-ratio: 9 / 16; border-radius: calc(var(--u) * 0.8); }
+.share__side { display: grid; gap: calc(var(--u) * 1.4); width: calc(var(--u) * 27); min-width: 270px; text-align: left; font: 400 clamp(0.85rem, calc(var(--u) * 0.95), 1.2rem) / 1.4 var(--font-body); }
+.share__side h2 { padding-right: 1em; font-size: clamp(1.6rem, calc(var(--u) * 2.4), 3rem); line-height: 1.1; color: var(--cream); }
+.share ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7em; margin: 0; padding: 0; list-style: none; }
+.share ul :is(a, button), .share__save {
+  display: block;
+  width: 100%;
+  padding: 0.8em 0.6em;
+  border: 1.5px solid rgba(217, 182, 111, 0.55);
+  border-radius: 0.8em;
+  background: none;
+  color: var(--cream);
+  font: 500 clamp(0.95rem, calc(var(--u) * 1.05), 1.35rem) / 1.2 var(--font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.share .share__save { border-color: var(--gold); background: var(--gold); color: var(--ink); font-weight: 600; }
+@media (hover: hover) {
+  .share ul :is(a, button):hover { background: rgba(217, 182, 111, 0.14); }
+  .share .share__save:hover { background: var(--color-focus); }
+}
+.share__close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; padding: 13px; border: 0; background: none; color: var(--mist); cursor: pointer; }
+.share__close svg { display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+@media (max-width: 700px) {
+  .share__box { flex-direction: column; gap: 14px; width: min(90vw, 360px); padding: 22px 18px; border-radius: 18px; }
+  .share__image { height: 34svh; }
+  .share__side { width: 100%; min-width: 0; gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .share[open] { animation: none; } }
