@@ -69,10 +69,6 @@ export default function Contacts() {
             {t('contacts.email')}
           </a>
           <a href={linkedin} target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 10V19M10.500 19V10M10.500 14C10.500 9 18.500 9 18.500 14V19" />
-              <circle cx="5" cy="5.500" r="1.200" />
-            </svg>
             LinkedIn
             <span className="visually-hidden"> ({t('contacts.newTab')})</span>
           </a>

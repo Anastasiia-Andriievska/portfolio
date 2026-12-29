@@ -27,7 +27,6 @@
 }
 .contacts__buttons a:first-child { background: var(--gold); color: var(--ink); }
 .contacts__buttons svg { width: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.contacts__buttons circle { fill: currentColor; stroke: none; }
 .contacts__note { min-height: 1.4em; margin-top: 0.8em; font: 400 clamp(0.9rem, calc(var(--u) * 1), 1.3rem) / 1.4 var(--font-body); color: var(--mist); }
 @media (hover: hover) {
   .contacts__buttons a:hover { background: rgba(217, 182, 111, 0.14); }
