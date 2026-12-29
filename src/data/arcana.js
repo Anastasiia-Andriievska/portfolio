@@ -1,5 +1,6 @@
 // Старші аркани для сторінки Prediction. Малюнок карти: /images/arcana/{slug}.svg,
-// або власний файл у полі art ({ video, poster } чи { image }).
+// Порядок важливий: номер у списку = номер аркана (VIII Справедливість, XI Сила, як у матриці долі).
+// Замість малюнка можна дати власний файл у полі art ({ video, poster } чи { image }).
 export const arcana = [
   { slug: 'fool', numeral: '0', name: { en: 'The Fool', ua: 'Блазень' }, text: { en: 'A new beginning is close. Take the first step without waiting for a perfect plan.', ua: 'Новий початок уже близько. Зробіть перший крок, не чекаючи ідеального плану.' } },
   { slug: 'magician', numeral: 'I', name: { en: 'The Magician', ua: 'Маг' }, text: { en: 'You already have every tool you need. It’s time to put them together.', ua: 'У вас уже є всі потрібні інструменти. Час зібрати їх разом.' } },
@@ -9,10 +10,10 @@ export const arcana = [
   { slug: 'hierophant', numeral: 'V', name: { en: 'The Hierophant', ua: 'Ієрофант' }, text: { en: 'Learn from those who have walked this path, then find your own way.', ua: 'Повчіться в тих, хто вже пройшов цей шлях, а потім знайдіть власний.' } },
   { slug: 'lovers', numeral: 'VI', name: { en: 'The Lovers', ua: 'Закохані' }, text: { en: 'An important choice is ahead. Follow your values, not your habits.', ua: 'Попереду важливий вибір. Довіртеся цінностям, а не звичкам.' } },
   { slug: 'chariot', numeral: 'VII', name: { en: 'The Chariot', ua: 'Колісниця' }, text: { en: 'Stay on course. You are moving forward, even if the road isn’t straight.', ua: 'Тримайте курс. Ви рухаєтеся вперед, навіть якщо дорога не пряма.' } },
-  { slug: 'strength', numeral: 'VIII', name: { en: 'Strength', ua: 'Сила' }, text: { en: 'Gentle persistence will get you further than pressure.', ua: 'М’яка наполегливість заведе вас далі, ніж тиск.' } },
+  { slug: 'justice', numeral: 'VIII', name: { en: 'Justice', ua: 'Справедливість' }, text: { en: 'Take an honest look at what works and what doesn’t. The decision will be easy.', ua: 'Чесно погляньте на те, що працює, а що ні. Рішення стане очевидним.' } },
   { slug: 'hermit', numeral: 'IX', name: { en: 'The Hermit', ua: 'Відлюдник' }, text: { en: 'Choose quiet and focus. One deep project is worth ten rushed ones.', ua: 'Оберіть тишу й фокус. Одна глибока справа варта десяти поспіхом.' } },
   { slug: 'wheel-of-fortune', numeral: 'X', name: { en: 'Wheel of Fortune', ua: 'Колесо фортуни' }, text: { en: 'Luck is turning your way. Keep your eyes open for the right moment.', ua: 'Удача повертається до вас. Не пропустіть слушну мить.' } },
-  { slug: 'justice', numeral: 'XI', name: { en: 'Justice', ua: 'Справедливість' }, text: { en: 'Take an honest look at what works and what doesn’t. The decision will be easy.', ua: 'Чесно погляньте на те, що працює, а що ні. Рішення стане очевидним.' } },
+  { slug: 'strength', numeral: 'XI', name: { en: 'Strength', ua: 'Сила' }, text: { en: 'Gentle persistence will get you further than pressure.', ua: 'М’яка наполегливість заведе вас далі, ніж тиск.' } },
   { slug: 'hanged-man', numeral: 'XII', name: { en: 'The Hanged Man', ua: 'Повішений' }, text: { en: 'Look at the problem from the other side. The answer is there.', ua: 'Подивіться на проблему з іншого боку. Відповідь саме там.' } },
   { slug: 'death', numeral: 'XIII', name: { en: 'Death', ua: 'Смерть' }, text: { en: 'Don’t be afraid, this card is about change. Let go of the old to make room for the new.', ua: 'Не лякайтеся, ця карта про зміни. Відпустіть старе, щоб з’явилося місце для нового.' } },
   { slug: 'temperance', numeral: 'XIV', name: { en: 'Temperance', ua: 'Помірність' }, text: { en: 'Balance work and rest. That is how the best results come.', ua: 'Тримайте баланс між роботою й відпочинком. Саме так приходить найкращий результат.' } },
