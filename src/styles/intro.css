@@ -10,7 +10,7 @@
 
 .intro__numeral {
   margin: 0;
-  font: 700 clamp(1.5rem, calc(var(--u) * 2.24), 2.5rem) / 1 var(--font-intro-display);
+  font: 600 clamp(1.5rem, calc(var(--u) * 2.24), 2.5rem) / 1 var(--font-numeral);
   color: var(--color-gold);
 }
 
