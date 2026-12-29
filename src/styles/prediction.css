@@ -57,9 +57,9 @@
   transition: transform 0.45s var(--ease);
 }
 @media (hover: hover) { /* верхні карти трохи з'їжджають: колоду можна натиснути */
-  .tarot:not([data-phase='shuffle']) .tarot__deck:hover img:nth-last-child(1) { transform: translate(var(--x), var(--y)) translateY(-4%) rotate(4deg); }
-  .tarot:not([data-phase='shuffle']) .tarot__deck:hover img:nth-last-child(2) { transform: translate(var(--x), var(--y)) translateY(-2%) rotate(1.500deg); }
-  .tarot:not([data-phase='shuffle']) .tarot__deck:hover img:nth-last-child(3) { transform: translate(var(--x), var(--y)) rotate(-1.500deg); }
+  .tarot:not([data-phase='shuffle']) .tarot__deck:enabled:hover img:nth-last-child(1) { transform: translate(var(--x), var(--y)) translateY(-4%) rotate(4deg); }
+  .tarot:not([data-phase='shuffle']) .tarot__deck:enabled:hover img:nth-last-child(2) { transform: translate(var(--x), var(--y)) translateY(-2%) rotate(1.500deg); }
+  .tarot:not([data-phase='shuffle']) .tarot__deck:enabled:hover img:nth-last-child(3) { transform: translate(var(--x), var(--y)) rotate(-1.500deg); }
 }
 /* Вибір: колода посередині, варіанти обабіч неї */
 .tarot__deck:disabled { cursor: default; }
