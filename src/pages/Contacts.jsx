@@ -4,48 +4,46 @@ import { useI18n } from '../i18n/LanguageContext.jsx'
 
 const { email, linkedin } = profile.contacts
 
-const STAR = 'M0-10l2 8 8 2-8 2-2 8-2-8-8-2 8-2z'
-
-// Задня стінка: відкритий клапан із нічною підкладкою. Лежить під листом.
-function EnvelopeBack() {
+// Конверт: печатка зникає, клапан відкидається, лист виїжджає (рухи в contacts.css).
+// Закритий клапан лежить поверх листа, відкритий під ним, тому їх два.
+function Envelope({ hello }) {
   return (
-    <svg className="mail__back" viewBox="0 0 848 1300" aria-hidden="true">
-      <g className="mail__open">
-        <path className="mail__lining" d="M8 0L398-192Q424-204 450-192L840 0Z" />
-      </g>
-      <path className="mail__lining" d="M4 0H844V1300H4Z" />
-    </svg>
-  )
-}
-
-// Передня частина: кишеня із сузір'ями, закритий клапан і печатка. Лежить поверх листа.
-function EnvelopeFront() {
-  return (
-    <svg className="mail__front" viewBox="0 0 848 1300" aria-hidden="true">
+    <svg className="envelope" viewBox="0 0 600 620" aria-hidden="true">
       <defs>
-        <linearGradient id="mail-violet" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="300" y2="520">
-          <stop offset="0" stopColor="#5a3a9e" />
-          <stop offset="1" stopColor="#2b1758" />
+        <linearGradient id="env-paper" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0" stopColor="var(--paper)" />
+          <stop offset="1" stopColor="var(--paper-2)" />
         </linearGradient>
+        <radialGradient id="env-glow">
+          <stop offset="0" stopColor="#d9b66f" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#d9b66f" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <path className="mail__paper" d="M4 0L398 311Q424 330 450 311L844 0V1300H4Z" />
-      <path className="mail__trim" d="M4 24L390 329Q424 354 458 329L844 24" />
-      <g className="mail__sky">
-        <path d="M58 150L122 214L96 306L196 352L262 300M196 352L230 430" />
-        <path d="M790 150L736 226L640 268L668 360L752 392M640 268L586 330" />
-        {[[58, 150, 1], [122, 214, 1.5], [96, 306, 0.9], [196, 352, 1.8], [262, 300, 1], [230, 430, 1.1], [790, 150, 1.2], [736, 226, 1], [640, 268, 1.8], [668, 360, 1], [752, 392, 1.4], [586, 330, 1]].map(([x, y, r]) => (
-          <path key={x} className="mail__star" transform={`translate(${x} ${y}) scale(${r})`} d={STAR} />
-        ))}
+      <circle className="envelope__glow" cx="300" cy="270" r="300" fill="url(#env-glow)" />
+      <path className="envelope__open" d="M50 280L284 94Q300 82 316 94L550 280Z" />
+      <path className="envelope__inside" d="M50 280H550V600H50Z" />
+
+      <g className="envelope__letter">
+        <rect x="88" y="298" width="424" height="284" rx="10" fill="#fffaf0" />
+        <rect x="102" y="312" width="396" height="266" rx="5" fill="none" stroke="#d9b66f" strokeWidth="2" />
+        <path d="M286 336a21 21 0 1 0 28 28a24 24 0 0 1-28-28z" fill="#d9b66f" />
+        <text x="300" y="430" textAnchor="middle">{hello}</text>
+        <path d="M186 462H414M216 486H384" stroke="#cbb58a" strokeWidth="4" strokeLinecap="round" />
       </g>
-      <g className="mail__flap">
-        <path className="mail__paper" d="M4 0H844L450 325Q424 345 398 325Z" />
-        <path className="mail__trim" d="M40 14H808L446 306Q424 322 402 306Z" />
+
+      <path className="envelope__pocket" d="M50 280L284 446Q300 457 316 446L550 280V586Q550 600 536 600H64Q50 600 50 586Z" />
+      <path className="envelope__fold" d="M54 596L246 419M546 596L354 419" />
+      <g className="envelope__flap">
+        <path className="envelope__pocket" d="M50 280H550L316 462Q300 474 284 462Z" />
       </g>
-      <g className="mail__seal">
-        <path d="M424 262c16-7 30 5 41 12s25 16 24 34s5 25-7 39s-23 25-41 24s-29 8-43-1s-30-18-32-37s-7-29 5-43s22-22 53-28z" />
-        <circle cx="425" cy="317" r="38" />
-        <path className="mail__star" transform="translate(425 317) scale(3)" d={STAR} />
+      <g className="envelope__seal">
+        <path d="M300 402c14-6 26 4 36 10s22 14 21 30s4 22-6 34s-20 22-36 21s-26 7-38-1s-26-16-28-32s-6-26 4-38s20-19 47-24z" />
+        <circle cx="301" cy="450" r="33" />
+        <path className="envelope__star" d="M301 424l5 21 21 5-21 5-5 21-5-21-21-5 21-5z" />
       </g>
+      {[[96, 190, 15], [508, 150, 20], [170, 60, 11], [452, 44, 13], [560, 236, 9]].map(([x, y, r], i) => (
+        <path key={x} className="envelope__spark" style={{ '--i': i }} d={`M${x} ${y - r}l${r * 0.2} ${r * 0.8} ${r * 0.8} ${r * 0.2}-${r * 0.8} ${r * 0.2}-${r * 0.2} ${r * 0.8}-${r * 0.2}-${r * 0.8}-${r * 0.8}-${r * 0.2} ${r * 0.8}-${r * 0.2}z`} />
+      ))}
     </svg>
   )
 }
@@ -54,43 +52,34 @@ export default function Contacts() {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
 
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(email)
-      setCopied(true)
-    } catch {
-      window.prompt(t('contacts.copy'), email)
-    }
-  }
+  // Якщо поштова програма не налаштована, mailto нічого не відкриє, тож адреса ще й копіюється
+  const copy = () => navigator.clipboard?.writeText(email).then(() => setCopied(true), () => {})
 
   return (
     <section className="contacts">
       <title>{t('nav.contacts')}</title>
-      <div className="contacts__stage">
-        <div className="mail">
-          <EnvelopeBack />
-          <div className="mail__letter">
-            <svg className="mail__moons" viewBox="0 0 150 24" aria-hidden="true">
-              <path d="M12 3a9 9 0 1 0 0 18a11 11 0 0 1 0-18zM138 3a9 9 0 1 1 0 18a11 11 0 0 0 0-18z" />
-              <circle cx="75" cy="12" r="10" />
-              <path transform="translate(43 12) scale(0.7)" d={STAR} />
-              <path transform="translate(107 12) scale(0.7)" d={STAR} />
+      <div className="contacts__text">
+        <h1>{t('contacts.title')}</h1>
+        <p className="contacts__lead">{t('contacts.lead')}</p>
+        <div className="contacts__buttons">
+          <a href={`mailto:${email}`} onClick={copy}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5.500H21V18.500H3zM3.500 6L12 13L20.500 6" />
             </svg>
-            <h1>{t('contacts.title')}</h1>
-            <p className="mail__lead">{t('contacts.lead')}</p>
-            <a className="mail__email" href={`mailto:${email}`}>{email}</a>
-            <div className="mail__buttons">
-              <button type="button" onClick={copy}>{t(copied ? 'contacts.copied' : 'contacts.copy')}</button>
-              <a href={linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn <span aria-hidden="true">↗</span>
-                <span className="visually-hidden"> ({t('contacts.newTab')})</span>
-              </a>
-            </div>
-            <span className="visually-hidden" role="status">{copied ? t('contacts.copied') : ''}</span>
-          </div>
-          <EnvelopeFront />
+            {t('contacts.email')}
+          </a>
+          <a href={linkedin} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 10V19M10.500 19V10M10.500 14C10.500 9 18.500 9 18.500 14V19" />
+              <circle cx="5" cy="5.500" r="1.200" />
+            </svg>
+            LinkedIn
+            <span className="visually-hidden"> ({t('contacts.newTab')})</span>
+          </a>
         </div>
+        <p className="contacts__note" role="status">{copied && t('contacts.copied')}</p>
       </div>
+      <Envelope hello={t('contacts.hello')} />
     </section>
   )
 }
