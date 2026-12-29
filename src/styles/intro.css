@@ -1,7 +1,7 @@
 /* Intro. Розміри виведено з макета 1788×1024 через --u (див. frame.css): масштабується
    за меншою стороною екрана, тому на низьких ноутбуках куля не торкається рамки. */
 .intro {
-  --orb-size: clamp(190px, calc(var(--u) * 20), 380px); /* розмір кулі */
+  --orb-size: clamp(190px, calc(var(--u) * 24.8), 480px); /* розмір кулі */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,7 +50,7 @@
   position: relative;
   width: var(--orb-size);
   height: var(--orb-size);
-  margin-top: clamp(1.25rem, calc(var(--u) * 3.4), 4.5rem); /* менше = куля вище */
+  margin-top: clamp(1rem, calc(var(--u) * 2), 3.4rem); /* менше = куля вище */
   flex: none;
 }
 
@@ -133,7 +133,7 @@ html[data-transition] .orb-glow { animation-play-state: paused; }
 
 /* Мобільний: усе по центру екрана */
 @media (max-width: 640px) {
-  .intro { min-height: calc(100svh - var(--chrome-top) - var(--frame) * 2); justify-content: center; }
+  .intro { --orb-size: min(64vw, 36svh); min-height: calc(100svh - var(--chrome-top) - var(--frame) * 2); justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
