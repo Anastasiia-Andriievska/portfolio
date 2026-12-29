@@ -8,7 +8,7 @@
   --lift-ms: 0.45s; /* тривалість підйому */
 
   min-height: 100svh;
-  padding: calc(var(--u) * 9.85) var(--frame) var(--frame);
+  padding: max(calc(var(--u) * 9.85), calc(var(--frame) + var(--u) * 0.95 + 76px)) var(--frame) var(--frame); /* не вище за кнопки меню */
   text-align: center;
 }
 .projects[data-hidden] { visibility: hidden; }

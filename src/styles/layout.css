@@ -11,8 +11,9 @@
   align-items: center;
   animation: fade-in 0.5s ease both;
 }
+.site-header__left,
+.case__left { justify-self: start; display: flex; align-items: center; gap: calc(var(--u) * 1.6); }
 .site-header__name {
-  justify-self: start;
   font: italic 400 clamp(1.15rem, calc(var(--u) * 1.68), 2.1rem) / 1.1 var(--font-display);
   color: var(--gold);
   text-decoration: none;
@@ -21,6 +22,36 @@
   justify-self: center;
   align-self: start;
   margin-top: calc(var(--u) * 0.62);
+}
+
+/* ---------- Мова: EN | УКР ---------- */
+.lang { display: flex; }
+.lang button {
+  position: relative;
+  padding: 0.9em 0.6em;
+  border: 0;
+  background: none;
+  color: var(--mist);
+  font: 500 clamp(12px, calc(var(--u) * 0.95), 18px) / 1 var(--font-body);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+.lang button[aria-pressed='true'] { color: var(--gold); font-weight: 600; opacity: 1; }
+.lang button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.6em 0.45em;
+  height: 1.5px;
+  background: currentColor;
+}
+.lang button + button { border-left: 1px solid rgba(217, 182, 111, 0.4); border-image: linear-gradient(transparent 28%, rgba(217, 182, 111, 0.5) 28% 72%, transparent 72%) 1; }
+@media (hover: hover) { .lang button:hover { opacity: 1; } }
+/* Вузький планшет: поруч з іменем місця немає, тому мова стає під ним */
+@media (min-width: 701px) and (max-aspect-ratio: 11 / 10) {
+  .site-header__left { flex-direction: column; align-items: flex-start; gap: 0; }
+  .site-header .lang { margin-left: -0.6em; }
 }
 
 /* ---------- Навігація: 4 кнопки-картки ---------- */
@@ -77,6 +108,7 @@
     row-gap: 14px;
   }
   .site-header__name { font-size: 1.1rem; }
+  .site-header__left { justify-self: stretch; justify-content: space-between; margin-block: -12px; }
   .site-header .moons { justify-self: center; align-self: auto; margin-top: 0; gap: 10px; }
   .site-header .moons__icon { width: 16px; height: 16px; }
 

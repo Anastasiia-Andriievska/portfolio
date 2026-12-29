@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Carousel from './Carousel.jsx'
+import LangSwitch from './LangSwitch.jsx'
 import Moons from './Moons.jsx'
 import Nav from './Nav.jsx'
 import { BackIcon } from './NavIcons.jsx'
@@ -89,9 +90,12 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
       {open && <title>{`${item.title} — ${t('case.kicker', { n })}`}</title>}
 
       <div className="case__bar">
-        <button type="button" className="case__back" onClick={onRequestClose} aria-label={t('case.backLabel')}>
-          <BackIcon />
-        </button>
+        <div className="case__left">
+          <button type="button" className="case__back" onClick={onRequestClose} aria-label={t('case.backLabel')}>
+            <BackIcon />
+          </button>
+          <LangSwitch />
+        </div>
         <Moons />
         <Nav />
       </div>

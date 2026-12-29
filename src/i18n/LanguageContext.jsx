@@ -13,14 +13,26 @@ export function pick(value, lang) {
   return value
 }
 
-// Сайт англійською для всіх. Українські тексти лишаються в даних: щоб показати їх, постав тут 'uk'.
-const LANG = 'en'
+// Спершу сайт англійською для всіх. Вибір людини (components/LangSwitch.jsx) запам'ятовує її браузер.
+const KEY = 'lang'
+const saved = () => {
+  try {
+    return localStorage.getItem(KEY) === 'uk' ? 'uk' : 'en'
+  } catch {
+    return 'en' // браузер заборонив сховище
+  }
+}
 
 export function I18nProvider({ children }) {
-  const [lang, setLang] = useState(LANG)
+  const [lang, setLang] = useState(saved)
 
   useEffect(() => {
     document.documentElement.lang = lang
+    try {
+      localStorage.setItem(KEY, lang)
+    } catch {
+      // без сховища мова просто не запам'ятається
+    }
   }, [lang])
 
   const t = useCallback(

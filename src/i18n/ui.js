@@ -2,10 +2,11 @@
 export const ui = {
   uk: {
     'skip': 'Перейти до змісту',
+    'lang.label': 'Мова сайту',
     'nav.label': 'Головна навігація',
     'nav.projects': 'Проєкти',
     'nav.about': 'Про мене',
-    'nav.prediction': 'Передбачення',
+    'nav.prediction': 'Таро',
     'nav.contacts': 'Контакти',
     'home.explore': 'Explore',
 
@@ -98,6 +99,7 @@ export const ui = {
   },
   en: {
     'skip': 'Skip to content',
+    'lang.label': 'Site language',
     'nav.label': 'Main navigation',
     'nav.projects': 'Projects',
     'nav.about': 'About me',
