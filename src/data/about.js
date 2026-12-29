@@ -2,9 +2,9 @@
 export const about = {
   title: { en: 'Hi, I’m Anastasiia', ua: 'Привіт, я Анастасія', ko: '안녕하세요, 아나스타시아' },
   lead: {
-    en: 'I’m a UI/UX and product designer with a degree in Computer Science. I turn research into clear interfaces and speak the same language as developers.',
-    ua: 'Я UI/UX та продуктова дизайнерка з дипломом із комп’ютерних наук. Перетворюю дослідження на зрозумілі інтерфейси й говорю з розробниками однією мовою.',
-    ko: '컴퓨터공학을 전공한 UI/UX 및 프로덕트 디자이너다. 리서치를 명확한 인터페이스로 바꾸고, 개발자와 같은 언어로 소통한다.',
+    en: 'I’m a UI/UX, graphic and product designer with a degree in Computer Science. I turn research into clear interfaces and speak the same language as developers.',
+    ua: 'Я UI/UX, графічна та продуктова дизайнерка з дипломом із комп’ютерних наук. Перетворюю дослідження на зрозумілі інтерфейси й говорю з розробниками однією мовою.',
+    ko: '컴퓨터공학을 전공한 UI/UX, 그래픽 및 프로덕트 디자이너다. 리서치를 명확한 인터페이스로 바꾸고, 개발자와 같은 언어로 소통한다.',
   },
   card: { name: { en: 'The Empress', ua: 'Імператриця', ko: '여황제' }, text: { en: 'creativity and growth', ua: 'творчість і розвиток', ko: '창의성과 성장' } },
 
@@ -47,7 +47,7 @@ export const about = {
       period: { en: 'Apr – June 2026', ua: 'Квіт. – черв. 2026', ko: '2026년 4월 – 6월' },
       place: 'Kharkiv IT Cluster',
       link: '/projects/pulse-team-x',
-      role: { en: 'Team Lead, UI/UX Designer', ua: 'Тімлідка, UI/UX дизайнерка', ko: '팀 리드, UI/UX 디자이너' },
+      role: { en: 'Team Lead, UI/UX Designer', ua: 'Тімлід, UI/UX дизайнерка', ko: '팀 리드, UI/UX 디자이너' },
       text: {
         en: 'Led a team of designers from concept to tested prototype and managed the timeline.',
         ua: 'Провела команду UI/UX дизайнерів від ідеї до протестованого прототипу й керувала термінами.',
@@ -93,7 +93,7 @@ export const about = {
       period: '2018 – 2022',
       country: { en: 'Ukraine', ua: 'Україна', ko: '우크라이나' },
       place: { en: 'Vinnytsia National Technical University', ua: 'Вінницький національний технічний університет', ko: '빈니차 국립공과대학교' },
-      text: { en: 'Bachelor’s degree in Computer Science. Head of the faculty Student Union.', ua: 'Бакалаврка комп’ютерних наук. Голова студради факультету.', ko: '컴퓨터공학 학사. 단과대학 학생회장.' },
+      text: { en: 'Bachelor’s degree in Computer Science. Head of Students Trade Union.', ua: 'Бакалаврка комп’ютерних наук. Голова Профспілки студентів факультету.', ko: '컴퓨터공학 학사. 단과대학 학생 노동조합 위원장.' },
     },
     {
       period: '2022 – 2024',

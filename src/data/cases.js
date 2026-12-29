@@ -57,7 +57,7 @@ export const cases = [
       ko: 'PulseTeamX는 작은 문제가 번아웃, 갈등, 퇴사로 이어지기 전에 구성원의 진짜 마음을 알 수 있도록 돕는 HR 테크 SaaS 플랫폼이다. 우리는 회사가 팀의 상태를 정기적으로 쉽게 확인할 수 있는 직관적인 익명 플랫폼을 디자인해, 주관적인 느낌을 명확하고 실행 가능한 인사이트로 바꾸었다.',
     },
     meta: {
-      role: { en: 'Team Lead, UI/UX Designer', ua: 'Тімлідка, UI/UX дизайнерка', ko: '팀 리드, UI/UX 디자이너' },
+      role: { en: 'Team Lead, UI/UX Designer', ua: 'Тімлід, UI/UX дизайнерка', ko: '팀 리드, UI/UX 디자이너' },
       team: { en: 'Team project', ua: 'Командний проєкт', ko: '팀 프로젝트' },
       type: { en: 'SaaS platform', ua: 'SaaS-платформа', ko: 'SaaS 플랫폼' },
     },

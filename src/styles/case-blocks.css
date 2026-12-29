@@ -77,6 +77,11 @@
 }
 .bars[data-seen] .bars__bar { transform: none; }
 .bars__label { font: 500 clamp(0.75rem, calc(var(--u) * 1.4), 1.75rem) / 1.25 var(--font-body); }
+/* Телефон: найдовше слово «університетів» має вміститися в стовпчик */
+@media (max-width: 700px) {
+  .bars__bar { padding-inline: 2px; }
+  .bars__label:lang(uk) { font-size: min(0.75rem, 2.75vw); letter-spacing: -0.01em; }
+}
 .bars b { font: 700 clamp(1.7rem, calc(var(--u) * 4.4), 5.2rem) / 1 var(--font-display); }
 
 /* ---------- До / після ---------- */

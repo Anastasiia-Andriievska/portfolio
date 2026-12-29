@@ -93,7 +93,7 @@ export const ui = {
     'contacts.email': 'Пошта',
     'contacts.copied': 'Адресу пошти скопійовано',
     'contacts.newTab': 'відкриється в новій вкладці',
-    'contacts.hello': 'Привіт!',
+    'contacts.hello': 'Вітаю!',
     'nf.title': 'Такої сторінки немає',
     'nf.back': 'До проєктів',
   },

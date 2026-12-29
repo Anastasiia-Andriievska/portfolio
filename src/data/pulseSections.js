@@ -157,7 +157,7 @@ export const pulseSections = [
         type: 'text',
         text: {
           en: 'Our design team was four women. I was the Team Lead, working alongside a Co-Lead and two more UI/UX designers. Like the four suits of a tarot deck, we were strongest when all of us were on the table.',
-          ua: 'Наша команда дизайну складалася з чотирьох дизайнерок. Я була тімлідкою, а поруч працювали Co-Lead і ще дві UI/UX дизайнерки. Як чотири масті в колоді таро, найсильнішими ми були тоді, коли на столі лежали всі.',
+          ua: 'Наша команда дизайну складалася з чотирьох дизайнерок. Я була тімлідом, а поруч працювали Co-Lead і ще дві UI/UX дизайнерки. Як чотири масті в колоді таро, найсильнішими ми були тоді, коли на столі лежали всі.',
           ko: '디자인팀은 네 명의 여성으로 이루어졌다. 나는 팀 리드로서 공동 리드 한 명, UI/UX 디자이너 두 명과 함께 일했다. 타로의 네 가지 슈트처럼, 우리는 모두 함께 펼쳐졌을 때 가장 강했다.',
         },
       },

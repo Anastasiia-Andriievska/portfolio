@@ -51,14 +51,14 @@ export const unexaSections = [
         items: [
           { value: 82, label: { en: 'Clear cost and scholarship info', ua: 'Зрозуміла вартість і стипендії', ko: '명확한 학비와 장학금 정보' } },
           { value: 71, label: { en: 'Real admission chances', ua: 'Реальні шанси на вступ', ko: '현실적인 합격 가능성' } },
-          { value: 47, label: { en: 'Side-by-side comparison', ua: 'Порівняння поруч', ko: '한눈에 보는 비교' } },
+          { value: 47, label: { en: 'Side-by-side comparison', ua: 'Порівняння університетів', ko: '한눈에 보는 비교' } },
         ],
       },
       {
         type: 'text',
         text: {
           en: 'That is exactly where Unexa steps in: straightforward pricing and financial aid information, a candid look at acceptance probabilities, and an effortless way to evaluate programs side by side, everything in one spot.',
-          ua: 'Саме тут і допомагає Unexa: зрозуміла інформація про вартість і фінансову підтримку, чесний погляд на шанси вступу та просте порівняння програм поруч. Усе в одному місці.',
+          ua: 'Саме тут і допомагає Unexa: зрозуміла інформація про вартість і фінансову підтримку, чесний погляд на шанси вступу та порівняння університетів. Усе в одному місці.',
           ko: 'Unexa는 바로 이 문제를 해결한다. 이해하기 쉬운 학비와 재정 지원 정보, 솔직한 합격 가능성, 간편한 프로그램 비교를 한곳에서 제공한다.',
         },
       },
