@@ -102,7 +102,7 @@ export const unexaSections = [
         text: {
           en: 'Once the initial screens were ready, we faced an obvious question: where would the university data come from without a database? To solve this, we integrated Supabase and seeded it with a baseline number of universities to support further development.',
           ua: 'Коли перші екрани були готові, постало очевидне запитання: звідки братимуться дані про університети без бази даних? Ми підключили Supabase і наповнили її першими університетами, щоб рухатися далі.',
-          ko: '첫 화면이 완성되자 당연한 질문이 생겼다. 데이터베이스 없이 대학 데이터를 어디서 가져올까? 우리는 Supabase를 연결하고 첫 대학 데이터를 넣어 개발을 이어 갔다.',
+          ko: '첫 화면이 완성되자 당연한 질문이 생겼다. 데이터베이스 없이 대학 데이터를 어디서 가져올 것인가? 우리는 Supabase를 연결하고 첫 대학 데이터를 넣어 개발을 이어 갔다.',
         },
       },
       { type: 'database' },
@@ -111,7 +111,7 @@ export const unexaSections = [
         text: {
           en: 'However, we were adding universities manually and only had around 20 of them. That led to the next question: how could we quickly add universities along with all the information we needed? We found a solution by building our own custom agent to handle this problem. Thanks to that, our database now includes over 250 universities worldwide.',
           ua: 'Але ми додавали університети вручну, і їх було лише близько 20. Звідси наступне запитання: як швидко додавати університети з усією потрібною інформацією? Ми розробили для цього власного агента. Завдяки йому в нашій базі вже понад 250 університетів з усього світу.',
-          ko: '하지만 대학을 하나씩 직접 추가하다 보니 20곳 정도에 그쳤다. 그래서 다음 질문이 이어졌다. 필요한 정보를 모두 담아 대학을 빠르게 추가하려면 어떻게 해야 할까? 우리는 이를 위한 자체 에이전트를 만들었고, 이제 데이터베이스에는 전 세계 250개가 넘는 대학이 있다.',
+          ko: '하지만 대학을 하나씩 직접 추가하다 보니 20곳 정도에 그쳤다. 그래서 다음 질문이 이어졌다. 필요한 정보를 모두 담아 대학을 빠르게 추가하려면 어떻게 해야 하는가? 우리는 이를 위한 자체 에이전트를 만들었고, 이제 데이터베이스에는 전 세계 250개가 넘는 대학이 있다.',
         },
       },
       { type: 'agent' },
