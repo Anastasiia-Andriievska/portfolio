@@ -1,8 +1,8 @@
 /* Каркас сторінок + рамка й місяці.
    Шари: небо 0, диск 1, зірки 2, контент 3 (усередині: хедер 5, нижня панель 40, кейс 50, рамка 60). */
 :root {
-  --font-intro-display: 'Philosopher', Georgia, serif;
-  --font-intro-ui: 'Montserrat', system-ui, sans-serif;
+  --font-intro-display: 'Philosopher', 'Gowun Batang', Georgia, serif;
+  --font-intro-ui: 'Montserrat', 'Noto Sans KR', system-ui, sans-serif;
 
   /* «Дизайн-vw»: 1vw макета 1788×1024. Береться менша з двох сторін,
      тому на низьких широких екранах (ноутбуки) усе зменшується й вміщується по висоті. */

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import Frame from '../components/Frame.jsx'
+import LangSwitch from '../components/LangSwitch.jsx'
 import Moons from '../components/Moons.jsx'
 import { profile } from '../data/profile.js'
 import { useI18n } from '../i18n/LanguageContext.jsx'
@@ -10,6 +11,7 @@ export default function Intro() {
   const { targets, startTransition } = useTransition()
   const frameRef = useRef(null)
   const moonsRef = useRef(null)
+  const langRef = useRef(null)
   const numeralRef = useRef(null)
   const nameRef = useRef(null)
   const roleRef = useRef(null)
@@ -22,7 +24,7 @@ export default function Intro() {
     const T = targets.current
     T.orb = orbRef.current
     T.items = [nameRef.current, roleRef.current]
-    T.fades = [numeralRef.current, moonsRef.current, frameRef.current]
+    T.fades = [numeralRef.current, moonsRef.current, langRef.current, frameRef.current]
     return () => {
       T.orb = null
       T.items = []
@@ -30,25 +32,28 @@ export default function Intro() {
     }
   }, [targets])
 
-  const role = tr({ uk: 'Product Designer', en: 'Product Designer' })
-  const enterLabel = tr({ uk: 'Увійти до портфоліо', en: 'Enter the portfolio' })
+  const role = tr({ uk: 'Продуктова дизайнерка', en: 'Product Designer', ko: '프로덕트 디자이너' })
+  const enterLabel = tr({ uk: 'Увійти до портфоліо', en: 'Enter the portfolio', ko: '포트폴리오로 들어가기' })
 
   return (
     <section className="intro">
-      <title>{`${profile.name} — ${role}`}</title>
+      <title>{`${tr(profile.name)} — ${role}`}</title>
       <meta name="description" content={tr(profile.tagline)} />
 
       {/* Рамка й місяці належать цій сторінці, як і цифра «I» */}
       <div className="intro-stage">
         <Frame ref={frameRef} />
         <Moons ref={moonsRef} />
+        <div className="intro__lang" ref={langRef}>
+          <LangSwitch />
+        </div>
       </div>
 
       <p className="intro__numeral" ref={numeralRef} aria-hidden="true">
         I
       </p>
       <h1 className="intro__name" ref={nameRef}>
-        {profile.name}
+        {tr(profile.name)}
       </h1>
       <p className="intro__role" ref={roleRef}>
         {role}

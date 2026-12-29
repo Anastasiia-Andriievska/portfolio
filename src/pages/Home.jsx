@@ -7,11 +7,11 @@ import { useI18n } from '../i18n/LanguageContext.jsx'
 
 export default function Home() {
   const { t, tr } = useI18n()
-  const heading = `${t('home.greeting')} ${profile.name}`
+  const heading = `${t('home.greeting')} ${tr(profile.name)}`
 
   return (
     <>
-      <title>{`${profile.name} — ${tr(profile.role)}`}</title>
+      <title>{`${tr(profile.name)} — ${tr(profile.role)}`}</title>
       <meta name="description" content={tr(profile.tagline)} />
 
       <section className="container hero">
