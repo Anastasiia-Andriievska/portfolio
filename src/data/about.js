@@ -113,7 +113,7 @@ export const about = {
   languages: [
     { name: { en: 'Ukrainian', ua: 'Українська', ko: '우크라이나어' }, level: { en: 'Native', ua: 'Рідна', ko: '모국어' }, lit: 1 },
     { name: { en: 'English', ua: 'Англійська', ko: '영어' }, level: 'B2', lit: 0.76 },
-    { name: { en: 'Korean', ua: 'Корейська', ko: '한국어' }, level: 'B1, TOPIK 3', lit: 0.5 },
+    { name: { en: 'Korean', ua: 'Корейська', ko: '한국어' }, level: { en: 'B1, TOPIK 3', ua: 'B1, TOPIK 3', ko: 'TOPIK 3급' }, lit: 0.5 },
     { name: { en: 'Polish', ua: 'Польська', ko: '폴란드어' }, level: 'A2', lit: 0.3 },
     { name: { en: 'German', ua: 'Німецька', ko: '독일어' }, level: 'A1', lit: 0.14 },
     { name: { en: 'Estonian', ua: 'Естонська', ko: '에스토니아어' }, level: 'A1', lit: 0.14 },
