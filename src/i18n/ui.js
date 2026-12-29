@@ -88,7 +88,7 @@ export const ui = {
 
     'soon': 'Скоро тут щось буде',
     'contacts.title': 'Напишіть мені',
-    'contacts.lead': 'Маєте вакансію, проєкт чи запитання? Буду рада листу.',
+    'contacts.lead': 'Відкрита до роботи на повний чи неповний день і до фриланс-проєктів. Буду рада листу.',
     'contacts.email': 'Пошта',
     'contacts.copied': 'Адресу пошти скопійовано',
     'contacts.newTab': 'відкриється в новій вкладці',
@@ -184,7 +184,7 @@ export const ui = {
 
     'soon': 'Coming soon',
     'contacts.title': 'Let’s talk',
-    'contacts.lead': 'Have a role, a project or a question? I’d love to hear from you.',
+    'contacts.lead': 'I’m open to full-time and part-time roles, as well as freelance projects. I’d love to hear from you.',
     'contacts.email': 'Email',
     'contacts.copied': 'Email address copied',
     'contacts.newTab': 'opens in a new tab',
