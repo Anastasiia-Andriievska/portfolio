@@ -167,7 +167,7 @@ export const pulseSections = [
           {
             suit: 'wands',
             role: { en: 'Team Lead', ua: 'Team Lead', ko: '팀 리드' },
-            me: { en: 'That’s me', ua: 'Це я', ko: '본인' },
+            me: { en: 'That’s me', ua: 'Це я', ko: '나' },
             name: { en: 'Wands', ua: 'Жезли', ko: '완드' },
             text: { en: 'spark and direction', ua: 'іскра й напрямок', ko: '불꽃과 방향' },
           },

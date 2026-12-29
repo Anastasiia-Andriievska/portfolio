@@ -1,6 +1,6 @@
 // Сторінка About. Усі тексти з CV. Поля { en, ua, ko } перекладаються автоматично.
 export const about = {
-  title: { en: 'Hi, I’m Anastasiia', ua: 'Привіт, я Анастасія', ko: '디자이너 아나스타시아' },
+  title: { en: 'Hi, I’m Anastasiia', ua: 'Привіт, я Анастасія', ko: '안녕하세요, 아나스타시아' },
   lead: {
     en: 'I’m a UI/UX and product designer with a degree in Computer Science. I turn research into clear interfaces and speak the same language as developers.',
     ua: 'Я UI/UX та продуктова дизайнерка з дипломом із комп’ютерних наук. Перетворюю дослідження на зрозумілі інтерфейси й говорю з розробниками однією мовою.',
