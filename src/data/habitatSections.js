@@ -92,11 +92,11 @@ export const habitatSections = [
         type: 'map',
         // Порядок = маршрут. x, y — місце мітки у відсотках мапи
         pins: [
-          { x: 24, y: 32, name: { en: 'Project Manager', ua: 'Проєктний менеджер' } },
-          { x: 84, y: 28, name: { en: 'UI/UX Designer', ua: 'UI/UX дизайн' } },
-          { x: 55, y: 50, name: { en: 'UI/UX Designer', ua: 'UI/UX дизайнерка' }, me: { en: 'That’s me', ua: 'Це я' } },
-          { x: 23, y: 69, name: { en: 'Developers', ua: 'Розробники' } },
-          { x: 66, y: 80, name: { en: 'Testers', ua: 'Тестувальники' } },
+          { x: 23, y: 33, name: { en: 'Project Manager', ua: 'Проєктний менеджер' } },
+          { x: 54, y: 45, name: { en: 'UI/UX Designer', ua: 'UI/UX дизайнерка' }, me: { en: 'That’s me', ua: 'Це я' } },
+          { x: 79, y: 36, name: { en: 'UI/UX Designer', ua: 'UI/UX дизайн' } },
+          { x: 59, y: 78, name: { en: 'Testers', ua: 'Тестувальники' } },
+          { x: 35, y: 73, name: { en: 'Developers', ua: 'Розробники' } },
         ],
       },
     ],
