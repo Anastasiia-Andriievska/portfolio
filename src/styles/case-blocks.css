@@ -673,9 +673,9 @@
 .art--spark-3 { transform-origin: 50% 18.2%; animation: spark-star 4.5s -0.585s infinite; }
 @keyframes spark-star { 0%, 30%, 100% { opacity: 0; transform: scale(0.2) rotate(-30deg); } 13% { opacity: 1; transform: none; } }
 .suits__text { padding: calc(var(--u) * 0.9) 0 calc(var(--u) * 0.7); }
-.suits h3 { font-size: clamp(1.05rem, calc(var(--u) * 1.65), 2.1rem); line-height: 1.1; }
-.suits p b { display: block; font-weight: 700; }
-.suits p { margin: 0.4em 0 0; font: 500 clamp(0.72rem, calc(var(--u) * 1), 1.25rem) / 1.25 var(--font-body); text-wrap: balance; }
+.suits h3 { font-weight: 700; font-size: clamp(1.05rem, calc(var(--u) * 1.65), 2.1rem); line-height: 1.1; }
+.suits p b { display: block; font-weight: 400; }
+.suits p { margin: 0.4em 0 0; font: 400 clamp(0.72rem, calc(var(--u) * 1), 1.25rem) / 1.25 var(--font-body); text-wrap: balance; }
 .suits__me {
   position: absolute;
   left: 50%;
