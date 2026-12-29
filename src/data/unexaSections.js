@@ -106,12 +106,6 @@ export const unexaSections = [
         },
       },
       { type: 'agent' },
-    ],
-  },
-  {
-    id: 'profile',
-    title: { en: 'Personal profile', ua: 'Особистий профіль' },
-    blocks: [
       {
         type: 'text',
         text: {
@@ -141,7 +135,7 @@ export const unexaSections = [
   },
   {
     id: 'team',
-    title: { en: 'Two moons, one orbit', ua: 'Два місяці, одна орбіта' },
+    title: { en: 'Role', ua: 'Роль' },
     blocks: [
       {
         type: 'text',

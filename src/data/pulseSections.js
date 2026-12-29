@@ -138,7 +138,7 @@ export const pulseSections = [
   },
   {
     id: 'team',
-    title: { en: 'Four suits, one pulse', ua: 'Чотири масті, один пульс' },
+    title: { en: 'Role', ua: 'Роль' },
     blocks: [
       {
         type: 'text',
