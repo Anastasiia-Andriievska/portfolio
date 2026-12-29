@@ -3,7 +3,7 @@
 .about::before { content: none; }
 /* колесо миші над шапкою гортає сторінку під нею */
 .page:has(.about) .site-header { pointer-events: none; }
-.page:has(.about) .site-header :is(a, li) { pointer-events: auto; }
+.page:has(.about) .site-header :is(a, li, .lang) { pointer-events: auto; }
 .about h3 { font: 500 clamp(1.1rem, calc(var(--u) * 1.5), 1.9rem) / 1.25 var(--font-body); color: var(--cream); }
 .about :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
 .about__when,
