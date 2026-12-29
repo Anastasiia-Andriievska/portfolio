@@ -4,7 +4,7 @@ import { prefersReduced, useInView } from './useScene.js'
 
 // Відео без звуку: грає по колу, поки його видно. Кнопка ставить на паузу.
 // З prefers-reduced-motion саме не запускається.
-export default function CaseVideo({ src, poster, width, height, label }) {
+export default function CaseVideo({ src, poster, width, height, label, tall }) {
   const { t, tr } = useI18n()
   const ref = useRef(null)
   const inView = useInView(ref, 0.4)
@@ -17,7 +17,7 @@ export default function CaseVideo({ src, poster, width, height, label }) {
   }, [inView, wanted])
 
   return (
-    <div className="clip media" style={{ aspectRatio: `${width} / ${height}` }}>
+    <div className={tall ? 'clip clip--tall media' : 'clip media'} style={{ aspectRatio: `${width} / ${height}` }}>
       <video
         ref={ref}
         src={src}

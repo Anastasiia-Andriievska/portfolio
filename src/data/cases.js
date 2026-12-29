@@ -1,3 +1,4 @@
+import { habitatCover, habitatSections } from './habitatSections.js'
 import { pulseCover, pulseSections } from './pulseSections.js'
 import { unexaSections } from './unexaSections.js'
 
@@ -62,25 +63,23 @@ export const cases = [
   {
     slug: 'un-habitat',
     numeral: 'III',
-    title: 'Un Habitat',
+    title: 'UN-Habitat',
     image: '/images/cards/un-habitat.webp',
     blurb: {
       en: 'A dashboard visualizing reconstruction and environmental risk data for transparent recovery planning.',
       ua: 'Дашборд, що візуалізує дані про відбудову й екологічні ризики для прозорого планування відновлення.',
     },
     lead: {
-      en: 'A dashboard visualizing reconstruction and environmental risk data for transparent recovery planning.',
-      ua: 'Дашборд, що візуалізує дані про відбудову й екологічні ризики для прозорого планування відновлення.',
+      en: 'This project was about developing a GIS-Based Recovery Dashboard for Borodianka hromada (Kyiv Oblast). The dashboard will visualize reconstruction and environmental risk data through clear, user-friendly maps and interfaces to support transparent recovery planning.',
+      ua: 'Проєкт присвячено GIS-дашборду відновлення для Бородянської громади (Київська область). Дашборд візуалізуватиме дані про відбудову й екологічні ризики за допомогою зрозумілих, зручних мап та інтерфейсів, щоб підтримати прозоре планування відновлення.',
     },
     meta: {
-      role: { en: 'UI/UX design', ua: 'UI/UX дизайн' },
-      team: { en: 'Team project', ua: 'Командний проєкт' }, // TODO
-      focus: { en: 'Data visualization', ua: 'Візуалізація даних' }, // TODO
-      tools: { en: 'Figma', ua: 'Figma' },
+      role: { en: 'UI/UX Designer', ua: 'UI/UX дизайнерка' },
+      team: { en: 'Team project', ua: 'Командний проєкт' },
+      type: { en: 'GIS-based dashboard', ua: 'GIS-дашборд' },
     },
-    cover: null,
-    body: { overview: null, problem: null, process: null, solution: null, result: null, reflection: null },
-    slides: [null, null, null, null],
+    coverVideo: habitatCover,
+    sections: habitatSections,
   },
 ]
 

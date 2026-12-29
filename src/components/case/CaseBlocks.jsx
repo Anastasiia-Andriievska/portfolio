@@ -6,6 +6,7 @@ import Compare from './Compare.jsx'
 import Count from './Count.jsx'
 import DatabaseScene from './DatabaseScene.jsx'
 import Insights from './Insights.jsx'
+import TeamMap from './TeamMap.jsx'
 import TeamOrbit from './TeamOrbit.jsx'
 import TeamSuits from './TeamSuits.jsx'
 import { useSeen } from './useScene.js'
@@ -62,6 +63,7 @@ const types = {
   orbit: TeamOrbit,
   insights: Insights,
   suits: TeamSuits,
+  map: TeamMap,
 }
 
 export default function CaseBlocks({ blocks }) {
