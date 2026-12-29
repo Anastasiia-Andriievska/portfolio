@@ -10,13 +10,15 @@ const WAIT = 650 // мс, поки попередня карта (або кол�
 const BACK = '/images/card-back.webp'
 
 const artOf = (card) => card.art?.poster ?? card.art?.image ?? `/images/arcana/${card.slug}.webp`
+const videoOf = (card) => (card.art ? card.art.video : `/images/arcana/${card.slug}.mp4`)
 
 function Face({ card, numeral }) {
   const { tr } = useI18n()
+  const video = videoOf(card)
   return (
     <span className="tarot__face">
-      {card.art?.video ? (
-        <video src={card.art.video} poster={card.art.poster} autoPlay={!prefersReduced()} muted loop playsInline disablePictureInPicture tabIndex={-1} />
+      {video ? (
+        <video src={video} poster={artOf(card)} autoPlay={!prefersReduced()} muted loop playsInline disablePictureInPicture tabIndex={-1} />
       ) : (
         <img src={artOf(card)} alt="" />
       )}
