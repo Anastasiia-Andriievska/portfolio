@@ -13,26 +13,14 @@ export function pick(value, lang) {
   return value
 }
 
-function initialLang() {
-  try {
-    const saved = localStorage.getItem('lang')
-    if (saved === 'uk' || saved === 'en') return saved
-  } catch {
-    /* storage недоступний */
-  }
-  return navigator.language?.toLowerCase().startsWith('uk') ? 'uk' : 'en'
-}
+// Сайт англійською для всіх. Українські тексти лишаються в даних: щоб показати їх, постав тут 'uk'.
+const LANG = 'en'
 
 export function I18nProvider({ children }) {
-  const [lang, setLang] = useState(initialLang)
+  const [lang, setLang] = useState(LANG)
 
   useEffect(() => {
     document.documentElement.lang = lang
-    try {
-      localStorage.setItem('lang', lang)
-    } catch {
-      /* ignore */
-    }
   }, [lang])
 
   const t = useCallback(
