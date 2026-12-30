@@ -3,7 +3,7 @@
 .about::before { content: none; }
 /* колесо миші над шапкою гортає сторінку під нею */
 .page:has(.about) .site-header { pointer-events: none; }
-.page:has(.about) .site-header :is(a, li, .lang) { pointer-events: auto; }
+.page:has(.about) .site-header :is(a, li, .lang, .burger) { pointer-events: auto; }
 .about h3 { font: 500 clamp(1.1rem, calc(var(--u) * 1.5), 1.9rem) / 1.25 var(--font-body); color: var(--cream); }
 .about :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
 .about__when,
@@ -94,10 +94,8 @@
 
 @media (max-width: 700px) {
   .about { --bar: calc(var(--frame) + 86px); }
-  .about .case__inner { padding-bottom: calc(var(--frame) + 130px); } /* місце над нижньою навігацією */
-  .about .case__scroll { /* текст розчиняється і під шапкою, і над нижньою навігацією */
-    --nav: calc(var(--frame) + 98px + env(safe-area-inset-bottom));
-    --fade: linear-gradient(180deg, transparent var(--bar), #000 calc(var(--bar) + 20px), #000 calc(100% - var(--nav) - 24px), transparent calc(100% - var(--nav)));
+  .about .case__scroll { /* текст розчиняється під шапкою */
+    --fade: linear-gradient(180deg, transparent var(--bar), #000 calc(var(--bar) + 20px));
     -webkit-mask-image: var(--fade);
     mask-image: var(--fade);
   }

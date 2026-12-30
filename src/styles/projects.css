@@ -203,7 +203,7 @@
 
 /* ---------- Мобільний: горизонтальна стрічка з прилипанням ---------- */
 @media (max-width: 700px) {
-  .projects { padding-top: calc(var(--frame) + 120px); }
+  .projects { --card-w: min(62vw, 31svh); display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--frame) + 96px); padding-bottom: calc(var(--frame) + 24px); }
   .projects__title { font-size: clamp(2.2rem, 10vw, 3rem); }
   .projects__subtitle { font-size: 1.05rem; margin-top: 8px; }
   .projects__hint { font-size: 0.85rem; margin-top: 4px; padding-inline: 12px; }
@@ -212,14 +212,13 @@
     gap: 18px;
     margin-top: 22px;
     margin-inline: calc(var(--frame) * -1); /* стрічка на всю ширину екрана */
-    padding: 28px 19vw 24px;
+    padding: 28px calc(50vw - var(--card-w) / 2) 24px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }
   .deck::-webkit-scrollbar { display: none; }
   .card {
-    --card-w: 62vw;
     --rot: 0deg !important;
     --dy: 0px !important;
     scroll-snap-align: center;

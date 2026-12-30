@@ -228,7 +228,7 @@
   .tarot[data-phase='open'] { --deck-x: 0px; --card-x: 0px; }
   .tarot[data-phase='open'] .tarot__deck { transform: translate(-16%, 2%) rotate(-11deg) scale(0.94); }
   .tarot__table { margin-top: 30px; }
-  .tarot__hint { margin-top: 26px; }
+  .tarot__hint { margin-top: 26px; padding-inline: 22px; }
   .tarot__reading { gap: 8px; margin-top: 24px; padding-inline: 22px; max-width: 600px; }
   .tarot__actions { margin-top: 18px; padding-inline: 20px; }
   .tarot__say .tarot__row { flex-direction: column; }
@@ -243,7 +243,7 @@
 }
 
 @media (max-width: 700px) {
-  .tarot { padding-top: calc(var(--frame) + 104px); padding-bottom: calc(var(--frame) + 116px); }
+  .tarot { padding-top: calc(var(--frame) + 104px); padding-bottom: calc(var(--frame) + 40px); }
   .tarot[data-phase='open'] { --card-w: min(52vw, 25.5svh); }
   .tarot[data-birth] { --card-w: 16svh; } /* під картою форма або довша характеристика */
   .tarot__actions { gap: 0 10px; margin-top: 14px; padding-inline: 8px; }

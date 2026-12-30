@@ -38,6 +38,7 @@ import './styles/about.css'
 import './styles/prediction.css'
 import './styles/share.css'
 import './styles/contacts.css'
+import './styles/menu.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

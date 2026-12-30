@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import BurgerMenu from './BurgerMenu.jsx'
 import Carousel from './Carousel.jsx'
 import LangSwitch from './LangSwitch.jsx'
 import Moons from './Moons.jsx'
@@ -98,6 +99,7 @@ export default function CaseOverlay({ item, open, origin, getOrigin, onOpened, o
         </div>
         <Moons />
         <Nav />
+        <BurgerMenu />
       </div>
 
       <div className="case__scroll" ref={scrollRef} tabIndex={0} role="region" aria-labelledby="case-title">
