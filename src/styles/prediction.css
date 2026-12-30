@@ -121,7 +121,7 @@
 @keyframes tuck { 10%, 82% { scale: var(--tuck, 1); } }
 @keyframes riffle {
   0%, 100% { transform: translate(var(--x), var(--y)); }
-  38%, 52% { transform: translate(calc(var(--x) + var(--side) * 57%), var(--y)) rotate(calc(var(--side) * 5deg)); }
+  38%, 52% { transform: translate(calc(var(--x) + var(--side) * var(--split, 57%)), var(--y)) rotate(calc(var(--side) * 5deg)); }
 }
 @keyframes fan {
   0%, 100% { transform: translate(var(--x), var(--y)); }
@@ -178,7 +178,7 @@
 }
 /* «Ще одну»: карта закривається й вертається в колоду */
 .tarot[data-phase='shuffle'] .tarot__drawn { animation: put-back 0.6s ease-in-out both; }
-@keyframes put-back { from { transform: translateX(calc(var(--u) * -6)); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
+@keyframes put-back { from { transform: translateX(var(--from, calc(var(--u) * -6))); opacity: 1; } 85% { opacity: 1; } to { transform: translateX(0); opacity: 0; } }
 .tarot[data-phase='shuffle'] .tarot__flip { animation: turn-back 0.55s ease-in-out both; }
 @keyframes turn-back { from { transform: perspective(1400px) rotateY(0); } to { transform: perspective(1400px) rotateY(180deg); } }
 .tarot[data-phase='shuffle'] .tarot__sparks { display: none; }
@@ -248,23 +248,29 @@
 }
 
 @media (max-width: 700px) {
-  .tarot { --tuck: 0.7; padding-top: calc(var(--frame) + 104px); padding-bottom: calc(var(--frame) + 16px); }
-  .tarot { --card-w: min(52vw, 28svh, calc((100svh - 470px) / 1.5)); }
-  .tarot[data-phase='open'] { --card-w: min(52vw, 25.5svh, calc((100svh - 470px) / 1.5)); }
-  .tarot[data-birth] { --card-w: min(52vw, calc((100svh - 575px) / 1.5)); }
-  .tarot__actions { gap: 0 10px; margin-top: 14px; padding-inline: 8px; }
-  .tarot__actions .tarot__again { padding: 0.75em 1em; }
+  /* Карта одразу має великий розмір, а поки під колодою кнопки чи форма, колода зменшена (--small) і потім виростає */
+  .tarot { --tuck: 0.76; --split: 38%; --fan-step: 4deg; --small: 0.8; --card-w: min(56vw, calc((100svh - 400px) / 1.5)); padding-top: calc(var(--frame) + 84px); padding-bottom: calc(var(--frame) + 16px); }
+  .tarot[data-birth] { --small: 0.7; --card-w: min(56vw, calc((100svh - 455px) / 1.5)); }
+  .tarot__table { margin-top: 18px; transform-origin: 50% 0; transition: scale 0.8s var(--ease); }
+  .tarot:is([data-phase='choice'], [data-phase='form']) .tarot__table { scale: var(--small); margin-bottom: calc(var(--card-w) * 1.5 * (var(--small) - 1)); }
+  .tarot__reading { gap: 6px; margin-top: 18px; }
+  .tarot__kicker { font-size: 0.82rem; }
+  .tarot__reading h2 { font-size: 1.5rem; }
+  .tarot__text { font-size: 0.92rem; line-height: 1.4; }
+  .tarot__trait { font-size: 0.82rem; }
+  .tarot__actions { gap: 0 10px; margin-top: 12px; padding-inline: 8px; }
+  .tarot__actions .tarot__again { padding: 0.7em 1em; font-size: 0.88rem; }
+  .tarot__actions .tarot__back-link { font-size: 0.85rem; }
   .tarot__fields h2 { font-size: 1.4rem; }
 }
+@media (max-width: 700px) and (min-height: 800px) { .tarot { --small: 1; } }
+@media (max-width: 700px) and (max-height: 760px) { .tarot[data-birth] { --tuck: 0.9; } } /* тут карта вужча, тож віялу є місце */
 @media (max-width: 700px) and (max-height: 700px) {
-  .tarot, .tarot[data-phase='open'] { --card-w: min(48vw, calc((100svh - 400px) / 1.5)); }
-  .tarot { --title: 1.8rem; padding-top: calc(var(--frame) + 92px); }
-  .tarot[data-birth], .tarot[data-birth][data-phase='open'] { --card-w: max(64px, calc((100svh - 470px) / 1.5)); }
-  .tarot__table { margin-top: 18px; }
+  .tarot { --title: 1.7rem; --card-w: min(56vw, calc((100svh - 380px) / 1.5)); padding-top: calc(var(--frame) + 80px); }
+  .tarot[data-birth] { --card-w: max(64px, calc((100svh - 425px) / 1.5)); }
+  .tarot__table { margin-top: 14px; }
   .tarot__reading { gap: 4px; margin-top: 14px; }
   .tarot__kicker { display: none; }
-  .tarot h2 { font-size: 1.6rem; }
-  .tarot__text { font-size: 0.95rem; }
   .tarot__actions { margin-top: 10px; }
   .tarot__again, .tarot__actions .tarot__again { padding-block: 0.6em; }
   .tarot__actions .tarot__back-link { padding: 0.35em 0; }
@@ -276,8 +282,8 @@
   .tarot__fields h2 { font-size: 1.3rem; }
 }
 @media (max-width: 340px) {
-  .tarot__text { font-size: 0.88rem; }
-  .tarot__trait { font-size: 0.85rem; }
+  .tarot__text { font-size: 0.86rem; }
+  .tarot__trait { font-size: 0.8rem; }
 }
 
 /* Якщо вміст вищий за екран (дуже низькі телефони), гортається лише він: рамка й шапка стоять на місці */
@@ -321,6 +327,17 @@
   .tarot__matrix { display: none; }
   .tarot__fields { gap: 9px; width: 330px; }
   .tarot__fields h2 { font-size: 1.3rem; }
+}
+
+/* Планшет і телефон набік: колода не окремо зліва, а виглядає з-за карти */
+@media (min-width: 701px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .tarot { --from: calc(var(--u) * -17); }
+  .tarot[data-phase='open'] { --card-x: var(--from); }
+  .tarot[data-phase='open'] .tarot__deck { transform: translate(calc(var(--card-x) - 16%), 2%) rotate(-11deg) scale(0.94); }
+  .tarot[data-phase='open'] .tarot__say { left: calc(50% - var(--u) * 3); width: calc(var(--u) * 36); }
+}
+@media (min-width: 701px) and (max-height: 500px) and (orientation: landscape) and (hover: none) and (pointer: coarse) {
+  .tarot[data-phase='open'] :is(.tarot__say, .tarot__actions) { left: calc(50% - var(--u) * 3); width: 47%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
