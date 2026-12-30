@@ -24,7 +24,7 @@
   margin-top: calc(var(--u) * 0.62);
 }
 
-/* ---------- Мова: EN | УКР | KOR ---------- */
+/* ---------- Мова: EN | УКР | 한국어 ---------- */
 .lang { display: flex; }
 .lang button {
   position: relative;

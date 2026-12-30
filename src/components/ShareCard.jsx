@@ -30,7 +30,7 @@ export default function ShareCard({ card, numeral, text, birth }) {
   useEffect(() => {
     let src
     let off = false
-    shareImage({ card, numeral, kicker, name, text, invite, link: new URL(SITE).host })
+    shareImage({ card, numeral, kicker, name, text, invite, link: new URL(SITE).host.replace('www.', '') })
       .then((blob) => {
         if (off) return
         src = URL.createObjectURL(blob)

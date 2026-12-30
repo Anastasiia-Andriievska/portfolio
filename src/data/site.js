@@ -3,5 +3,5 @@ export const site = {
   name: { en: 'Anastasiia Andriievska', ua: 'Анастасія Андрієвська' }, // корейською лишається латинкою
 }
 
-// Адреса сайту для посилань, якими діляться. Якщо буде власний домен, змінити тут.
-export const SITE = 'https://anastasiiaandriievskaportfolio.vercel.app'
+// Адреса сайту для посилань, якими діляться. Та сама адреса стоїть в og:image в index.html.
+export const SITE = 'https://www.anastasiiaandriievska.com'
