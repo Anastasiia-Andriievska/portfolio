@@ -93,7 +93,7 @@
 .certs span { color: var(--mist); }
 
 @media (max-width: 700px) {
-  .about { --bar: calc(var(--frame) + 86px); }
+  .about { --bar: calc(var(--frame) + 66px); }
   .about .case__scroll { /* текст розчиняється під шапкою */
     --fade: linear-gradient(180deg, transparent var(--bar), #000 calc(var(--bar) + 20px));
     -webkit-mask-image: var(--fade);

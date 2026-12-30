@@ -95,15 +95,10 @@
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---------- Мобільний: ім'я й бургер в один рядок, місяці під ними ---------- */
+/* ---------- Телефон: без імені, місяці по центру й бургер в одному рядку ---------- */
 @media (max-width: 700px) {
-  .site-header {
-    top: calc(var(--frame) + 18px);
-    padding-inline: calc(var(--frame) + 34px) calc(var(--frame) + 38px); /* поза Г-подібними дужками рамки */
-    grid-template-columns: 1fr auto;
-    row-gap: 6px;
-  }
-  .site-header__name { font-size: min(1.1rem, 4.6vw); white-space: nowrap; }
-  .site-header .moons { grid-area: 2 / 1 / auto / span 2; justify-self: center; gap: 10px; }
-  .site-header .moons__icon { width: 16px; height: 16px; }
+  .site-header { top: calc(var(--frame) + 18px); padding-inline: calc(var(--frame) + 38px); /* поза Г-подібними дужками рамки */ }
+  .site-header .moons { gap: min(10px, 2vw); }
+  .site-header .moons__icon { width: min(18px, 4.6vw); height: min(18px, 4.6vw); }
 }
+@media (max-width: 700px), (max-height: 500px) { .site-header__name { display: none; } }
