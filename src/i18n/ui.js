@@ -8,7 +8,7 @@ export const ui = {
     'menu.close': 'Закрити меню',
     'nav.projects': 'Проєкти',
     'nav.about': 'Про мене',
-    'nav.prediction': 'Таро',
+    'nav.prediction': 'Передбачення',
     'nav.contacts': 'Контакти',
     'home.explore': 'Дослідити',
 

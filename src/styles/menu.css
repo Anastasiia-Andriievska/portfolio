@@ -24,11 +24,13 @@
   }
   :is(.site-header, .case__bar) :is(.nav, .lang) { display: none; } /* сторінки й мови тепер у меню */
   .site-header .moons { align-self: center; margin-top: 0; }
-  .case { --bar-h: 48px; }
+  .case { --bar-h: 60px; }
 }
 /* Планшет і телефон боком: кнопки стоять поза Г-подібними дужками рамки */
 @media (min-width: 701px) and (max-aspect-ratio: 11 / 10), (min-width: 701px) and (max-height: 500px), (min-width: 701px) and (hover: none) and (pointer: coarse) {
-  .site-header, .case .case__bar { padding-inline: calc(var(--frame) + max(42px, var(--u) * 4.1)); }
+  .site-header, .case .case__bar { padding-inline: calc(var(--frame) + max(46px, var(--u) * 5)); }
+  .site-header { top: calc(var(--frame) + 18px); }
+  .case .case__bar { padding-top: calc(var(--frame) + 18px); }
 }
 
 /* ---------- Меню на весь екран ---------- */
@@ -52,9 +54,9 @@
 .menu[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: min(5svh, 48px); animation: fade-in 0.3s ease both; }
 .menu::backdrop { background: none; }
 .menu .frame { pointer-events: none; }
-.menu .moons { position: absolute; top: calc(var(--frame) + 31px); left: 50%; transform: translate(-50%, -50%); }
-.menu .burger { position: absolute; top: calc(var(--frame) + 18px); right: calc(var(--frame) + 24px); }
-@media (min-width: 701px) { .menu .burger { top: calc(var(--frame) + var(--u) * 0.95); right: calc(var(--frame) + max(42px, var(--u) * 4.1)); } }
+.menu .moons { position: absolute; top: calc(var(--frame) + 40px); left: 50%; transform: translate(-50%, -50%); }
+.menu .burger { position: absolute; top: calc(var(--frame) + 18px); right: calc(var(--frame) + 38px); }
+@media (min-width: 701px) { .menu .burger { right: calc(var(--frame) + max(46px, var(--u) * 5)); } }
 
 .menu .nav { justify-self: auto; }
 .menu .nav ul { display: grid; gap: min(1.6svh, 14px); }
