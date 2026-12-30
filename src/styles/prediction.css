@@ -116,13 +116,16 @@
     riffle 0.72s ease-in-out calc(var(--wait) + var(--i) * 18ms) 2,
     fan 1.15s ease-in-out calc(var(--wait) + 1.7s) 1;
 }
+/* На вертикальному екрані колода на час тасування меншає (--tuck), щоб віяло не виходило за рамку */
+.tarot[data-phase='shuffle'] .tarot__deck { animation: tuck 2.9s ease-in-out var(--wait); }
+@keyframes tuck { 10%, 82% { scale: var(--tuck, 1); } }
 @keyframes riffle {
   0%, 100% { transform: translate(var(--x), var(--y)); }
   38%, 52% { transform: translate(calc(var(--x) + var(--side) * 57%), var(--y)) rotate(calc(var(--side) * 5deg)); }
 }
 @keyframes fan {
   0%, 100% { transform: translate(var(--x), var(--y)); }
-  42%, 58% { transform: translate(var(--x), var(--y)) rotate(calc((var(--i) - 5.5) * 7.500deg)) scale(0.9); }
+  42%, 58% { transform: translate(var(--x), var(--y)) rotate(calc((var(--i) - 5.5) * var(--fan-step, 7.500deg))) scale(0.9); }
 }
 
 /* ---------- Карта, що випала: злітає з колоди, перевертається і лягає поруч ---------- */
@@ -224,8 +227,10 @@
 
 /* Телефон і вертикальний планшет: усе одне під одним */
 @media (max-width: 700px), (orientation: portrait) {
-  .tarot { --card-w: min(52vw, 28svh); --title: clamp(1.8rem, 8.2vw, 4rem); padding-top: calc(var(--frame) + 130px); padding-bottom: calc(var(--frame) + 40px); }
+  .tarot { --tuck: 0.86; --fan-step: 6deg; --card-w: min(52vw, 28svh); --title: clamp(1.8rem, 8.2vw, 4rem); padding-top: calc(var(--frame) + 130px); padding-bottom: calc(var(--frame) + 40px); }
   .tarot[data-phase='open'] { --deck-x: 0px; --card-x: 0px; }
+  /* під картою форма або довша характеристика: карта займає лише те, що лишилось по висоті */
+  .tarot[data-birth] { --card-w: min(52vw, 28svh, calc((100svh - 620px) / 1.5)); }
   .tarot[data-phase='open'] .tarot__deck { transform: translate(-16%, 2%) rotate(-11deg) scale(0.94); }
   .tarot__table { margin-top: 30px; }
   .tarot__hint { margin-top: 26px; padding-inline: 22px; }
@@ -243,17 +248,18 @@
 }
 
 @media (max-width: 700px) {
-  .tarot { padding-top: calc(var(--frame) + 104px); padding-bottom: calc(var(--frame) + 40px); }
-  .tarot[data-phase='open'] { --card-w: min(52vw, 25.5svh); }
-  .tarot[data-birth] { --card-w: 16svh; } /* під картою форма або довша характеристика */
+  .tarot { --tuck: 0.7; padding-top: calc(var(--frame) + 104px); padding-bottom: calc(var(--frame) + 16px); }
+  .tarot { --card-w: min(52vw, 28svh, calc((100svh - 470px) / 1.5)); }
+  .tarot[data-phase='open'] { --card-w: min(52vw, 25.5svh, calc((100svh - 470px) / 1.5)); }
+  .tarot[data-birth] { --card-w: min(52vw, calc((100svh - 575px) / 1.5)); }
   .tarot__actions { gap: 0 10px; margin-top: 14px; padding-inline: 8px; }
   .tarot__actions .tarot__again { padding: 0.75em 1em; }
   .tarot__fields h2 { font-size: 1.4rem; }
 }
 @media (max-width: 700px) and (max-height: 700px) {
-  .tarot { --card-w: 19.4svh; --title: 1.8rem; padding-top: calc(var(--frame) + 92px); }
-  .tarot[data-phase='open'] { --card-w: 18svh; }
-  .tarot[data-birth] { --card-w: 12svh; }
+  .tarot, .tarot[data-phase='open'] { --card-w: min(48vw, calc((100svh - 400px) / 1.5)); }
+  .tarot { --title: 1.8rem; padding-top: calc(var(--frame) + 92px); }
+  .tarot[data-birth], .tarot[data-birth][data-phase='open'] { --card-w: max(64px, calc((100svh - 470px) / 1.5)); }
   .tarot__table { margin-top: 18px; }
   .tarot__reading { gap: 4px; margin-top: 14px; }
   .tarot__kicker { display: none; }
@@ -269,6 +275,24 @@
   .tarot__fields { gap: 7px; }
   .tarot__fields h2 { font-size: 1.3rem; }
 }
+@media (max-width: 340px) {
+  .tarot__text { font-size: 0.88rem; }
+  .tarot__trait { font-size: 0.85rem; }
+}
+
+/* Якщо вміст вищий за екран (дуже низькі телефони), гортається лише він: рамка й шапка стоять на місці */
+@media (max-width: 700px), (max-aspect-ratio: 11 / 10), (max-height: 500px) {
+  .tarot {
+    --mask: linear-gradient(transparent calc(var(--frame) + 58px), #000 calc(var(--frame) + 76px), #000 calc(100% - var(--frame) - 14px), transparent calc(100% - var(--frame)));
+    height: 100svh;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+  }
+  .tarot > * { flex-shrink: 0; }
+}
 
 @media (max-width: 700px), (max-height: 500px) {
   .tarot__trait b { display: inline; }
@@ -277,17 +301,21 @@
 
 /* Телефон, повернутий набік */
 @media (min-width: 701px) and (max-height: 500px) and (orientation: landscape) {
-  .tarot { --card-w: 38svh; --top: 96px; padding-top: 96px; }
+  .tarot { --card-w: 36svh; --top: 96px; padding-top: 96px; }
+  .tarot__table::before { inset: -15% -70%; }
   .tarot__title { position: absolute; top: 30px; left: 0; right: 0; opacity: 0; animation: none; }
   .tarot__table { margin-top: 0; }
-  .tarot__hint { margin-top: 12px; }
+  .tarot__hint { margin-top: 4px; }
   .tarot__kicker { display: none; }
   .tarot h2 { font-size: 1.7rem; }
-  .tarot__text { font-size: 1rem; }
+  .tarot__text { font-size: 0.95rem; }
+  .tarot__trait { font-size: 0.88rem; }
+  .tarot__actions .tarot__again { padding: 0.65em 1em; font-size: 0.88rem; }
+  .tarot__actions .tarot__back-link { padding-block: 0.3em; font-size: 0.88rem; }
   .tarot[data-phase='open'] :is(.tarot__say, .tarot__actions) { position: relative; top: auto; left: calc(50% + var(--u) * 8); align-self: flex-start; width: 39%; transform: none; }
   .tarot[data-phase='open'] .tarot__say { margin-top: calc(var(--card-w) * -1.5); }
   .tarot__reading { gap: 6px; }
-  .tarot__actions { justify-content: flex-start; margin: 14px 0 24px; }
+  .tarot__actions { justify-content: flex-start; gap: 4px 12px; margin: 10px 0 0; }
   .tarot__choice { gap: calc(var(--card-w) + 40px); }
   .tarot__option { width: 210px; }
   .tarot__matrix { display: none; }

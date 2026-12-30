@@ -19,7 +19,7 @@
 
 body { background: #07050f; }
 
-.shell { position: relative; min-height: 100vh; }
+.shell { position: relative; min-height: 100svh; }
 
 main {
   position: relative;
