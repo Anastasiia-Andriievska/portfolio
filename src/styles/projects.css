@@ -240,8 +240,8 @@
     justify-content: center;
     padding-bottom: calc(var(--frame) + var(--u) * 4);
   }
-  .card__ribbon { height: 31.5%; padding-inline: 7cqw; }
-  .card__blurb { font-size: 5.3cqw; }
+  .card__ribbon { height: 31.5%; padding-inline: 5cqw; }
+  .card__blurb { font-size: 5.1cqw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
