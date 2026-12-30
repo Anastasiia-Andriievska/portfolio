@@ -132,8 +132,13 @@ html[data-transition] .orb-float,
 html[data-transition] .orb-glow { animation-play-state: paused; }
 
 /* Мобільний: усе по центру екрана */
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .intro { --orb-size: min(64vw, 36svh); min-height: calc(100svh - var(--chrome-top) - var(--frame) * 2); justify-content: center; }
+}
+
+/* Вертикальний планшет: усе більше й по центру екрана */
+@media (min-width: 701px) and (max-aspect-ratio: 11 / 10) {
+  .intro { --u: min(1.7vw, 1.2svh); min-height: calc(100svh - var(--chrome-top) - var(--frame) * 2); justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

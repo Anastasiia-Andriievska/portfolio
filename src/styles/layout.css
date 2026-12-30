@@ -52,6 +52,10 @@
 @media (min-width: 701px) and (max-aspect-ratio: 11 / 10), (min-width: 701px) and (max-height: 500px) {
   .site-header__left { flex-direction: column; align-items: flex-start; gap: 0; }
   .site-header .lang { margin-left: -0.6em; }
+  /* місяці стоять посередині вільного місця між іменем і кнопками, а не посередині екрана */
+  .site-header, .case .case__bar { grid-template-columns: auto 1fr auto; }
+  :is(.site-header, .case__bar) .moons { justify-self: center; gap: clamp(5px, 1vw, 16px); }
+  :is(.site-header, .case__bar) .moons__icon { width: clamp(12px, 1.75vw, 24px); height: clamp(12px, 1.75vw, 24px); }
 }
 
 /* ---------- Навігація: 4 кнопки-картки ---------- */

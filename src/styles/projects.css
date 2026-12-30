@@ -228,6 +228,22 @@
   .card.is-flipped .card__lift { transform: none; }
 }
 
+/* Вертикальний планшет: карти майже на всю ширину, колода по центру висоти */
+@media (min-width: 701px) and (max-aspect-ratio: 11 / 10) {
+  .projects {
+    --u: min(1.5vw, 1.3svh);
+    --hint: clamp(1rem, calc(var(--u) * 1.4), 1.4rem);
+    --card-w: clamp(84px, min(26vw, calc(var(--free) / 1.5)), 328px);
+    --fan-gap: 2.4vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: calc(var(--frame) + var(--u) * 4);
+  }
+  .card__ribbon { height: 31.5%; padding-inline: 7cqw; }
+  .card__blurb { font-size: 5.3cqw; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card__lift,
   .card__flip { transition: none; }
