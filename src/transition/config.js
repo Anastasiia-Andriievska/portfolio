@@ -20,7 +20,7 @@ export const TRANSITION = {
   orb: { shrink: 900, scale: 0.9, collapseStart: 1100, collapseEnd: 1600 },
 
   // Чорна діра: диск росте від розміру кулі до target * max(vw, vh)
-  hole: { start: 200, end: 1500, fadeIn: 250, target: 1.2, core: 0.6, size: 1200 /* px текстури */, ringSpeed: 120 /* град/с */ },
+  hole: { start: 200, end: 1500, fadeIn: 250, target: 1.2, cover: 1.15 /* запас, щоб кільце вийшло за кути */, core: 0.6, size: 1200 /* px текстури */, ringSpeed: 120 /* град/с */ },
 
   // Зірки в режимі warp
   warp: {

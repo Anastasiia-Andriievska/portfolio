@@ -11,6 +11,8 @@ export function prepare(targets) {
   const oy = r.top + r.height / 2
   const vmax = Math.max(window.innerWidth, window.innerHeight)
   const E = C.hole.size
+  // Відстань від кулі до найдальшого кута: диск має закрити весь екран за будь-яких пропорцій (і на вертикальному планшеті)
+  const far = Math.hypot(Math.max(ox, window.innerWidth - ox), Math.max(oy, window.innerHeight - oy))
 
   // Елементи, що втягуються в кулю (ім'я, роль)
   const items = targets.items
@@ -31,7 +33,7 @@ export function prepare(targets) {
     ox,
     oy,
     holeScale0: r.width / (C.hole.core * E),
-    holeScale1: (C.hole.target * vmax) / (C.hole.core * E),
+    holeScale1: Math.max(C.hole.target * vmax, C.hole.cover * 2 * far) / (C.hole.core * E),
   }
 }
 
